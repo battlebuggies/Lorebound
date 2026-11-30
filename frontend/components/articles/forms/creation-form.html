@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Article Creation Form</title>
+</head>
+<body>
+<form action="post" method="post" class="article-creation-form">
+  <div class="form">
+    <label for="title">Enter the title: </label>
+    <input type="text" name="title" id="title" required />
+  </div>
+  <div class="form">
+    <label for="imgpath">Enter a link to a image: </label>
+    <input type="url" name="imgpath" id="imgpath" required placeholder="e.g: https://en.wikipedia.org/wiki/Brown_bear#/media/File:2010-kodiak-bear-1.jpg " />
+  </div>
+  <!-- Javascript vil injecte formen her ved at bruge URLSearchParams
+  for at tage pathen (fx localhost:4000/create-article/{type})
+  og så smide det ind i inputtens value felt naar formen loades.-->
+  <div class="form">
+    <input type="hidden" name="type" id="type-input">
+  </div>
+  <div class="form">
+    <label for="tags">Write tags for the article: </label>
+    <input type="text" name="tags" id="tags">
+
+    <!-- Her kan vi injecte en liste af tags fra databasen
+     og sætte den ind i feltet som valgmuligheder-->
+    <input type="checkbox" name="tags" id="tags-checkbox">
+  </div>
+  <div class="form">
+    <input type="submit" value="Subscribe!" />
+  </div>
+</form>
+
+</body>
+</html>
