@@ -1,6 +1,7 @@
 package org.battlebuggies.lorebound.model;
 
 import jakarta.persistence.*;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
 import java.util.Set;
@@ -28,7 +29,8 @@ public class Article {
 
     private String body;
     private String imgPath;
-    private boolean status;
+    // Published or not
+    private boolean status = false;
 
     @ManyToOne
     @JoinColumn(name = "article_type_id")
