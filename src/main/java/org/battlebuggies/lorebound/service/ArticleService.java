@@ -47,12 +47,9 @@ public class ArticleService {
         article.setCampaign(campaign);
         article.setTags(ourTags);
         article.setImgPath(request.imgPath());
+        article.setStatus(request.isPublished());
         articleRepository.save(article);
 
         System.out.println(request);
-
-
-
-
     }
 }
