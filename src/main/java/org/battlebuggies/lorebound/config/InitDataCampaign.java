@@ -1,5 +1,5 @@
 
-package org.battlebuggies.lorebound.initData;
+package org.battlebuggies.lorebound.config;
 
 import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.repository.CampaignRepository;
