@@ -108,6 +108,14 @@ ${articleFields.map((field, index) =>
 </form>`
 }
 
+const typeFormField = document.getElementById("type-input");
+
+// Take the type from the url and inject it into the form for submission
+typeFormField.value = type;
+
+
+
+
 
 export function setupCreateArticleForm() {
     const form = document.querySelector(".article-creation-form");
