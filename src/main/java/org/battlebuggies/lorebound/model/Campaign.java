@@ -31,7 +31,7 @@ public class Campaign {
 
     }
 
-    public int getId() {
+    public int getId(boolean equals) {
         return id;
     }
 
