@@ -11,7 +11,9 @@ public class Campaign {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+    @Column(unique = true)
     private String title;
+
     private String description;
     private String bannerPath;
 

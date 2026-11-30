@@ -4,11 +4,13 @@ import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.service.CampaignService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
 
 @RestController
+@RequestMapping("/campaign")
 public class CampaignRestController {
     private final CampaignService campaignService;
 
@@ -16,7 +18,20 @@ public class CampaignRestController {
         this.campaignService = campaignService;
     }
 
+    @GetMapping()
+    public List<Campaign> getAllCampaigns() {
+        return campaignService.getAllCampaigns();
+    }
 
+    @GetMapping("/{id}")
+    public Optional<Campaign> getCampaignById(@PathVariable int id) {
+        return campaignService.getCampaignById(id);
+    }
+
+    @GetMapping("/{title}")
+    public Optional<Campaign> getCampaignByTitle(@PathVariable String title) {
+        return campaignService.getCampaignByTitle(title);
+    }
 
     @PostMapping
     public ResponseEntity<Campaign> postCampaign(@RequestBody Campaign campaign) {
