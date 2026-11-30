@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
-
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/campaign")
 public class CampaignRestController {
@@ -28,7 +28,7 @@ public class CampaignRestController {
         return campaignService.getCampaignById(id);
     }
 
-    @GetMapping("/{title}")
+    @GetMapping("title/{title}")
     public Optional<Campaign> getCampaignByTitle(@PathVariable String title) {
         return campaignService.getCampaignByTitle(title);
     }

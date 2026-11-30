@@ -7,11 +7,11 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 @Component
-public class InitData implements CommandLineRunner {
+public class InitDataCampaign implements CommandLineRunner {
 
     private final CampaignRepository campaignRepository;
 
-    public InitData(CampaignRepository campaignRepository) {
+    public InitDataCampaign(CampaignRepository campaignRepository) {
         this.campaignRepository = campaignRepository;
     }
 
