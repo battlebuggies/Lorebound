@@ -52,7 +52,7 @@ const routes = {
 }
 
 // This starts the event listener for the hash change and calls handleroute when needed
-// Basically we want to handleRoute everytime the route changes 
+// Basically we want to handleRoute everytime the route changes
 function setupHashRouting() {
     window.addEventListener('hashchange', handleRoute);
     window.addEventListener('load', handleRoute);

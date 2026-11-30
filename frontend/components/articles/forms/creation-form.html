@@ -5,7 +5,7 @@
     <title>Article Creation Form</title>
 </head>
 <body>
-<form action="post" method="post" class="article-creation-form">
+<form action="post" method="/article-create" class="article-creation-form">
   <div class="form">
     <label for="title">Enter the title: </label>
     <input type="text" name="title" id="title" required />
@@ -23,15 +23,15 @@
   <div class="form">
     <label for="tags">Write tags for the article: </label>
     <input type="text" name="tags" id="tags">
-
     <!-- Her kan vi injecte en liste af tags fra databasen
      og sætte den ind i feltet som valgmuligheder-->
     <input type="checkbox" name="tags" id="tags-checkbox">
   </div>
   <div class="form">
-    <input type="submit" value="Subscribe!" />
+    <input type="submit" value="Create article" />
   </div>
 </form>
 
 </body>
+<script src="creation-form.js"></script>
 </html>
