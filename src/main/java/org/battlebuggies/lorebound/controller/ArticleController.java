@@ -10,7 +10,7 @@ import java.util.Map;
 @RestController
 public class ArticleController {
 
-    @PostMapping
+    @PostMapping("/create-article")
     public void createArticle(ArticleCreate articleRequest) {
 
 
