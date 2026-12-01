@@ -1,15 +1,14 @@
-// Router file
-//
-//
-//
+// This will be the main entry point into the components 
+// Our "Main.js"
 // 
-
-
 
 // Constants
 const appDiv = document.getElementById('content');
 let routeRequestId = 0;
 
+
+// This function will handle the routing and checking the window event for
+// for updates when the user clicks any anchor <a></a> tags
 async function handleRoute() {
     const fullHash = window.location.hash === '#' ? '#/' : window.location.hash || '#/';
     const requestId = ++routeRequestId;
@@ -41,30 +40,22 @@ async function handleRoute() {
 
     appDiv.innerHTML = content;
 
-    if (fullHash === '#/create') {
-        Searchbar.setupBookingSearch();
-    }
-    if (fullHash === '#/employeeManagement') {
-        EmployeeManagement.setupEmployeeManagement(handleRoute);
-    }
-    if (fullHash === '#/auditoriumStatus') {
-        AuditoriumManagement.setupAuditoriumManagement(handleRoute);
+    // If the user clicks a specific # path then >
+    if (fullHash === '#/example') {
+       // Component.function();
     }
     }
 
 const routes = {
 /': Views.getHomePage,
-    '#/': Views.getLogout
+    '#/': Views.functionToRenderTheComponent
 }
 
+// This starts the event listener for the hash change and calls handleroute when needed
+// Basically we want to handleRoute everytime the route changes 
 function setupHashRouting() {
     window.addEventListener('hashchange', handleRoute);
     window.addEventListener('load', handleRoute);
-    appDiv.addEventListener('click', function (event) {
-        if (window.location.hash.startsWith('#/seats')) {
-            SeatPicker.handleSeatPickerClick(event);
-        }
-    })
     appDiv.addEventListener('submit', function (event) {
         if (event.target.id === 'checkout-form') {
             Checkout.handleCheckoutSubmit(event);
