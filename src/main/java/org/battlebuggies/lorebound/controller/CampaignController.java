@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/campaign")
+@CrossOrigin(origins = "*")
+
 public class CampaignController {
 
     private final CampaignService campaignService;
