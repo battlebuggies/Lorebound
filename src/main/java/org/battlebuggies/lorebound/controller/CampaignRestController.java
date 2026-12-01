@@ -28,6 +28,10 @@ public class CampaignRestController {
         return campaignService.getCampaignById(id);
     }
 
+
+    /**
+     * In case we need a function for searching for a campaign
+     */
     @GetMapping("title/{title}")
     public Optional<Campaign> getCampaignByTitle(@PathVariable String title) {
         return campaignService.getCampaignByTitle(title);
