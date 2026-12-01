@@ -2,11 +2,11 @@ package org.battlebuggies.lorebound.service;
 
 
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.transaction.Transactional;
 import org.battlebuggies.lorebound.dto.CampaignDTO;
 import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.repository.CampaignRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -50,6 +50,18 @@ public class CampaignService {
 
         return campaignRepository.save(existing);
     }
+
+
+
+    public void deleteCampaignById(int id) {
+        Campaign campaign = campaignRepository.findById(id)
+                .orElseThrow
+                        (() -> new IllegalArgumentException("Campaign with id: " + id + " was not found"));
+
+        campaignRepository.delete(campaign);
+    }
+
+
 
 
     public Campaign createCampaign(CampaignDTO campaign) {

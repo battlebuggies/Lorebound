@@ -1,6 +1,5 @@
 package org.battlebuggies.lorebound.repository;
 
-import org.battlebuggies.lorebound.dto.CampaignDTO;
 import org.battlebuggies.lorebound.model.Campaign;
 import org.springframework.data.jpa.repository.JpaRepository;
 
