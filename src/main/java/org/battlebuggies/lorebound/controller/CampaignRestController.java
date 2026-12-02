@@ -1,5 +1,6 @@
 package org.battlebuggies.lorebound.controller;
 
+import org.battlebuggies.lorebound.dto.CampaignDTO;
 import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.service.CampaignService;
 import org.springframework.http.HttpStatus;
@@ -24,10 +25,9 @@ public class CampaignRestController {
     }
 
     @GetMapping("/{id}")
-    public Optional<Campaign> getCampaignById(@PathVariable int id) {
+    public Campaign getCampaignById(@PathVariable int id) {
         return campaignService.getCampaignById(id);
     }
-
 
     /**
      * In case we need a function for searching for a campaign
@@ -38,9 +38,15 @@ public class CampaignRestController {
     }
 
     @PostMapping
-    public ResponseEntity<Campaign> postCampaign(@RequestBody Campaign campaign) {
+    public ResponseEntity<Campaign> postCampaign(@RequestBody CampaignDTO campaign) {
         Campaign saveCampaign = campaignService.createCampaign(campaign);
 
         return new ResponseEntity<>(saveCampaign, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Campaign> putCampaign(@PathVariable int id, @RequestBody CampaignDTO campaignDTO) {
+        Campaign updateCampaign = campaignService.updateCampaign(campaignDTO, id);
+        return new ResponseEntity<>(updateCampaign, HttpStatus.OK);
     }
 }

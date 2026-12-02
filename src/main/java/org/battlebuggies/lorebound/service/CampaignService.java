@@ -1,10 +1,12 @@
 package org.battlebuggies.lorebound.service;
 
 
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
+import org.battlebuggies.lorebound.dto.CampaignDTO;
 import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.repository.CampaignRepository;
 import org.springframework.stereotype.Service;
-
 
 import java.util.List;
 import java.util.Optional;
@@ -13,6 +15,7 @@ import java.util.Optional;
 @Service
 public class CampaignService {
 
+
     private final CampaignRepository campaignRepository;
 
     public CampaignService(CampaignRepository campaignRepository) {
@@ -20,32 +23,52 @@ public class CampaignService {
     }
 
 
-    /**
-     * Get Methods for various variables
-     */
     public List<Campaign> getAllCampaigns() {
         return campaignRepository.findAll();
     }
 
-    public Optional<Campaign> getCampaignById(int id) {
-        return campaignRepository.findById(id);
+    public Campaign getCampaignById(int id) {
+        return campaignRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Campaign was not found"));
     }
 
     public Optional<Campaign> getCampaignByTitle(String title) {
         return campaignRepository.findByTitle(title);
     }
 
-    public Campaign createCampaign(Campaign campaign) {
-        if (campaign.getTitle() == null || campaign.getTitle().isBlank()) {
+
+    @Transactional
+    public Campaign updateCampaign(CampaignDTO updatedCampaign, int id) {
+        if (updatedCampaign.title() == null || updatedCampaign.title().isBlank()) {
+            throw new IllegalArgumentException("You need to have a title to update your campaign");
+        }
+        Campaign existing = campaignRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Could not find the following campaign"));
+        existing.setTitle(updatedCampaign.title());
+        existing.setDescription(updatedCampaign.description());
+        existing.setBannerPath(updatedCampaign.bannerPath());
+
+
+        return campaignRepository.save(existing);
+    }
+
+
+    public Campaign createCampaign(CampaignDTO campaign) {
+        if (campaign.title() == null || campaign.title().isBlank()) {
             throw new IllegalArgumentException("Campaign must have a name");
         }
-        if (campaign.getDescription() == null || campaign.getDescription().isBlank()) {
+        if (campaign.description() == null || campaign.description().isBlank()) {
             throw new IllegalArgumentException("Campaign must have a description");
         }
-
-        if (getCampaignByTitle(campaign.getTitle()).isPresent())
+        if (campaignRepository.findByTitle(campaign.title()).isPresent()) {
             throw new IllegalArgumentException("Campaign title already taken! Try another one");
+        }
 
-        return campaignRepository.save(campaign);
+        Campaign newCampaign = new Campaign(
+                campaign.title(),
+                campaign.description(),
+                campaign.bannerPath()
+        );
+
+        return campaignRepository.save(newCampaign);
     }
 }

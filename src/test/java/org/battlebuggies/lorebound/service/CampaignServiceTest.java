@@ -1,5 +1,8 @@
 package org.battlebuggies.lorebound.service;
 
+
+import jakarta.persistence.EntityNotFoundException;
+import org.battlebuggies.lorebound.dto.CampaignDTO;
 import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.repository.CampaignRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -8,22 +11,28 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+
 @ExtendWith(MockitoExtension.class)
 class CampaignServiceTest {
+
 
     @Mock
     CampaignRepository campaignRepository;
 
+
     @InjectMocks
     CampaignService campaignService;
 
+    Campaign campaign;
     List<Campaign> campaigns;
+
 
     @BeforeEach
     void setup() {
@@ -34,6 +43,7 @@ class CampaignServiceTest {
                 "/images/campaigns/blood-ancients.jpg"
         );
 
+
         Campaign campaign2 = new Campaign(
                 1,
                 "The Lost Expedition",
@@ -41,76 +51,89 @@ class CampaignServiceTest {
                 "/images/campaigns/lost-expedition.jpg"
         );
 
+
         campaigns = List.of(campaign1, campaign2);
 
+        campaign = new Campaign();
+        campaign.setTitle("Steampunk empire");
+        campaign.setDescription("Test data somthin steampunky");
+        campaign.setBannerPath("Https//:xxxxxxxx.com");
+        campaign.setId(1);
+
+
     }
+
 
     @Test
     void getAllCampaigns() {
         when(campaignRepository.findAll()).thenReturn(campaigns);
 
+
         List<Campaign> result = campaignService.getAllCampaigns();
+
 
         assertEquals(2, result.size());
     }
+
 
     @Test
     void getCampaignById() {
         when(campaignRepository.findById(0)).thenReturn(Optional.of(campaigns.getFirst()));
 
-        Optional<Campaign> result = campaignService.getCampaignById(0);
+
+        Optional<Campaign> result = Optional.ofNullable(campaignService.getCampaignById(0));
+
 
         assertTrue(result.isPresent());
         assertEquals("Blood of the Ancients", result.get().getTitle());
-
-
     }
+
 
     @Test
     void getCampaignByTitle() {
         when(campaignRepository.findByTitle("Blood of the Ancients"))
                 .thenReturn(Optional.of(campaigns.getFirst()));
 
+
         Optional<Campaign> result = campaignService.getCampaignByTitle("Blood of the Ancients");
+
 
         assertTrue(result.isPresent());
         assertEquals("Blood of the Ancients", result.get().getTitle());
     }
 
+
     @Test
     void createCampaign() {
-        Campaign newCampaign = new Campaign(
-                2,
+        CampaignDTO newCampaign = new CampaignDTO(
                 "TEST",
                 "TEST",
                 "TEST.IMG"
         );
 
-        when(campaignRepository.findByTitle("TEST"))
-                .thenReturn(Optional.empty());
 
-        when(campaignRepository.save(newCampaign)).thenReturn(newCampaign);
+        when(campaignRepository.save(any(Campaign.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
 
         Campaign result = campaignService.createCampaign(newCampaign);
 
         assertNotNull(result);
         assertEquals("TEST", result.getTitle());
-        verify(campaignRepository).save(newCampaign);
+        assertEquals("TEST", result.getDescription());
+
+        verify(campaignRepository).save(any(Campaign.class));
     }
 
-    /*
-        __________________________________________________________________
-        Test For various validations for creating campaigns
-    */
+
 
     @Test
     void createCampaign_ShouldThrowException_WithNullTitle() {
-        Campaign campaign = new Campaign(
-                2,
+        CampaignDTO campaign = new CampaignDTO(
                 null,
                 "A valid description",
                 "/images/test.jpg"
         );
+
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
@@ -121,10 +144,10 @@ class CampaignServiceTest {
         verify(campaignRepository, never()).save(any());
     }
 
+
     @Test
     void createCampaign_ShouldThrowException_WithBlankTitle() {
-        Campaign campaign = new Campaign(
-                2,
+        CampaignDTO campaign = new CampaignDTO(
                 " ",
                 "A valid description",
                 "/images/test.jpg"
@@ -134,14 +157,13 @@ class CampaignServiceTest {
                 IllegalArgumentException.class,
                 () -> campaignService.createCampaign(campaign));
 
-
         assertEquals("Campaign must have a name", exception.getMessage());
         verify(campaignRepository, never()).save(any());
     }
+
     @Test
     void createCampaign_ShouldThrowException_WithNullDescription() {
-        Campaign campaign = new Campaign(
-                2,
+        CampaignDTO campaign = new CampaignDTO(
                 "Valid title",
                 null,
                 "/images/test.jpg"
@@ -151,35 +173,37 @@ class CampaignServiceTest {
                 IllegalArgumentException.class,
                 () -> campaignService.createCampaign(campaign));
 
-
         assertEquals("Campaign must have a description", exception.getMessage());
         verify(campaignRepository, never()).save(any());
     }
 
+
     @Test
     void createCampaign_ShouldThrowException_WithBlankDescription() {
-        Campaign campaign = new Campaign(
-                2,
+        CampaignDTO campaign = new CampaignDTO(
                 "title",
                 " ",
                 "/images/test.jpg"
         );
+
 
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> campaignService.createCampaign(campaign)
         );
 
+
         assertEquals("Campaign must have a description",
                 exception.getMessage());
+
 
         verify(campaignRepository, never()).save(any());
     }
 
+
     @Test
     void createCampaign_ShouldThrowException_WithDuplicateTitle() {
-        Campaign campaign = new Campaign(
-                0,
+        CampaignDTO campaign = new CampaignDTO(
                 "TEST",
                 "TEST",
                 "TEST.IMG"
@@ -188,6 +212,7 @@ class CampaignServiceTest {
         when(campaignRepository.findByTitle("TEST"))
                 .thenReturn(Optional.of(campaigns.getFirst()));
 
+
         IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
                 () -> campaignService.createCampaign(campaign)
@@ -195,7 +220,75 @@ class CampaignServiceTest {
 
         assertEquals("Campaign title already taken! Try another one",
                 exception.getMessage());
+        verify(campaignRepository, never()).save(any());
+    }
 
+
+    @Test
+    void getSingleCampaign_ShouldReturnSteampunkEmpire_whenGivenId1() {
+        when(campaignRepository.findById(1)).thenReturn(Optional.of(campaign));
+
+
+        Optional<Campaign> result = Optional.ofNullable(campaignService.getCampaignById(1));
+
+        assertTrue(result.isPresent());
+        assertEquals(1, result.get().getId());
+        assertEquals("Steampunk empire", result.get().getTitle());
+
+    }
+
+    @Test
+    void getSingleCampaign_ShouldThrow_whenIdDoesNotExist() {
+        when(campaignRepository.findById(99)).thenReturn(Optional.empty());
+
+
+        assertThrows(EntityNotFoundException.class, () -> campaignService.getCampaignById(99));
+    }
+
+
+    @Test
+    void updateCampaign_ShouldUpdateFieldsAndSave_whenIdExistsAndTitleIsValid() {
+        CampaignDTO dto = new CampaignDTO(
+                "Dieselpunk empire",
+                "New description",
+                "https://example.com/banner.png");
+        when(campaignRepository.findById(1)).thenReturn(Optional.of(campaign));
+        when(campaignRepository.save(any(Campaign.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+
+        Campaign result = campaignService.updateCampaign(dto, 1);
+
+
+        assertEquals("Dieselpunk empire", result.getTitle());
+        assertEquals("New description", result.getDescription());
+        assertEquals("https://example.com/banner.png", result.getBannerPath());
+        verify(campaignRepository).save(campaign);
+    }
+
+
+    @Test
+    void updateCampaign_ShouldThrow_whenIdDoesNotExist() {
+        CampaignDTO dto = new CampaignDTO("Title", "desc", "https://example.com/banner.png");
+        when(campaignRepository.findById(99)).thenReturn(Optional.empty());
+
+
+        assertThrows(EntityNotFoundException.class, () -> campaignService.updateCampaign(dto, 99));
+
+
+        verify(campaignRepository, never()).save(any());
+    }
+
+
+    @Test
+    void updateCampaign_ShouldThrow_whenTitleIsBlank() {
+        CampaignDTO dto = new CampaignDTO("", "desc", "https://example.com/banner.png");
+
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class, () -> campaignService.updateCampaign(dto, 1));
+
+
+        assertEquals("You need to have a title to update your campaign", exception.getMessage());
         verify(campaignRepository, never()).save(any());
     }
 }
