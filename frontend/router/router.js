@@ -47,7 +47,7 @@ async function handleRoute() {
 
 const routes = {
     '#/': Views.getHomePage,
-    '#/example': Views.functionToRenderTheComponent
+    '#/example': Views.functionToRenderTheComponent,
     '#/createCampaign': Views.getCreateCampaignForm
 }
 
