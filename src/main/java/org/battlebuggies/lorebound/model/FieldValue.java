@@ -44,4 +44,15 @@ public class FieldValue {
     public void setArticle(Article article) {
         this.article = article;
     }
+
+    public FieldValue(int id, String value, TemplateField templateField, Article article) {
+        this.id = id;
+        this.value = value;
+        this.templateField = templateField;
+        this.article = article;
+    }
+
+    public FieldValue() {
+
+    }
 }

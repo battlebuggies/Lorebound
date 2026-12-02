@@ -25,6 +25,15 @@ public class ArticleType {
     )
     private Set<TemplateField> fields;
 
+    public ArticleType(int id, String type, List<Article> articles, Set<TemplateField> fields) {
+        this.id = id;
+        this.type = type;
+        this.articles = articles;
+        this.fields = fields;
+    }
+
+    public ArticleType() {}
+
     public int getId() {
         return id;
     }

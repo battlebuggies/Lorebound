@@ -37,7 +37,9 @@ public class Article {
     private ArticleType articleType;
 
 
-    @OneToMany(mappedBy = "article", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "article",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
     private List<FieldValue> fields;
 
 
