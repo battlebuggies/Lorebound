@@ -1,8 +1,13 @@
+import {getCampaignFormHTML, readCampaignForm} from "../campaign-forms/form.js";
 
-import { getCampaignFormHTML } from "../campaign-forms/form.js";
+export function getLandingPage() {
+    return "<h1>Landing Page</h1>";
+}
 
 export function renderCampaignLandingPage(campaigns, onOpenCampaign, onCreateCampaign) {
-    const app = document.getElementById("app");
+    console.log(campaigns);
+    console.log("in the render campaign function")
+    const app = document.getElementById("content");
 
     app.innerHTML = `
         <h1>Campaigns</h1>
@@ -31,8 +36,8 @@ export function renderCampaignLandingPage(campaigns, onOpenCampaign, onCreateCam
     });
 }
 
-export function renderCampaignDetails(campaign, onBack) {
-    const app = document.getElementById("app");
+export function renderCampaignDetails(campaign, onBack, onEdit) {
+    const app = document.getElementById("content");
 
     app.innerHTML = `
         <button id="back-btn">← Back to campaigns</button>
@@ -44,17 +49,53 @@ export function renderCampaignDetails(campaign, onBack) {
              class="campaign-detail-banner">
 
         <p>${campaign.description || "No description available."}</p>
+        
+        <button id="edit-campaign-btn">edit Campaign</button>
+        
+        
     `;
 
     document.getElementById("back-btn")
         .addEventListener("click", onBack);
+
+    document.getElementById("edit-campaign-btn")
+        .addEventListener("click", () => {
+            onEdit(campaign.id);
+        });
 }
 
-export function renderCreateCampaignForm(onBack) {
-    const app = document.getElementById("app");
+export function renderCreateCampaignForm(
+    onBack,
+    onCreate,
+    mode = "create",
+    onUpdate = null,
+    existingCampaign = null) {
 
-    app.innerHTML = getCampaignFormHTML("create");
+    const content = document.getElementById("content");
 
+    // First, insert the form into the page
+    content.innerHTML = getCampaignFormHTML(mode);
+
+    // Now the buttons and form exist
     document.getElementById("back-btn")
         .addEventListener("click", onBack);
+
+    document.getElementById("campaign-form")
+        .addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            try {
+                const campaign = readCampaignForm();
+
+                if (mode === "edit") {
+                    await onUpdate(campaign, existingCampaign.id);
+                } else {
+                    await onCreate(campaign);
+                }
+
+            } catch (error) {
+                console.error("Save failed:", error);
+                alert("Could not save campaign: " + error.message);
+            }
+        });
 }

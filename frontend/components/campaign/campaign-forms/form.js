@@ -1,4 +1,4 @@
-export function getCampaignFormHTML(mode = "create"){
+export function getCampaignFormHTML(mode = "create") {
     const isEdit = mode === "edit";
     return `
         <h1 id="header">${isEdit ? "Edit campaign" : "Create campaign"}</h1>
@@ -15,13 +15,13 @@ export function getCampaignFormHTML(mode = "create"){
 }
 
 export function fillCampaignForm(campaign = {}) {
-document.getElementById("campaign-title").value = campaign.title ?? "";
+    document.getElementById("campaign-title").value = campaign.title ?? "";
     document.getElementById("campaign-description").value = campaign.description ?? "";
     document.getElementById("campaign-banner").value = campaign.bannerPath ?? "";
 }
 
 export function readCampaignForm() {
-    return{
+    return {
         title: document.getElementById("campaign-title").value.trim(),
         description: document.getElementById("campaign-description").value.trim(),
         bannerPath: document.getElementById("campaign-banner").value.trim(),
