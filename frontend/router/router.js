@@ -1,14 +1,13 @@
-// This will be the main entry point into the components 
-// Our "Main.js"
-// 
+// This router exposes two main methods:
+// handleRoute() and setupHashRouting()
+// The setup starts the event listeners and handleRoute() deals with the paths
+import * as Views from "../views/views.js";
+import {HttpError} from "../errors/error";
 
 // Constants
 const appDiv = document.getElementById('content');
 let routeRequestId = 0;
 
-
-// This function will handle the routing and checking the window event for
-// for updates when the user clicks any anchor <a></a> tags
 async function handleRoute() {
     const fullHash = window.location.hash === '#' ? '#/' : window.location.hash || '#/';
     const requestId = ++routeRequestId;
@@ -26,7 +25,7 @@ async function handleRoute() {
         content = await renderView(params);
     } catch (err) {
         if (err instanceof HttpError && err.status === 403) {
-            content = Views.getForbiddenPage();
+           // content = Views.getForbiddenPage();
         } else {
             console.error('Route failed', fullHash, err);
             content = '<p>Something went wrong loading this page.</p>';
@@ -47,8 +46,9 @@ async function handleRoute() {
     }
 
 const routes = {
-/': Views.getHomePage,
-    '#/': Views.functionToRenderTheComponent
+    '#/': Views.getHomePage,
+    '#/example': Views.functionToRenderTheComponent
+    '#/createCampaign': Views.getCreateCampaignForm
 }
 
 // This starts the event listener for the hash change and calls handleroute when needed
@@ -56,10 +56,7 @@ const routes = {
 function setupHashRouting() {
     window.addEventListener('hashchange', handleRoute);
     window.addEventListener('load', handleRoute);
-    appDiv.addEventListener('submit', function (event) {
-        if (event.target.id === 'checkout-form') {
-            Checkout.handleCheckoutSubmit(event);
-        }
-    })
 }
+
+export { setupHashRouting, handleRoute };
 
