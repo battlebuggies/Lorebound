@@ -1,6 +1,7 @@
 package org.battlebuggies.lorebound.service;
 
 
+import jakarta.persistence.EntityNotFoundException;
 import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.repository.CampaignRepository;
 import org.springframework.stereotype.Service;
@@ -29,7 +30,7 @@ public class CampaignService {
     public void deleteCampaignById(int id) {
         Campaign campaign = campaignRepository.findById(id)
                 .orElseThrow
-                        (() -> new IllegalArgumentException("Campaign with id: " + id + " was not found"));
+                        (() -> new EntityNotFoundException("Campaign with id: " + id + " was not found"));
 
         campaignRepository.delete(campaign);
     }
