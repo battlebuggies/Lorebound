@@ -2,7 +2,7 @@
 // handleRoute() and setupHashRouting()
 // The setup starts the event listeners and handleRoute() deals with the paths
 import * as Views from "../views/views.js";
-import {HttpError} from "../errors/error";
+import {HttpError} from "../errors/error.js";
 
 // Constants
 const appDiv = document.getElementById('content');
@@ -40,15 +40,14 @@ async function handleRoute() {
     appDiv.innerHTML = content;
 
     // If the user clicks a specific # path then >
-    if (fullHash === '#/example') {
-       // Component.function();
-    }
+        if (fullHash === '#/') {
+           Views.getActionBarItems();
+        }
     }
 
 const routes = {
-    '#/': Views.getHomePage,
-    '#/example': Views.functionToRenderTheComponent,
-    '#/createCampaign': Views.getCreateCampaignForm
+    '#/': Views.getLandingPage,
+    '#/createArticle': Views.getCreateArticle,
 }
 
 // This starts the event listener for the hash change and calls handleroute when needed
