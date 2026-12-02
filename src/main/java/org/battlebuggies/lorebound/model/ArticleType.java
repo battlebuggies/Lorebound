@@ -24,4 +24,12 @@ public class ArticleType {
             inverseJoinColumns = @JoinColumn(name = "field_id")
     )
     private Set<TemplateField> fields;
+
+    public int getId() {
+        return id;
+    }
+
+    public String getType() {
+        return type;
+    }
 }

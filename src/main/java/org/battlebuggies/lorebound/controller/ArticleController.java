@@ -1,23 +1,39 @@
 package org.battlebuggies.lorebound.controller;
 
+import org.battlebuggies.lorebound.model.Article;
 import org.battlebuggies.lorebound.model.dto.ArticleCreate;
+import org.battlebuggies.lorebound.model.dto.ArticleEdit;
+import org.battlebuggies.lorebound.model.dto.ArticleResponse;
 import org.battlebuggies.lorebound.service.ArticleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:63342")
 public class ArticleController {
 
     @Autowired
     private ArticleService articleService;
 
     @PostMapping("/create-article")
-    public void createArticle(ArticleCreate articleRequest) {
-        articleService.createArticle(articleRequest);
+    public ResponseEntity<Integer> createArticle(ArticleCreate articleRequest) {
+        int articleID = articleService.createArticle(articleRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(articleID);
+    }
+
+    @GetMapping("/article/{id}")
+    public ResponseEntity<ArticleResponse> getArticle(@PathVariable int id) {
+        ArticleResponse article = articleService.getArticle(id);
+        return ResponseEntity.ok(article);
+    }
+
+    @PutMapping("/article/{id}")
+    public ResponseEntity<Void> updateArticle(@PathVariable int id, @RequestBody ArticleEdit request){
+        articleService.updateArticle(id, request);
+        return ResponseEntity.noContent().build(); // This returns 204 on success
     }
 }
+
