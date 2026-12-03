@@ -20,4 +20,28 @@ public class FieldValue {
     @ManyToOne
     @JoinColumn(name = "article_id")
     private Article article;
+
+    public String getValue() {
+        return value;
+    }
+
+    public void setValue(String value) {
+        this.value = value;
+    }
+
+    public TemplateField getTemplateField() {
+        return templateField;
+    }
+
+    public void setTemplateField(TemplateField templateField) {
+        this.templateField = templateField;
+    }
+
+    public Article getArticle() {
+        return article;
+    }
+
+    public void setArticle(Article article) {
+        this.article = article;
+    }
 }

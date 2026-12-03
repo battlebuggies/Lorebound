@@ -39,7 +39,7 @@ export function getCreateArticle() {
     <input type="url"
            name="imgPath"
            id="imgPath"
-           required
+        
            placeholder="e.g:https://example.com/image.jpg " />
   </div>
 
@@ -74,18 +74,18 @@ export function getCreateArticle() {
     <small>Leave unchecked to save the article as a draft.</small>
   </div>
   
- ${articleFields.map( templateField =>
-     `<div class="form">
-         <label>${templateField}</label>
-         <input type="text" id="${templateField}">
-     </div>`
+${articleFields.map((templateField, index) =>
+        `<div class="form">
+        <label for="field-${index}">${templateField}</label>
+        <input type="text"
+               name="fields"
+               id="field-${index}">
+    </div>`
     ).join("")}
 
   <div class="form">
     <input type="submit" value="Create article" />
   </div>
-
-</form>
-    `
+</form>`
 }
 

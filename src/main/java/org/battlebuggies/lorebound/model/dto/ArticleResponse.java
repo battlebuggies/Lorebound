@@ -16,6 +16,6 @@ public record ArticleResponse(
         String imgPath,
         boolean isPublished,
         Set<String> tags,
-        List<FieldValue> fields
+        List<String> fields
 ) {
 }

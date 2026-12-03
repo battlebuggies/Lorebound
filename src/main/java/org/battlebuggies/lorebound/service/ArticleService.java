@@ -3,10 +3,7 @@ package org.battlebuggies.lorebound.service;
 import jakarta.transaction.Transactional;
 import org.battlebuggies.lorebound.exceptions.ArticleTypeNotFound;
 import org.battlebuggies.lorebound.exceptions.CampaignNotFound;
-import org.battlebuggies.lorebound.model.Article;
-import org.battlebuggies.lorebound.model.ArticleType;
-import org.battlebuggies.lorebound.model.Campaign;
-import org.battlebuggies.lorebound.model.Tag;
+import org.battlebuggies.lorebound.model.*;
 import org.battlebuggies.lorebound.model.dto.ArticleCreate;
 import org.battlebuggies.lorebound.model.dto.ArticleEdit;
 import org.battlebuggies.lorebound.model.dto.ArticleResponse;
@@ -37,9 +34,7 @@ public class ArticleService {
     @Autowired
     ArticleTypeRepository articleTypeRepository;
 
-    @Autowired
-    ArticleTemplateService articleTemplateService;
-
+    //TODO: private List<FieldValue> fields;  From Database. Should be seeded onstart of spring application
     public int createArticle(ArticleCreate request) {
         Set<Tag> ourTags =  new TreeSet<>(Comparator.comparing(Tag::getTitle));
         String[] tags = request.tags().split(",");
@@ -49,6 +44,7 @@ public class ArticleService {
             ourTags.add(currentTag);
             tagRepository.save(currentTag);
         }
+
 
         Article article = new Article();
         Campaign campaign = campaignRepository.findById(request.campaignId()).orElseThrow(
@@ -62,18 +58,23 @@ public class ArticleService {
         article.setType(articleType);
         // Instead of having a service, should look up in the database for the templates.
         //So that it can be changed without restarting the Spring Application and easier changed.
-        article.setBody(articleTemplateService.generateTemplate(articleType.getType()));
+        article.setBody("");
         article.setCampaign(campaign);
         article.setTags(ourTags);
         article.setImgPath(request.imgPath());
         article.setStatus(request.isPublished());
+
+        List<FieldValue> articleFieldValues = new ArrayList<>();
+        for (String fields: request.fields()) {
+            FieldValue value = new FieldValue();
+            value.setArticle(article);
+            value.setValue(fields);
+            articleFieldValues.add(value);
+        }
+
+        article.setFields(articleFieldValues);
+
         Article savedArticle = articleRepository.save(article);
-
-        //TODO: Populate Field Values
-
-        //TODO: private List<FieldValue> fields;  From Database. Should be seeded onstart of spring application
-
-        System.out.println(request);
         return savedArticle.getId();
     }
 
@@ -82,6 +83,11 @@ public class ArticleService {
         Article article = articleRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Article not found"));
+
+        List<String> fields = new ArrayList<>();
+        for (FieldValue value : article.getFields()){
+            fields.add(value.getValue());
+        }
 
         return new ArticleResponse(
                 article.getId(),
@@ -92,7 +98,7 @@ public class ArticleService {
                 article.getImgPath(),
                 article.isStatus(),
                 article.getTags().stream().map(Tag::getTitle).collect(Collectors.toSet()),
-                article.getFields()
+                fields
         );
     }
 
