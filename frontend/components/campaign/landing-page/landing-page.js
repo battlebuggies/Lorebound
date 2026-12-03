@@ -1,4 +1,4 @@
-import {getCampaignFormHTML, readCampaignForm} from "../campaign-forms/form.js";
+import {getCampaignFormHTML, readCampaignForm, fillCampaignForm} from "../campaign-forms/form.js";
 
 export function getLandingPage() {
     return "<h1>Landing Page</h1>";
@@ -36,7 +36,7 @@ export function renderCampaignLandingPage(campaigns, onOpenCampaign, onCreateCam
     });
 }
 
-export function renderCampaignDetails(campaign, onBack, onEdit) {
+export function renderCampaignDetails(campaign, onBack, onEdit, onDelete) {
     const app = document.getElementById("content");
 
     app.innerHTML = `
@@ -50,10 +50,11 @@ export function renderCampaignDetails(campaign, onBack, onEdit) {
 
         <p>${campaign.description || "No description available."}</p>
         
-        <button id="edit-campaign-btn">edit Campaign</button>
-        
+        <button id="edit-campaign-btn">Edit Campaign</button>        
         
     `;
+
+
 
     document.getElementById("back-btn")
         .addEventListener("click", onBack);
@@ -62,6 +63,9 @@ export function renderCampaignDetails(campaign, onBack, onEdit) {
         .addEventListener("click", () => {
             onEdit(campaign.id);
         });
+
+    document.getElementById("delete-campaign-btn")
+        .addEventListener("click", () => onDelete(campaign.id))
 }
 
 export function renderCreateCampaignForm(
@@ -73,8 +77,12 @@ export function renderCreateCampaignForm(
 
     const content = document.getElementById("content");
 
-    // First, insert the form into the page
+    // First, insert the form into the page, fills the data with existing data if its an edit
     content.innerHTML = getCampaignFormHTML(mode);
+    if (mode === "edit" && existingCampaign) {
+        fillCampaignForm(existingCampaign);
+
+    }
 
     // Now the buttons and form exist
     document.getElementById("back-btn")

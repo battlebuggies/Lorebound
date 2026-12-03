@@ -41,7 +41,8 @@ export function openCampaign(id) {
         renderCampaignDetails(
             campaign,
             showCampaigns,
-            showEditCampaign
+            showEditCampaign,
+            deleteCampaign,
         );
     }
 }
@@ -113,5 +114,13 @@ async function updateCampaign(campaign, id) {
     );
 }
 
+async function deleteCampaign(campaign, id) {
+    await saveCampaign(
+        `${API_BASE_URL}/campaign/remove/${id}`,
+        "DELETE"
+    );
+
+    await loadCampaigns();
+}
 // Start application
 document.addEventListener("DOMContentLoaded", loadCampaigns);

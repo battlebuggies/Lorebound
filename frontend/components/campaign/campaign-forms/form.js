@@ -9,8 +9,11 @@ export function getCampaignFormHTML(mode = "create") {
         
             <button type="submit">${isEdit ? "Save changes" : "Create"}</button>
             <button type="button" id="back-btn"> back </button>
-        </form>    
-           
+            
+<!--         Uses the condition isEdit or Create to hide or show the btn-->
+            ${isEdit ? '<button type="button" id="delete-campaign-btn">Delete Campaign</button>' : ''}        
+</form>    
+        
     `;
 }
 
