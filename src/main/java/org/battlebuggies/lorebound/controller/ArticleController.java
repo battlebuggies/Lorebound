@@ -35,5 +35,6 @@ public class ArticleController {
         articleService.updateArticle(id, request);
         return ResponseEntity.noContent().build(); // This returns 204 on success
     }
+
 }
 

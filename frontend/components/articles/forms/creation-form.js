@@ -1,6 +1,8 @@
+let type = "";
+
 function setupCreateArticle() {
     let path = window.location.hash;
-    let type = decodeURIComponent(
+    type = decodeURIComponent(
             path.substring('#/createArticle'.length)).toLowerCase();
     type = type.replace("/", "");
 
@@ -8,9 +10,9 @@ function setupCreateArticle() {
     //TODO: populate the articleFields map with articleType and its associated fieldValue
     //NOTE: Make sure that articleType is a small letter
     articleFields.set("item", ["Damage", "Item Type", "Skill Level"])
-    articleFields.set("organization", ["Name", "Guild Hall", "Dungeon"])
-    articleFields.set("religion", ["God", "Patron Saint", "Type"])
-    articleFields.set("monster", ["Beast", "Appearance", "Habitat", "Behaviour"])
+    articleFields.set("organization", ["Name", "Guild Hall", "Dungeon"]);
+    articleFields.set("religion", ["God", "Patron Saint", "Type"]);
+    articleFields.set("monster", ["Beast", "Appearance", "Habitat", "Behaviour"]);
 
     return articleFields.get(type);
 }
@@ -22,7 +24,7 @@ export function getCreateArticle() {
       method="post"
       class="article-creation-form">
 
-  <h1 id="form-title">Create article</h1>
+  <h1 id="form-title">Create ${type}</h1>
 
   <div class="form">
     <label for="title">Enter the title: </label>
@@ -44,7 +46,7 @@ export function getCreateArticle() {
   <!-- Javascript vil injecte formen her ved at bruge URLSearchParams
   for at tage pathen (fx localhost:4000/create-article/{type})
   og så smide det ind i inputtens value felt naar formen loades. -->
-  <input type="hidden" name="type" id="type-input">
+  <input type="hidden" name="type" id="type-input" value="${type}">
 
   <input type="hidden" name="campaignId" id="campaignId" value="1">
 
@@ -84,13 +86,6 @@ export function getCreateArticle() {
   </div>
 
 </form>
-    
-    
-    
-    
     `
-
-
-
 }
 

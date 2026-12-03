@@ -1,5 +1,8 @@
 package org.battlebuggies.lorebound.model.dto;
 
+import org.battlebuggies.lorebound.model.FieldValue;
+
+import java.util.List;
 import java.util.Set;
 
 // Different from ArticleCreate because articlecreate is what goes INTO the backend
@@ -12,6 +15,7 @@ public record ArticleResponse(
         String body,
         String imgPath,
         boolean isPublished,
-        Set<String> tags
+        Set<String> tags,
+        List<FieldValue> fields
 ) {
 }

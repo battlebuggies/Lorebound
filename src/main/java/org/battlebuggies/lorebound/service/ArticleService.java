@@ -69,6 +69,8 @@ public class ArticleService {
         article.setStatus(request.isPublished());
         Article savedArticle = articleRepository.save(article);
 
+        //TODO: Populate Field Values
+
         //TODO: private List<FieldValue> fields;  From Database. Should be seeded onstart of spring application
 
         System.out.println(request);
@@ -89,7 +91,8 @@ public class ArticleService {
                 article.getBody(),
                 article.getImgPath(),
                 article.isStatus(),
-                article.getTags().stream().map(Tag::getTitle).collect(Collectors.toSet())
+                article.getTags().stream().map(Tag::getTitle).collect(Collectors.toSet()),
+                article.getFields()
         );
     }
 

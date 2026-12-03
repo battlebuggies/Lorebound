@@ -58,6 +58,7 @@ async function handleRoute() {
 const routes = {
     '#/': Views.getLandingPage,
     '#/createArticle': Views.getCreateArticle,
+    '#/viewArticle': Views.getArticle
 }
 
 // This starts the event listener for the hash change and calls handleroute when needed
