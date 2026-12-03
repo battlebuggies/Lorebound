@@ -49,6 +49,17 @@ export function getCreateArticle() {
   <input type="hidden" name="type" id="type-input" value="${type}">
 
   <input type="hidden" name="campaignId" id="campaignId" value="1">
+  
+  <div class="form">
+    <label for="body">Article body:</label>
+    <textarea
+        name="body"
+        id="body"
+        rows="10"
+        placeholder="Write your article here..."
+        required
+    ></textarea>
+   </div>
 
   <div class="form">
     <label for="tags">Write tags for the article: </label>

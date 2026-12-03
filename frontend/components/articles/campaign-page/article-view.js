@@ -1,7 +1,7 @@
 const BASE_URL = "http://localhost:8080/"
 async function setupArticle() {
     // TODO: Connect to backend
-    let res = await fetch(BASE_URL + "article/31");
+    let res = await fetch(BASE_URL + "article/34");
 
     if (!res.ok) {
         throw new Error(`Failed to fetch article: ${res.status}`);

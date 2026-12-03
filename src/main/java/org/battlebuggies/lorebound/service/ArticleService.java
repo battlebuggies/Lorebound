@@ -45,7 +45,6 @@ public class ArticleService {
             tagRepository.save(currentTag);
         }
 
-
         Article article = new Article();
         Campaign campaign = campaignRepository.findById(request.campaignId()).orElseThrow(
                 () -> new CampaignNotFound("Couldn't find a campaign to populate article in create articles: " + request.campaignId()));
@@ -56,9 +55,7 @@ public class ArticleService {
 
         article.setTitle(request.title());
         article.setType(articleType);
-        // Instead of having a service, should look up in the database for the templates.
-        //So that it can be changed without restarting the Spring Application and easier changed.
-        article.setBody("");
+        article.setBody(request.body());
         article.setCampaign(campaign);
         article.setTags(ourTags);
         article.setImgPath(request.imgPath());
@@ -75,6 +72,7 @@ public class ArticleService {
         article.setFields(articleFieldValues);
 
         Article savedArticle = articleRepository.save(article);
+        System.out.println("Article + " + savedArticle.getId() + " Body: " + savedArticle.getBody());
         return savedArticle.getId();
     }
 
