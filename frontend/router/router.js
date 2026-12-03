@@ -41,13 +41,14 @@ async function handleRoute() {
     appDiv.innerHTML = content;
 
     // If the user clicks a specific # path then >
+    //
     if (fullHash === '#/') {
         Views.showCampaigns()
     }
 
 
 }
-
+// Lists all campaigns, and can interact with campaign
 const routes = {
     '#/': Views.getLandingPage,
     '#/campaign': Views.getLandingPage,
