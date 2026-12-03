@@ -1,6 +1,5 @@
 package org.battlebuggies.lorebound.service;
 
-
 import jakarta.persistence.EntityNotFoundException;
 import org.battlebuggies.lorebound.dto.CampaignDTO;
 import org.battlebuggies.lorebound.model.Campaign;
@@ -16,6 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 
@@ -290,5 +290,30 @@ class CampaignServiceTest {
 
         assertEquals("You need to have a title to update your campaign", exception.getMessage());
         verify(campaignRepository, never()).save(any());
+    }
+
+    @Test
+    void deleteCampaignById_ShouldDeleteCampaign_WhenIdExists() {
+
+        Campaign campaign = campaigns.getFirst();
+        when(campaignRepository.findById(campaign.getId())).thenReturn(Optional.of(campaign));
+
+        campaignService.deleteCampaignById(campaign.getId());
+
+        verify(campaignRepository).findById(campaign.getId());
+        verify(campaignRepository).delete(campaign);
+    }
+
+    @Test
+    void deleteCampaignById_ShouldThrow_WhenIdDoesNotExist() {
+
+        int id = 99;
+
+        when(campaignRepository.findById(id)).thenReturn(Optional.empty());
+
+        assertThrows(EntityNotFoundException.class, () -> campaignService.deleteCampaignById(id));
+
+        verify(campaignRepository).findById(id);
+        verify(campaignRepository, never()).delete(any(Campaign.class));
     }
 }
