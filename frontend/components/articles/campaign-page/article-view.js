@@ -12,12 +12,10 @@ async function setupArticle() {
 
 export async function getArticle() {
     let article = await setupArticle();
-    console.log(article);
     let user_has_role_admin = true;
     return `
         <div class="article-view">
             <h1>${article.title}</h1>
-            <button onclick="deleteArticle(article.id)"></button>
 
             <img src="${article.imgPath}" 
                  alt="${article.title}">

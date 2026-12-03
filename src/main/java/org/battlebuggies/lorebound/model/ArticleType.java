@@ -50,4 +50,12 @@ public class ArticleType {
     public void setFields(Set<TemplateField> fields) {
         this.fields = fields;
     }
+
+    public Set<TemplateField> getFields() {
+        return fields;
+    }
+
+    public void setFields(Set<TemplateField> fields) {
+        this.fields = fields;
+    }
 }
