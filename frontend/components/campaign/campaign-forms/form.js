@@ -17,7 +17,7 @@ export function getCampaignFormHTML(mode = "create") {
 
             <label>
                 Banner URL:
-                <input required type="url" id="campaign-banner">
+                <input type="url" id="campaign-banner">
             </label>
 
             <button type="submit">

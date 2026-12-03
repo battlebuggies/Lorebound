@@ -80,7 +80,7 @@ function showEditCampaign(id) {
 }
 
 // API request helper
-async function saveCampaign(url, method, campaign) {
+async function getCampaign(url, method, campaign) {
     const response = await fetch(url, {
         method,
         headers: {
@@ -98,7 +98,7 @@ async function saveCampaign(url, method, campaign) {
 
 // Create campaign function
 async function createCampaign(campaign) {
-    await saveCampaign(
+    await getCampaign(
         `${API_BASE_URL}/campaign`,
         "POST",
         campaign
@@ -107,15 +107,17 @@ async function createCampaign(campaign) {
 
 // Update campaign function
 async function updateCampaign(campaign, id) {
-    await saveCampaign(
+    await getCampaign(
         `${API_BASE_URL}/campaign/${id}`,
         "PUT",
         campaign
     );
+
+    await loadCampaigns();
 }
 
 export async function deleteCampaign(campaign, id) {
-    await saveCampaign(
+    await getCampaign(
         `${API_BASE_URL}/campaign/remove/${id}`,
         "DELETE"
     );
