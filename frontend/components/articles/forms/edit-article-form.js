@@ -1,9 +1,65 @@
-console.log("Javascript loaded")
-const API_URL = "http://localhost:8080"; //Shuold be changed in production
+const API_URL = "http://localhost:8080";
 
-const params = new URLSearchParams(window.location.search);
-const articleId = params.get("id");
-console.log("Article ID:", articleId);
+let articleId;
+
+export function getEditArticle() {
+    return `
+    <form id="article-edit-form" class="article-edit-form">
+
+        <h1 id="form-title">Edit Article</h1>
+
+        <div class="form">
+            <label for="title">Title:</label>
+            <input type="text" id="title" required>
+        </div>
+
+        <div class="form">
+            <label for="imgPath">Image URL:</label>
+            <input type="url" id="imgPath">
+        </div>
+
+        <div class="form">
+            <label for="tags">Tags:</label>
+            <input type="text" id="tags">
+            <small>Separate each tag with a comma.</small>
+        </div>
+
+        <div class="form">
+            <label for="body">Article body:</label>
+            <textarea id="body" rows="20"></textarea>
+        </div>
+
+        <div class="form">
+            <div class="form-checkbox">
+                <input type="checkbox" id="isPublished">
+                <label for="isPublished">Published</label>
+            </div>
+        </div>
+
+        <div class="form">
+            <input type="submit" value="Save changes">
+        </div>
+
+    </form>`;
+}
+
+export async function setupEditArticle() {
+    let path = window.location.hash;
+
+    articleId = path
+        .substring("#/editArticle".length)
+        .replace("/", "");
+
+    if (!articleId) {
+        alert("No article ID provided.");
+        return;
+    }
+
+    document.getElementById("article-edit-form")
+        .addEventListener("submit", saveArticle);
+
+    await loadArticle();
+}
 
 async function loadArticle() {
     try {
@@ -16,31 +72,26 @@ async function loadArticle() {
         }
 
         const article = await response.json();
+
         console.log("Received article:", article);
 
         document.getElementById("title").value = article.title;
+
         document.getElementById("imgPath").value = article.imgPath ?? "";
+
         document.getElementById("body").value = article.body ?? "";
-        document.getElementById("tags").value = article.tags.join(", ");
+
+        document.getElementById("tags").value = (article.tags ?? []).join(", ");
+
         document.getElementById("isPublished").checked = article.isPublished;
 
-        document.getElementById("form-title").textContent =
-            `Edit ${article.type}`;
+        document.getElementById("form-title").textContent = `Edit ${article.type}`;
 
     } catch (error) {
         console.error(error);
         alert("Failed to load article.");
     }
 }
-
-if (articleId) {
-    loadArticle();
-} else {
-    alert("No article ID provided.");
-}
-
-document.getElementById("article-edit-form")
-    .addEventListener("submit", saveArticle);
 
 async function saveArticle(event) {
     event.preventDefault();
@@ -50,6 +101,7 @@ async function saveArticle(event) {
         body: document.getElementById("body").value,
         imgPath: document.getElementById("imgPath").value,
         isPublished: document.getElementById("isPublished").checked,
+
         tags: document.getElementById("tags").value
             .split(",")
             .map(tag => tag.trim())
@@ -79,4 +131,3 @@ async function saveArticle(event) {
         alert("Failed to update article.");
     }
 }
-

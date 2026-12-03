@@ -2,3 +2,4 @@ export {getActionBarItems} from './../components/articles/campaign-page/action-b
 export {getLandingPage} from './../components/landing-page/landing-page.js'
 export {getCreateArticle} from './../components/articles/forms/creation-form.js'
 export {getArticle} from './../components/articles/campaign-page/article-view.js'
+export {getEditArticle, setupEditArticle} from './../components/articles/forms/edit-article-form.js'

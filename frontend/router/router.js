@@ -20,6 +20,14 @@ async function handleRoute() {
             params.set("type", type);
             path = '#/createArticle';
     }
+    if (path.startsWith("#/editArticle/")) {
+        const articleId = decodeURIComponent(
+            path.substring("#/editArticle/".length)
+        );
+
+        params.set("id", articleId);
+        path = "#/editArticle";
+    }
 
     const renderView = routes[path];
 
@@ -53,12 +61,17 @@ async function handleRoute() {
         }
         if (fullHash === '#/createArticle') {
         }
+
+        if (path === '#/editArticle' && document.getElementById("article-edit-form")) {
+            await Views.setupEditArticle(params);
+        }
     }
 
 const routes = {
     '#/': Views.getLandingPage,
     '#/createArticle': Views.getCreateArticle,
-    '#/viewArticle': Views.getArticle
+    '#/viewArticle': Views.getArticle,
+    '#/editArticle': Views.getEditArticle
 }
 
 // This starts the event listener for the hash change and calls handleroute when needed
