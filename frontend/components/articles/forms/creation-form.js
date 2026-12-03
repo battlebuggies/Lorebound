@@ -1,68 +1,22 @@
-const url = new URLSearchParams(window.location.search);
-//const type = url.get("type").toLowerCase();
-const type = "monster";
-const typeFormField = document.getElementById("type-input");
-
-// // Take the type from the url and inject it into the form for submission
-// typeFormField.value = type;
-
-// if (type) {
-//     document.getElementById("form-title").textContent =
-//         "Create " + type;
-// }
-// const form = document.querySelector(".article-creation-form");
-//
-
-// function setupEventListener() {
-//     form.addEventListener("submit", async function (event) {
-//         event.preventDefault();
-//
-//         const formData = new URLSearchParams(new FormData(form));
-//
-//         try {
-//             const response = await fetch(form.action, {
-//                 method: "POST",
-//                 body: formData
-//             });
-//
-//             if (!response.ok) {
-//                 throw new Error("Could not create article");
-//             }
-//
-//             const articleId = await response.json();
-//
-//             window.location.href = `edit-article-form.html?id=${articleId}`;
-//
-//         } catch (error) {
-//             console.error(error);
-//             alert("Failed to create article.");
-//         }
-//     });
-// }
-
 function setupCreateArticle() {
     let path = window.location.hash;
-    console.log("any");
-    console.log(path);
-    const type = decodeURIComponent(
+    let type = decodeURIComponent(
             path.substring('#/createArticle'.length)).toLowerCase();
+    type = type.replace("/", "");
 
     let articleFields = new Map();
     //TODO: populate the articleFields map with articleType and its associated fieldValue
-
-    articleFields.set("Item", ["Damage", "Item Type", "Skill Level"])
-    articleFields.set("Organization", ["Name", "Guild Hall", "Dungeon"])
-    articleFields.set("Religion", ["God", "Patron Saint", "Type"])
-    articleFields.set("Monster", ["Beast", "Appearance", "Habitat", "Behaviour"])
-
-    console.log(articleFields);
+    //NOTE: Make sure that articleType is a small letter
+    articleFields.set("item", ["Damage", "Item Type", "Skill Level"])
+    articleFields.set("organization", ["Name", "Guild Hall", "Dungeon"])
+    articleFields.set("religion", ["God", "Patron Saint", "Type"])
+    articleFields.set("monster", ["Beast", "Appearance", "Habitat", "Behaviour"])
 
     return articleFields.get(type);
 }
 
 export function getCreateArticle() {
     let articleFields = setupCreateArticle();
-    console.log(articleFields);
     return `
     <form action="http://localhost:8080/create-article"
       method="post"
