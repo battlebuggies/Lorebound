@@ -35,6 +35,8 @@ export function getEditArticle() {
                 <label for="isPublished">Published</label>
             </div>
         </div>
+        
+        <div id="article-fields"></div>
 
         <div class="form">
             <input type="submit" value="Save changes">
@@ -87,6 +89,8 @@ async function loadArticle() {
 
         document.getElementById("form-title").textContent = `Edit ${article.type}`;
 
+        renderArticleFields(article.fields ?? []);
+
     } catch (error) {
         console.error(error);
         alert("Failed to load article.");
@@ -105,7 +109,13 @@ async function saveArticle(event) {
         tags: document.getElementById("tags").value
             .split(",")
             .map(tag => tag.trim())
-            .filter(tag => tag !== "")
+            .filter(tag => tag !== ""),
+        fields: Array.from(
+            document.querySelectorAll(".article-field")
+        ).map(input => ({
+            templateFieldId: Number(input.dataset.templateFieldId),
+            value: input.value
+        }))
     };
 
     try {
@@ -130,4 +140,33 @@ async function saveArticle(event) {
         console.error(error);
         alert("Failed to update article.");
     }
+}
+
+function renderArticleFields(fields) {
+
+    const container = document.getElementById("article-fields");
+
+    container.replaceChildren();
+
+    fields.forEach((field, index) => {
+
+        const div = document.createElement("div");
+        div.className = "form";
+
+        const label = document.createElement("label");
+        label.htmlFor = `field-${index}`;
+        label.textContent = field.title;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.id = `field-${index}`;
+        input.className = "article-field";
+        input.value = field.value ?? "";
+
+        input.dataset.templateFieldId =
+            field.templateFieldId;
+
+        div.append(label, input);
+        container.appendChild(div);
+    });
 }

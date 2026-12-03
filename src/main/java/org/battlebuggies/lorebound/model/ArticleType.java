@@ -32,4 +32,12 @@ public class ArticleType {
     public String getType() {
         return type;
     }
+
+    public Set<TemplateField> getFields() {
+        return fields;
+    }
+
+    public void setFields(Set<TemplateField> fields) {
+        this.fields = fields;
+    }
 }

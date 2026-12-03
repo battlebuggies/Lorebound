@@ -1,24 +1,28 @@
 let type = "";
 
-function setupCreateArticle() {
-    let path = window.location.hash;
-    type = decodeURIComponent(
-            path.substring('#/createArticle'.length)).toLowerCase();
-    type = type.replace("/", "");
+async function setupCreateArticle(type) {
 
-    let articleFields = new Map();
-    //TODO: populate the articleFields map with articleType and its associated fieldValue
-    //NOTE: Make sure that articleType is a small letter
-    articleFields.set("item", ["Damage", "Item Type", "Skill Level"])
-    articleFields.set("organization", ["Name", "Guild Hall", "Dungeon"]);
-    articleFields.set("religion", ["God", "Patron Saint", "Type"]);
-    articleFields.set("monster", ["Beast", "Appearance", "Habitat", "Behaviour"]);
+    const response = await fetch(
+        `http://localhost:8080/article-types/${encodeURIComponent(type)}/fields`
+    );
 
-    return articleFields.get(type);
+    if (!response.ok) {
+        throw new Error("Could not load template fields");
+    }
+
+    return await response.json();
 }
 
-export function getCreateArticle() {
-    let articleFields = setupCreateArticle();
+export async function getCreateArticle(params) {
+
+    const type = (params.get("type") ?? "")
+        .replace("/", "")
+        .toLowerCase();
+
+    const articleFields = await setupCreateArticle(type);
+
+    console.log("Template fields:", articleFields);
+
     return `
     <form action="http://localhost:8080/create-article"
       method="post"
@@ -85,11 +89,16 @@ export function getCreateArticle() {
     <small>Leave unchecked to save the article as a draft.</small>
   </div>
   
-${articleFields.map((templateField, index) =>
+${articleFields.map((field, index) =>
         `<div class="form">
-        <label for="field-${index}">${templateField}</label>
+        <label for="field-${index}">${field.title}</label>
+
+        <input type="hidden"
+               name="fields[${index}].templateFieldId"
+               value="${field.id}">
+
         <input type="text"
-               name="fields"
+               name="fields[${index}].value"
                id="field-${index}">
     </div>`
     ).join("")}

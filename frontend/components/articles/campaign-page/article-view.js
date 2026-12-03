@@ -1,7 +1,7 @@
 const BASE_URL = "http://localhost:8080/"
 async function setupArticle() {
     // TODO: Connect to backend
-    let res = await fetch(BASE_URL + "article/34");
+    let res = await fetch(BASE_URL + "article/35");
 
     if (!res.ok) {
         throw new Error(`Failed to fetch article: ${res.status}`);
@@ -29,8 +29,8 @@ export async function getArticle() {
 
             <h3>Fields</h3>
 
-            ${article.fields.map(field => `
-                <p>${field}</p>
+           ${article.fields.map(field => `
+                <p>${field.title}: ${field.value}</p>
             `).join("")}
 
             <h3>Tags</h3>

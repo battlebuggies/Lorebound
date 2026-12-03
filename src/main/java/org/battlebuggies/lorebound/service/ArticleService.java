@@ -4,13 +4,8 @@ import jakarta.transaction.Transactional;
 import org.battlebuggies.lorebound.exceptions.ArticleTypeNotFound;
 import org.battlebuggies.lorebound.exceptions.CampaignNotFound;
 import org.battlebuggies.lorebound.model.*;
-import org.battlebuggies.lorebound.model.dto.ArticleCreate;
-import org.battlebuggies.lorebound.model.dto.ArticleEdit;
-import org.battlebuggies.lorebound.model.dto.ArticleResponse;
-import org.battlebuggies.lorebound.repository.ArticleRepository;
-import org.battlebuggies.lorebound.repository.ArticleTypeRepository;
-import org.battlebuggies.lorebound.repository.CampaignRepository;
-import org.battlebuggies.lorebound.repository.TagRepository;
+import org.battlebuggies.lorebound.model.dto.*;
+import org.battlebuggies.lorebound.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -33,6 +28,9 @@ public class ArticleService {
 
     @Autowired
     ArticleTypeRepository articleTypeRepository;
+
+    @Autowired
+    TemplateFieldRepository templateFieldRepository;
 
     //TODO: private List<FieldValue> fields;  From Database. Should be seeded onstart of spring application
     public int createArticle(ArticleCreate request) {
@@ -62,10 +60,22 @@ public class ArticleService {
         article.setStatus(request.isPublished());
 
         List<FieldValue> articleFieldValues = new ArrayList<>();
-        for (String fields: request.fields()) {
+
+        for (FieldValueRequest field : request.fields()) {
+
+            TemplateField templateField = templateFieldRepository
+                    .findById(field.templateFieldId())
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND,
+                            "Template field not found"
+                    ));
+
             FieldValue value = new FieldValue();
+
             value.setArticle(article);
-            value.setValue(fields);
+            value.setTemplateField(templateField);
+            value.setValue(field.value());
+
             articleFieldValues.add(value);
         }
 
@@ -82,9 +92,14 @@ public class ArticleService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Article not found"));
 
-        List<String> fields = new ArrayList<>();
-        for (FieldValue value : article.getFields()){
-            fields.add(value.getValue());
+        List<FieldValueResponse> fields = new ArrayList<>();
+
+        for (FieldValue value : article.getFields()) {
+            fields.add(new FieldValueResponse(
+                    value.getTemplateField().getId(),
+                    value.getTemplateField().getTitle(),
+                    value.getValue()
+            ));
         }
 
         return new ArticleResponse(
@@ -127,7 +142,44 @@ public class ArticleService {
         }
         article.setTags(updatedTags);
 
+        for (FieldValueRequest updatedField : request.fields()) {
+
+            FieldValue existingField = article.getFields()
+                    .stream()
+                    .filter(field ->
+                            field.getTemplateField().getId()
+                                    == updatedField.templateFieldId())
+                    .findFirst()
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.BAD_REQUEST,
+                            "Invalid article field"
+                    ));
+
+            existingField.setValue(updatedField.value());
+        }
+
         articleRepository.save(article);
+    }
+
+    @Transactional
+    public List<TemplateFieldResponse> getTemplateFields(String type) {
+
+        ArticleType articleType = articleTypeRepository
+                .findByTypeIgnoreCase(type)
+                .orElseThrow(() -> new ArticleTypeNotFound(
+                        "Article type not found: " + type
+                ));
+
+        List<TemplateFieldResponse> fields = new ArrayList<>();
+
+        for (TemplateField field : articleType.getFields()) {
+            fields.add(new TemplateFieldResponse(
+                    field.getId(),
+                    field.getTitle()
+            ));
+        }
+
+        return fields;
     }
 
 }
