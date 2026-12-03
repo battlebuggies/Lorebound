@@ -1,7 +1,6 @@
 
 package org.battlebuggies.lorebound.initData;
 
-import org.battlebuggies.lorebound.dto.CampaignDTO;
 import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.repository.CampaignRepository;
 import org.springframework.boot.CommandLineRunner;

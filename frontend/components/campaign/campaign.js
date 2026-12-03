@@ -116,9 +116,11 @@ async function updateCampaign(campaign, id) {
     await loadCampaigns();
 }
 
-export async function deleteCampaign(campaign, id) {
+export async function deleteCampaign(campaignId) {
+    console.log(campaignId);
+    console.log("we are here in the delete campaign");
     await getCampaign(
-        `${API_BASE_URL}/campaign/remove/${id}`,
+        `${API_BASE_URL}/campaign/delete/${campaignId}`,
         "DELETE"
     );
 

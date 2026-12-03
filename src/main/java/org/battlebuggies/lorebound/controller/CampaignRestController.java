@@ -49,4 +49,11 @@ public class CampaignRestController {
         Campaign updateCampaign = campaignService.updateCampaign(campaignDTO, id);
         return new ResponseEntity<>(updateCampaign, HttpStatus.OK);
     }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Void> deleteCampaign(@PathVariable int id) {
+        campaignService.deleteCampaignById(id);
+        return ResponseEntity.noContent().build();
+
+    }
 }

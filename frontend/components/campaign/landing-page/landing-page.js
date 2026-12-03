@@ -62,10 +62,6 @@ export function renderCampaignDetails(campaign, onBack, onEdit, onDelete) {
             onEdit(campaign.id);
 
         });
-    document.getElementById("delete-campaign-btn")
-        .addEventListener("click", () => {
-            deleteCampaign(campaign.id);
-        });
 
 
 
@@ -84,6 +80,10 @@ export function renderCreateCampaignForm(
     content.innerHTML = getCampaignFormHTML(mode);
     if (mode === "edit" && existingCampaign) {
         fillCampaignForm(existingCampaign);
+        document.getElementById("delete-campaign-btn")
+            .addEventListener("click", () => {
+                deleteCampaign(existingCampaign.id);
+            });
 
     }
 
