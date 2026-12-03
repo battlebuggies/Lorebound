@@ -5,13 +5,9 @@ import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.repository.CampaignRepository;
 import org.springframework.stereotype.Service;
 
-
-import java.util.List;
-import java.util.Optional;
-
-
 @Service
 public class CampaignService {
+
 
     private final CampaignRepository campaignRepository;
 
@@ -27,7 +23,7 @@ public class CampaignService {
         return campaignRepository.findAll();
     }
 
-    public Optional<Campaign> getCampaignById(int id) {
+    public Campaign getCampaignById(int id) {
         return campaignRepository.findById(id);
     }
 

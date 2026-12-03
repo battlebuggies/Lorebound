@@ -1,6 +1,7 @@
 package org.battlebuggies.lorebound.model;
 
 import jakarta.persistence.*;
+import org.antlr.v4.runtime.misc.NotNull;
 
 import java.util.Set;
 
@@ -11,7 +12,7 @@ public class Campaign {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @Column(unique = true)
+    @Column(nullable = false)
     private String title;
 
     private String description;
@@ -27,7 +28,7 @@ public class Campaign {
         this.bannerPath = bannerPath;
     }
 
-    public Campaign(){
+    public Campaign() {
 
     }
 
