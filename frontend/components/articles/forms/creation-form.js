@@ -1,49 +1,68 @@
 const url = new URLSearchParams(window.location.search);
-const type = url.get("type").toLowerCase();
-
+//const type = url.get("type").toLowerCase();
+const type = "monster";
 const typeFormField = document.getElementById("type-input");
 
-// Take the type from the url and inject it into the form for submission
-typeFormField.value = type;
+// // Take the type from the url and inject it into the form for submission
+// typeFormField.value = type;
 
-if (type) {
-    document.getElementById("form-title").textContent =
-        "Create " + type;
+// if (type) {
+//     document.getElementById("form-title").textContent =
+//         "Create " + type;
+// }
+// const form = document.querySelector(".article-creation-form");
+//
+
+// function setupEventListener() {
+//     form.addEventListener("submit", async function (event) {
+//         event.preventDefault();
+//
+//         const formData = new URLSearchParams(new FormData(form));
+//
+//         try {
+//             const response = await fetch(form.action, {
+//                 method: "POST",
+//                 body: formData
+//             });
+//
+//             if (!response.ok) {
+//                 throw new Error("Could not create article");
+//             }
+//
+//             const articleId = await response.json();
+//
+//             window.location.href = `edit-article-form.html?id=${articleId}`;
+//
+//         } catch (error) {
+//             console.error(error);
+//             alert("Failed to create article.");
+//         }
+//     });
+// }
+
+function setupCreateArticle() {
+    let path = window.location.hash;
+    console.log("any");
+    console.log(path);
+    const type = decodeURIComponent(
+            path.substring('#/createArticle'.length)).toLowerCase();
+
+    let articleFields = new Map();
+    //TODO: populate the articleFields map with articleType and its associated fieldValue
+
+    articleFields.set("Item", ["Damage", "Item Type", "Skill Level"])
+    articleFields.set("Organization", ["Name", "Guild Hall", "Dungeon"])
+    articleFields.set("Religion", ["God", "Patron Saint", "Type"])
+    articleFields.set("Monster", ["Beast", "Appearance", "Habitat", "Behaviour"])
+
+    console.log(articleFields);
+
+    return articleFields.get(type);
 }
-const form = document.querySelector(".article-creation-form");
 
-
-function setupEventListener() {
-    form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        const formData = new URLSearchParams(new FormData(form));
-
-        try {
-            const response = await fetch(form.action, {
-                method: "POST",
-                body: formData
-            });
-
-            if (!response.ok) {
-                throw new Error("Could not create article");
-            }
-
-            const articleId = await response.json();
-
-            window.location.href = `edit-article-form.html?id=${articleId}`;
-
-        } catch (error) {
-            console.error(error);
-            alert("Failed to create article.");
-        }
-    });
-}
-
-
-
-function getCreateArticle() {
-
+export function getCreateArticle() {
+    let articleFields = setupCreateArticle();
+    console.log(articleFields);
     return `
     <form action="http://localhost:8080/create-article"
       method="post"
@@ -87,7 +106,6 @@ function getCreateArticle() {
     <!-- Her kan vi injecte en liste af tags fra databasen
     og sætte den ind i feltet som valgmuligheder -->
   </div>
-
   <div class="form">
     <div class="form-checkbox">
       <input type="checkbox"
@@ -97,9 +115,15 @@ function getCreateArticle() {
 
       <label for="isPublished">Publish immediately</label>
     </div>
-
     <small>Leave unchecked to save the article as a draft.</small>
   </div>
+  
+ ${articleFields.map( templateField =>
+     `<div class="form">
+         <label>${templateField}</label>
+         <input type="text" id="${templateField}">
+     </div>`
+    ).join("")}
 
   <div class="form">
     <input type="submit" value="Create article" />
@@ -115,3 +139,4 @@ function getCreateArticle() {
 
 
 }
+

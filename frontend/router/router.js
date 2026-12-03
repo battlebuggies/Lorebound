@@ -52,7 +52,6 @@ async function handleRoute() {
            Views.getActionBarItems();
         }
         if (fullHash === '#/createArticle') {
-            Views.getCreateArticleForm();
         }
     }
 
