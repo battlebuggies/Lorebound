@@ -1,4 +1,5 @@
 import {getCampaignFormHTML, readCampaignForm, fillCampaignForm} from "../campaign-forms/form.js";
+import {deleteCampaign} from "../campaign.js";
 
 export function getLandingPage() {
     return "<h1>Landing Page</h1>";
@@ -53,27 +54,24 @@ export function renderCampaignDetails(campaign, onBack, onEdit, onDelete) {
         <button id="edit-campaign-btn">Edit Campaign</button>        
         
     `;
-
-
-
     document.getElementById("back-btn")
         .addEventListener("click", onBack);
 
     document.getElementById("edit-campaign-btn")
         .addEventListener("click", () => {
             onEdit(campaign.id);
+
         });
 
-    document.getElementById("delete-campaign-btn")
-        .addEventListener("click", () => onDelete(campaign.id))
-}
 
+}
 export function renderCreateCampaignForm(
     onBack,
     onCreate,
     mode = "create",
     onUpdate = null,
-    existingCampaign = null) {
+    existingCampaign = null,
+    ) {
 
     const content = document.getElementById("content");
 
@@ -81,6 +79,8 @@ export function renderCreateCampaignForm(
     content.innerHTML = getCampaignFormHTML(mode);
     if (mode === "edit" && existingCampaign) {
         fillCampaignForm(existingCampaign);
+        document.getElementById("delete-campaign-btn")
+            .addEventListener("click", () => deleteCampaign(existingCampaign.id))
 
     }
 

@@ -114,7 +114,7 @@ async function updateCampaign(campaign, id) {
     );
 }
 
-async function deleteCampaign(campaign, id) {
+export async function deleteCampaign(campaign, id) {
     await saveCampaign(
         `${API_BASE_URL}/campaign/remove/${id}`,
         "DELETE"
