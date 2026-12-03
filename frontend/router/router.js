@@ -11,8 +11,16 @@ let routeRequestId = 0;
 async function handleRoute() {
     const fullHash = window.location.hash === '#' ? '#/' : window.location.hash || '#/';
     const requestId = ++routeRequestId;
-    const [path, queryString] = fullHash.split('?');
+    let [path, queryString] = fullHash.split('?');
     const params = new URLSearchParams(queryString || '');
+
+    if (path.startsWith("#/createArticle/")) {
+        const type = decodeURIComponent(
+            path.substring('#/createArticle'.length)).toLowerCase();
+            params.set("type", type);
+            path = '#/createArticle';
+    }
+
     const renderView = routes[path];
 
     if (!renderView) {
@@ -42,6 +50,9 @@ async function handleRoute() {
     // If the user clicks a specific # path then >
         if (fullHash === '#/') {
            Views.getActionBarItems();
+        }
+        if (fullHash === '#/createArticle') {
+            Views.getCreateArticleForm();
         }
     }
 

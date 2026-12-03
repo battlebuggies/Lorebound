@@ -36,9 +36,8 @@ export function getActionBarItems() {
     document.querySelectorAll("#action-bar .action-bar-item").forEach(item =>
     {
         item.addEventListener("click", () => {
-            let newPath = "#/createArticle/" + item.textContent.trim();
-            location.href = newPath;
-            //location.href = "../forms/creation-form.html?type=" + item.textContent.trim();
+            let type = item.textContent.trim().toLowerCase();
+            window.location.hash = `#/createArticle/${encodeURIComponent(type)}`
         })
     })
 
