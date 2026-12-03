@@ -25,7 +25,7 @@ public class CampaignRestController {
     }
 
     @GetMapping("/{id}")
-    public Campaign getCampaignById(@PathVariable int id) {
+    public Optional<Campaign> getCampaignById(@PathVariable int id) {
         return campaignService.getCampaignById(id);
     }
 
