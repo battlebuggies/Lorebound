@@ -3,12 +3,12 @@ import {
     renderCampaignLandingPage,
     renderCampaignDetails,
     renderCreateCampaignForm
-} from "./landing-page/landing-page.js";
+} from "../landing-page/landing-page.js";
 
 const API_BASE_URL = "http://localhost:8080";
 
-let campaigns = [];
-
+export let campaigns = [];
+export let campaignId = "";
 // This fetches all campaigns
 async function loadCampaigns() {
     try {
@@ -36,6 +36,7 @@ function findCampaign(id) {
 // Open campaign details
 export function openCampaign(id) {
     const campaign = findCampaign(id);
+    campaignId = id;
 
     if (campaign) {
         renderCampaignDetails(
@@ -53,6 +54,7 @@ export function showCampaigns() {
         campaigns,
         openCampaign,
         showCreateCampaign
+
     );
 }
 
@@ -72,11 +74,13 @@ function showEditCampaign(id) {
     if (!campaign) return;
 
     renderCreateCampaignForm(
-        showCampaigns,
-        createCampaign,
-        "edit",
-        updateCampaign,
-        campaign
+        showCampaigns, // Show Campaign
+        createCampaign, // Create Campaign
+        "edit", // Mode
+        updateCampaign, // Edit campaign
+        campaign, // Existing Campaign
+        deleteCampaign, // Delete Campaign
+
     );
 }
 

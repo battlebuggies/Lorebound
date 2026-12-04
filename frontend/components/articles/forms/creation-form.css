@@ -1,0 +1,95 @@
+.article-creation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 40px auto;
+    padding: 32px;
+
+    box-sizing: border-box;
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.article-creation-form .form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.article-creation-form label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.article-creation-form input[type="text"],
+.article-creation-form input[type="url"] {
+    width: 100%;
+    height: 45px;
+
+    padding: 12px;
+    box-sizing: border-box;
+
+    border: 1px solid;
+    border-radius: 6px;
+
+    font: inherit;
+}
+
+.article-creation-form input[type="submit"] {
+    width: 100%;
+    height: 45px;
+
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.article-creation-form input[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+
+.article-creation-form input[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.article-creation-form h1 {
+    margin: 0;
+    font-size: 26px;
+    text-align: center;
+}
+
+.article-creation-form small {
+    font-size: 12px;
+}
+
+@media (max-width: 640px) {
+    .article-creation-form {
+        margin: 16px auto;
+        padding: 20px;
+    }
+}
+
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.form-checkbox label {
+    font-size: 16px;
+    cursor: pointer;
+}
