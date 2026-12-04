@@ -42,13 +42,6 @@ public class ArticleType {
 
     public ArticleType() {}
 
-    public int getId() {
-        return id;
-    }
-
-    public String getType() {
-        return type;
-    }
 
     public Set<TemplateField> getFields() {
         return fields;

@@ -3,6 +3,7 @@
 // The setup starts the event listeners and handleRoute() deals with the paths
 import * as Views from "../views/views.js";
 import {HttpError} from "../errors/error.js";
+import {setupCreateArticleForm} from "../components/articles/forms/creation-form.js";
 
 // Constants
 const appDiv = document.getElementById('content');
@@ -24,7 +25,6 @@ async function handleRoute() {
         const articleId = decodeURIComponent(
             path.substring("#/editArticle/".length)
         );
-
         params.set("id", articleId);
         path = "#/editArticle";
     }
@@ -59,7 +59,9 @@ async function handleRoute() {
         if (fullHash === '#/') {
            Views.getActionBarItems();
         }
-        if (fullHash === '#/createArticle') {
+        if (path === '#/createArticle') {
+            // Add listener to the submit of the form to redirect the user to the article
+            setupCreateArticleForm();
         }
 
         if (path === '#/editArticle' && document.getElementById("article-edit-form")) {

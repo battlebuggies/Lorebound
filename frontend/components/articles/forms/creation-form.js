@@ -14,7 +14,6 @@ async function setupCreateArticle(type) {
 }
 
 export async function getCreateArticle(params) {
-
     const type = (params.get("type") ?? "")
         .replace("/", "")
         .toLowerCase();
@@ -109,29 +108,40 @@ ${articleFields.map((field, index) =>
 </form>`
 }
 
-const form = document.querySelector(".article-creation-form");
 
-form.addEventListener("submit", async function (event) {
-    event.preventDefault();
+export function setupCreateArticleForm() {
+    const form = document.querySelector(".article-creation-form");
 
-    const formData = new URLSearchParams(new FormData(form));
-
-    try {
-        const response = await fetch(form.action, {
-            method: "POST",
-            body: formData
-        });
-
-        if (!response.ok) {
-            throw new Error("Could not create article");
-        }
-
-        const articleId = await response.json();
-
-        window.location.href = `edit-article-form.html?id=${articleId}`;
-
-    } catch (error) {
-        console.error(error);
-        alert("Failed to create article.");
+    if (!form) {
+        return;
     }
-});
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const formData = new URLSearchParams(new FormData(form));
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not create article");
+            }
+
+            const articleId = await response.json();
+            console.log(articleId);
+
+
+            window.location.hash = `#/editArticle/${encodeURIComponent(articleId)}`;
+
+        } catch (error) {
+            console.error(error);
+            alert("Failed to create article.");
+        }
+    });
+
+}
+

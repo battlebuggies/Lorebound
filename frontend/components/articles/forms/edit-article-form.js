@@ -42,7 +42,55 @@ export function getEditArticle() {
             <input type="submit" value="Save changes">
         </div>
 
-    </form>`;
+    </form>
+    <button class="button" id="article-edit-form-delete-btn">Delete Article</button>
+`
+        ;
+}
+
+async function deleteArticle() {
+    let path = window.location.hash;
+    articleId = path
+        .substring("#/editArticle".length)
+        .replace("/", "");
+
+    if (!articleId) {
+        alert("No article ID provided.");
+        return;
+    }
+
+
+
+    try {
+        const response = await fetch(
+            `${API_URL}/delete/article/${articleId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(articleId)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not delete article");
+        }
+
+        alert("Article with id: " + articleId + " deleted successfully!");
+
+        // Return the user to the landing page
+        //TODO: Decide where to place the user.
+        // Initial thought was to go back to the campaign
+        window.location.hash = `#/`;
+
+
+
+    } catch (error) {
+        console.error(error);
+        alert("Failed to delete article.");
+    }
+
 }
 
 export async function setupEditArticle() {
@@ -59,6 +107,8 @@ export async function setupEditArticle() {
 
     document.getElementById("article-edit-form")
         .addEventListener("submit", saveArticle);
+    document.getElementById("article-edit-form-delete-btn")
+        .addEventListener("click", deleteArticle)
 
     await loadArticle();
 }
