@@ -25,6 +25,9 @@ public class CampaignService {
     }
 
     public Optional<Campaign> getCampaignById(int id) {
+        if (!campaignRepository.existsById(id)) {
+            throw new EntityNotFoundException("Campaign does with id: " + id + " was not found");
+        }
         return campaignRepository.findById(id);
     }
 

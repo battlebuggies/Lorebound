@@ -72,14 +72,17 @@ export function renderCreateCampaignForm(
     mode = "create",
     editCampaign = null,
     existingCampaign = null,
+    deleteCampaign = null
     ) {
 
     const content = document.getElementById("content");
 
-    // First, insert the form into the page, fills the data with existing data if its an edit
+    // First, insert the form into the page, fills the data with existing data if it is an edit
     content.innerHTML = getCampaignFormHTML(mode);
     if (mode === "edit" && existingCampaign) {
         fillCampaignForm(existingCampaign);
+
+    // After delete, reloads showCampaigns
         document.getElementById("delete-campaign-btn")
             .addEventListener("click", () => {
                 deleteCampaign(existingCampaign.id).then(() => showCampaigns())
