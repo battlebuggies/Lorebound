@@ -182,4 +182,7 @@ public class ArticleService {
         return fields;
     }
 
+    public void deleteArticle(int id) {
+        articleRepository.deleteById(id);
+    }
 }

@@ -46,5 +46,14 @@ public class ArticleController {
         return articleService.getTemplateFields(type);
     }
 
+    @DeleteMapping("/delete/article/{id}")
+    public ResponseEntity<Void> deleteArticle(@PathVariable int id) {
+
+
+        articleService.deleteArticle(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
 }
 
