@@ -75,7 +75,4 @@ public class CampaignService {
         campaignRepository.delete(campaign);
     }
 
-    public Optional<Campaign> getCampaignByTitle(String title) {
-        return null;
-    }
 }
