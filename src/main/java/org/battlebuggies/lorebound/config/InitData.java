@@ -1,0 +1,200 @@
+package org.battlebuggies.lorebound.config;
+
+import org.battlebuggies.lorebound.model.*;
+import org.battlebuggies.lorebound.repository.*;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+
+@Profile("dev")
+@Component
+public class InitData implements CommandLineRunner {
+
+    private final CampaignRepository campaignRepository;
+    private final TagRepository tagRepository;
+    private final TemplateFieldRepository templateFieldRepository;
+    private final ArticleTypeRepository articleTypeRepository;
+    private final ArticleRepository articleRepository;
+    private final FieldValueRepository fieldValueRepository;
+
+    public InitData(
+            CampaignRepository campaignRepository,
+            TagRepository tagRepository,
+            TemplateFieldRepository templateFieldRepository,
+            ArticleTypeRepository articleTypeRepository,
+            ArticleRepository articleRepository,
+            FieldValueRepository fieldValueRepository) {
+
+        this.campaignRepository = campaignRepository;
+        this.tagRepository = tagRepository;
+        this.templateFieldRepository = templateFieldRepository;
+        this.articleTypeRepository = articleTypeRepository;
+        this.articleRepository = articleRepository;
+        this.fieldValueRepository = fieldValueRepository;
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+
+        // Campaigns
+        Campaign fallenEmpire = campaignRepository.save(
+                new Campaign(
+                        0,
+                        "The Fallen Empire",
+                        "A once mighty empire destroyed by arcane war.",
+                        "/images/fallen-empire.jpg"
+                )
+        );
+
+        Campaign whispersNorth = campaignRepository.save(
+                new Campaign(
+                        0,
+                        "Whispers of the North",
+                        "Ancient horrors awaken beneath the ice.",
+                        "/images/whispers-north.jpg"
+                )
+        );
+
+
+        // Tags
+        Tag friendly = tagRepository.save(new Tag(0, new HashSet<>(),"Friendly"));
+        Tag hostile = tagRepository.save(new Tag(0, new HashSet<>(),"Hostile"));
+        Tag quest = tagRepository.save(new Tag(0, new HashSet<>(),"Quest"));
+        Tag city = tagRepository.save(new Tag(0, new HashSet<>(),"City"));
+        Tag undead = tagRepository.save(new Tag(0, new HashSet<>(),"Undead"));
+
+
+        // TemplateFields
+        TemplateField race = templateFieldRepository.save(
+                new TemplateField(0, "Race")
+        );
+
+        TemplateField occupation = templateFieldRepository.save(
+                new TemplateField(0, "Occupation")
+        );
+
+        TemplateField challengeRating = templateFieldRepository.save(
+                new TemplateField(0, "CR")
+        );
+
+        TemplateField habitat = templateFieldRepository.save(
+                new TemplateField(0, "Habitat")
+        );
+
+        TemplateField population = templateFieldRepository.save(
+                new TemplateField(0, "Population")
+        );
+
+        TemplateField region = templateFieldRepository.save(
+                new TemplateField(0, "Region")
+        );
+
+        // ArticleTypes
+        ArticleType npc = articleTypeRepository.save(new ArticleType(
+                0,
+                "NPC",
+                new ArrayList<>(),
+                Set.of(race, occupation)
+        ));
+
+        ArticleType monster = articleTypeRepository.save(new ArticleType(
+                0,
+                "Monster",
+                new ArrayList<>(),
+                Set.of(challengeRating, habitat)
+        ));
+
+        ArticleType location = articleTypeRepository.save(new ArticleType(
+                0,
+                "Location",
+                new ArrayList<>(),
+                Set.of(population, region)
+        ));
+
+        // Articles
+        Article marcus = articleRepository.save(new Article(
+                0,
+                fallenEmpire,
+                "Marcus Ironwood",
+                Set.of(friendly, quest),
+                "A veteran ranger who guides travelers through the ruins of the old empire.",
+                "/img/npcs/marcus.jpg",
+                true,
+                npc,
+                new ArrayList<>()
+        ));
+
+        Article boneReaper = articleRepository.save(new Article(
+                0,
+                fallenEmpire,
+                "Bone Reaper",
+                Set.of(hostile, undead),
+                "An undead horror haunting ancient battlefields.",
+                "/img/monsters/bone-reaper.jpg",
+                true,
+                monster,
+                new ArrayList<>()
+        ));
+
+        Article eldoria = articleRepository.save(new Article(
+                0,
+                fallenEmpire,
+                "Eldoria",
+                Set.of(city),
+                "The former capital of the empire.",
+                "/img/locations/eldoria.jpg",
+                true,
+                location,
+                new ArrayList<>()
+        ));
+
+
+        // FieldValues
+        FieldValue raceValue = fieldValueRepository.save(new FieldValue(
+                0,
+                "Human",
+                race,
+                marcus
+        ));
+
+        FieldValue occupationValue = fieldValueRepository.save(new FieldValue(
+                0,
+                "Ranger",
+                occupation,
+                marcus
+        ));
+
+        FieldValue crValue = fieldValueRepository.save(new FieldValue(
+                0,
+                "8",
+                challengeRating,
+                boneReaper
+        ));
+
+        FieldValue habitatValue = fieldValueRepository.save(new FieldValue(
+                0,
+                "Battlefield",
+                habitat,
+                boneReaper
+        ));
+
+        FieldValue populationValue = fieldValueRepository.save(new FieldValue(
+                0,
+                "12000",
+                population,
+                eldoria
+        ));
+
+        FieldValue regionValue = fieldValueRepository.save(new FieldValue(
+                0,
+                "Central Empire",
+                region,
+                eldoria
+        ));
+    }
+
+}
