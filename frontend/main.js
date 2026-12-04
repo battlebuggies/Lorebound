@@ -1,3 +1,4 @@
-import { setupHashRouting } from './router.js';
+import { setupHashRouting } from './router/router.js';
 
+console.log("im here");
 setupHashRouting();

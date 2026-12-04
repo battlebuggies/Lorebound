@@ -28,6 +28,15 @@ public class Campaign {
         this.bannerPath = bannerPath;
     }
 
+    /**
+     * Need a constructor without id for create method
+     */
+    public Campaign(String title, String description, String bannerPath) {
+        this.title = title;
+        this.description = description;
+        this.bannerPath = bannerPath;
+    }
+
     public Campaign() {
 
     }
