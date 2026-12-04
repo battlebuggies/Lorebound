@@ -14,10 +14,9 @@ export function getCampaignFormHTML(mode = "create") {
                 Description:
                 <input required type="text" id="campaign-description">
             </label>
-
             <label>
                 Banner URL:
-                <input type="url" id="campaign-banner">
+                <input type="url" id="campaign-banner-url">
             </label>
 
             <button type="submit">
@@ -34,13 +33,13 @@ export function getCampaignFormHTML(mode = "create") {
 export function fillCampaignForm(campaign = {}) {
     document.getElementById("campaign-title").value = campaign.title ?? "";
     document.getElementById("campaign-description").value = campaign.description ?? "";
-    document.getElementById("campaign-banner").value = campaign.bannerPath ?? "";
+    document.getElementById("campaign-banner-url").value = campaign.bannerPath ?? "";
 }
 
 export function readCampaignForm() {
     return {
         title: document.getElementById("campaign-title").value.trim(),
         description: document.getElementById("campaign-description").value.trim(),
-        bannerPath: document.getElementById("campaign-banner").value.trim(),
+        bannerPath: document.getElementById("campaign-banner-url").value.trim(),
     };
 }

@@ -103,6 +103,7 @@ async function createCampaign(campaign) {
         "POST",
         campaign
     );
+    await loadCampaigns();
 }
 
 // Update campaign function
