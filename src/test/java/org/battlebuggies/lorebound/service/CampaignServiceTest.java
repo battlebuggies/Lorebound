@@ -92,21 +92,6 @@ class CampaignServiceTest {
         verify(campaignRepository).findById(2);
     }
 
-// Service method returns null
-//    @Test
-//    void getCampaignByTitle() {
-//        when(campaignRepository.findByTitle("Blood of the Ancients"))
-//                .thenReturn(Optional.of(campaigns.getFirst()));
-//
-//
-//        Optional<Campaign> result = campaignService.getCampaignByTitle("Blood of the Ancients");
-//
-//
-//        assertTrue(result.isPresent());
-//        assertEquals("Blood of the Ancients", result.get().getTitle());
-//    }
-
-
     @Test
     void createCampaign() {
         CampaignDTO newCampaign = new CampaignDTO(
