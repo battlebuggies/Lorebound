@@ -105,7 +105,7 @@ public class ArticleService {
         return new ArticleResponse(
                 article.getId(),
                 article.getCampaign().getId(),
-                article.getType().getType(),
+                article.getArticleType().getType(),
                 article.getTitle(),
                 article.getBody(),
                 article.getImgPath(),
