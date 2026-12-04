@@ -3,7 +3,7 @@ import {
     renderCampaignLandingPage,
     renderCampaignDetails,
     renderCreateCampaignForm
-} from "./landing-page/landing-page.js";
+} from "../landing-page/landing-page.js";
 
 const API_BASE_URL = "http://localhost:8080";
 
@@ -53,6 +53,7 @@ export function showCampaigns() {
         campaigns,
         openCampaign,
         showCreateCampaign
+
     );
 }
 
@@ -72,11 +73,13 @@ function showEditCampaign(id) {
     if (!campaign) return;
 
     renderCreateCampaignForm(
-        showCampaigns,
-        createCampaign,
-        "edit",
-        updateCampaign,
-        campaign
+        showCampaigns, // Show Campaign
+        createCampaign, // Create Campaign
+        "edit", // Mode
+        updateCampaign, // Edit campaign
+        campaign, // Existing Campaign
+        deleteCampaign, // Delete Campaign
+
     );
 }
 

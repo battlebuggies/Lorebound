@@ -3,7 +3,6 @@
 // The setup starts the event listeners and handleRoute() deals with the paths
 import * as Views from "../views/views.js";
 import {HttpError} from "../errors/error.js";
-import {setupCreateArticleForm} from "../components/articles/forms/creation-form.js";
 
 // Constants
 const appDiv = document.getElementById('content');
@@ -59,11 +58,10 @@ async function handleRoute() {
     // If the user clicks a specific # path then >
         if (fullHash === '#/') {
             Views.showCampaigns()
-            Views.getActionBarItems();
         }
         if (path === '#/createArticle') {
             // Add listener to the submit of the form to redirect the user to the article
-            setupCreateArticleForm();
+            Views.setupCreateArticleForm();
         }
 
         if (path === '#/editArticle' && document.getElementById("article-edit-form")) {
@@ -75,7 +73,6 @@ async function handleRoute() {
 // Lists all campaigns, and can interact with campaign
 const routes = {
     '#/': Views.getLandingPage,
-    '#': Views.getLandingPage,
     '#/createArticle': Views.getCreateArticle,
     '#/viewArticle': Views.getArticle,
     '#/editArticle': Views.getEditArticle

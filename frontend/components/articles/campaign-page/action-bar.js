@@ -1,8 +1,8 @@
 
 // lorebound.com/#openArticle{articleType}
-const appDiv = document.getElementById("content");
 
 export function getActionBarItems() {
+    const appDiv = document.getElementById("content");
     const actionBar = document.createElement("div");
     actionBar.id = "action-bar";
     appDiv.appendChild(actionBar);
@@ -40,6 +40,8 @@ export function getActionBarItems() {
             window.location.hash = `#/createArticle/${encodeURIComponent(type)}`
         })
     })
+
+    return parentDiv;
 
 
 }
