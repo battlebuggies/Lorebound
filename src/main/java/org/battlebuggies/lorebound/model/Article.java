@@ -110,7 +110,7 @@ public class Article {
         this.status = status;
     }
 
-    public ArticleType getType() {
+    public ArticleType getArticleType() {
         return articleType;
     }
 

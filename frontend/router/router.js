@@ -35,13 +35,14 @@ async function handleRoute() {
         appDiv.innerHTML = '<h1>404 - Page not found</h1>'
         return;
     }
+
     appDiv.innerHTML = '<p>Loading page...</p>'
     let content;
     try {
         content = await renderView(params);
     } catch (err) {
         if (err instanceof HttpError && err.status === 403) {
-           // content = Views.getForbiddenPage();
+            // content = Views.getForbiddenPage();
         } else {
             console.error('Route failed', fullHash, err);
             content = '<p>Something went wrong loading this page.</p>';
@@ -57,7 +58,8 @@ async function handleRoute() {
 
     // If the user clicks a specific # path then >
         if (fullHash === '#/') {
-           Views.getActionBarItems();
+            Views.showCampaigns()
+            Views.getActionBarItems();
         }
         if (path === '#/createArticle') {
             // Add listener to the submit of the form to redirect the user to the article
@@ -67,10 +69,13 @@ async function handleRoute() {
         if (path === '#/editArticle' && document.getElementById("article-edit-form")) {
             await Views.setupEditArticle(params);
         }
-    }
 
+
+}
+// Lists all campaigns, and can interact with campaign
 const routes = {
     '#/': Views.getLandingPage,
+    '#': Views.getLandingPage,
     '#/createArticle': Views.getCreateArticle,
     '#/viewArticle': Views.getArticle,
     '#/editArticle': Views.getEditArticle
@@ -83,5 +88,5 @@ function setupHashRouting() {
     window.addEventListener('load', handleRoute);
 }
 
-export { setupHashRouting, handleRoute };
+export {setupHashRouting, handleRoute};
 
