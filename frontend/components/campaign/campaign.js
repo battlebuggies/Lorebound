@@ -7,8 +7,8 @@ import {
 
 const API_BASE_URL = "http://localhost:8080";
 
-let campaigns = [];
-
+export let campaigns = [];
+export let campaignId = "";
 // This fetches all campaigns
 async function loadCampaigns() {
     try {
@@ -36,6 +36,7 @@ function findCampaign(id) {
 // Open campaign details
 export function openCampaign(id) {
     const campaign = findCampaign(id);
+    campaignId = id;
 
     if (campaign) {
         renderCampaignDetails(

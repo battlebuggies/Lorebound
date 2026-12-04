@@ -1,5 +1,5 @@
 let type = "";
-
+import {campaignId} from "../../campaign/campaign.js";
 async function setupCreateArticle(type) {
 
     const response = await fetch(
@@ -51,7 +51,7 @@ export async function getCreateArticle(params) {
   og så smide det ind i inputtens value felt naar formen loades. -->
   <input type="hidden" name="type" id="type-input" value="${type}">
 
-  <input type="hidden" name="campaignId" id="campaignId" value="1">
+  <input type="hidden" name="campaignId" id="campaignId" value="${campaignId}">
   
   <div class="form">
     <label for="body">Article body:</label>
