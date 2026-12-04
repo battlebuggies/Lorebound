@@ -1,14 +1,17 @@
-import {createGridArticle} from "./article-card";
-import {apiGet} from "../../../api";
+import {createGridArticle} from "./article-card.js";
+import {apiGet} from "../../../api.js";
 
 export async function getArticlePage(){
 
-    const articles = await apiGet()
+    const articles = await apiGet("article/1")
 
-        return `
+      document.getElementById("content").innerHTML
+    = `
     <h1>Article</h1>
     
     ${createGridArticle(articles)}
     
     `
+
+
 }

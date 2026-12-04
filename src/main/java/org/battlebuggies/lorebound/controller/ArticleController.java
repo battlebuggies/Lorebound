@@ -1,4 +1,23 @@
 package org.battlebuggies.lorebound.controller;
 
+import org.battlebuggies.lorebound.dto.ArticleCardDTO;
+import org.battlebuggies.lorebound.model.Article;
+import org.battlebuggies.lorebound.service.ArticleService;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+@RestController
+@RequestMapping("/article")
+
+@CrossOrigin(origins = "*")
 public class ArticleController {
+
+    ArticleService articleService;
+
+    @GetMapping("/{id}")
+    public List<ArticleCardDTO> getAllArticleCards (@PathVariable int id){
+        return articleService.getAllArticles(id);
+    }
+
 }
