@@ -86,7 +86,7 @@ class ArticleServiceTest {
         assertEquals(request.imgPath(), savedArticle.getImgPath());
         assertEquals(request.body(), savedArticle.getBody());
         assertEquals(campaign, savedArticle.getCampaign());
-        assertEquals(articleType, savedArticle.getType());
+        assertEquals(articleType, savedArticle.getArticleType());
         assertEquals(2, savedArticle.getTags().size());
         assertTrue(savedArticle.isStatus());
         assertEquals(1, savedArticle.getFields().size());
