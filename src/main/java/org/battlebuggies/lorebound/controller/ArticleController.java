@@ -9,11 +9,15 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 @RestController
 @RequestMapping("/article")
-
 @CrossOrigin(origins = "*")
+
 public class ArticleController {
 
     ArticleService articleService;
+
+    public ArticleController(ArticleService articleService) {
+        this.articleService = articleService;
+    }
 
     @GetMapping("/{id}")
     public List<ArticleCardDTO> getAllArticleCards (@PathVariable int id){

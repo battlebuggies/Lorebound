@@ -1,5 +1,7 @@
 export async function apiGet(url) {
-    const response = await fetch(url);
+const BASE_URL = "http://localhost:8080/";
+
+    const response = await fetch(BASE_URL + url);
 
     if (!response.ok) {
 

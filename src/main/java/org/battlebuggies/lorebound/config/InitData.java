@@ -122,7 +122,7 @@ public class InitData implements CommandLineRunner {
                 "Marcus Ironwood",
                 Set.of(friendly, quest),
                 "A veteran ranger who guides travelers through the ruins of the old empire.",
-                "/img/npcs/marcus.jpg",
+                "https://imgs.search.brave.com/jI6Ry7SSOrc2o7d8kiuuzQnZTD1aFU02ObMjRrIzrKc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9uYXR1/cmJhc2VuaW1nLmJs/b2IuY29yZS53aW5k/b3dzLm5ldC9hcnQt/b2JzLWxnL2FvbGdf/NTU3MGU2NjQtNDY5/ZS00NTQxLTg1ZGYt/OTExZmQ5MGIzZjE5/LmpwZw",
                 true,
                 npc,
                 new ArrayList<>()
@@ -134,7 +134,7 @@ public class InitData implements CommandLineRunner {
                 "Bone Reaper",
                 Set.of(hostile, undead),
                 "An undead horror haunting ancient battlefields.",
-                "/img/monsters/bone-reaper.jpg",
+                "https://naturporten.dk/media/yootheme/cache/c0/havtaske_2_%C2%A9naturporten-c0e563b3.webp",
                 true,
                 monster,
                 new ArrayList<>()
