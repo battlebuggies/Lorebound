@@ -1,11 +1,11 @@
 import {getCampaignFormHTML, readCampaignForm, fillCampaignForm} from "../campaign-forms/form.js";
-import {deleteCampaign} from "../campaign.js";
+import {deleteCampaign, showCampaigns} from "../campaign.js";
 
 export function getLandingPage() {
     return "<h1>Landing Page</h1>";
 }
 
-export function renderCampaignLandingPage(campaigns, onOpenCampaign, onCreateCampaign) {
+export function renderCampaignLandingPage(campaigns, openCampaign, createCampaign) {
     console.log(campaigns);
     console.log("in the render campaign function")
     const app = document.getElementById("content");
@@ -18,7 +18,7 @@ export function renderCampaignLandingPage(campaigns, onOpenCampaign, onCreateCam
         <div class="campaign-grid">
             ${campaigns.map(campaign => `
                 <div class="campaign-card" data-id="${campaign.id}">
-                    <div class="campaign-banner"
+                    <div class="campaign-banner-img"
                          style="background-image: url('${campaign.bannerPath || ""}')">
                         <h2>${campaign.title}</h2>
                     </div>
@@ -28,16 +28,16 @@ export function renderCampaignLandingPage(campaigns, onOpenCampaign, onCreateCam
     `;
 
     document.getElementById("add-campaign-btn")
-        .addEventListener("click", onCreateCampaign);
+        .addEventListener("click", createCampaign);
 
     document.querySelectorAll(".campaign-card").forEach(card => {
         card.addEventListener("click", () => {
-            onOpenCampaign(Number(card.dataset.id));
+            openCampaign(Number(card.dataset.id));
         });
     });
 }
 
-export function renderCampaignDetails(campaign, onBack, onEdit, onDelete) {
+export function renderCampaignDetails(campaign, backBtn, editCampaign) {
     const app = document.getElementById("content");
 
     app.innerHTML = `
@@ -55,11 +55,11 @@ export function renderCampaignDetails(campaign, onBack, onEdit, onDelete) {
         
     `;
     document.getElementById("back-btn")
-        .addEventListener("click", onBack);
+        .addEventListener("click", backBtn);
 
     document.getElementById("edit-campaign-btn")
         .addEventListener("click", () => {
-            onEdit(campaign.id);
+            editCampaign(campaign.id);
 
         });
 
@@ -67,10 +67,10 @@ export function renderCampaignDetails(campaign, onBack, onEdit, onDelete) {
 
 }
 export function renderCreateCampaignForm(
-    onBack,
-    onCreate,
+    backBtn,
+    createCampaign,
     mode = "create",
-    onUpdate = null,
+    editCampaign = null,
     existingCampaign = null,
     ) {
 
@@ -82,14 +82,14 @@ export function renderCreateCampaignForm(
         fillCampaignForm(existingCampaign);
         document.getElementById("delete-campaign-btn")
             .addEventListener("click", () => {
-                deleteCampaign(existingCampaign.id);
+                deleteCampaign(existingCampaign.id).then(() => showCampaigns())
+                    .catch(error => console.error("Delete failed:", error));
             });
-
     }
 
     // Now the buttons and form exist
     document.getElementById("back-btn")
-        .addEventListener("click", onBack);
+        .addEventListener("click", backBtn);
 
     document.getElementById("campaign-form")
         .addEventListener("submit", async (event) => {
@@ -99,9 +99,9 @@ export function renderCreateCampaignForm(
                 const campaign = readCampaignForm();
 
                 if (mode === "edit") {
-                    await onUpdate(campaign, existingCampaign.id);
+                    await editCampaign(campaign, existingCampaign.id);
                 } else {
-                    await onCreate(campaign);
+                    await createCampaign(campaign);
                 }
 
             } catch (error) {

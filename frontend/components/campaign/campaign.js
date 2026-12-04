@@ -60,7 +60,8 @@ export function showCampaigns() {
 function showCreateCampaign() {
     renderCreateCampaignForm(
         showCampaigns,
-        createCampaign
+        createCampaign,
+        "create",
     );
 }
 
@@ -79,7 +80,7 @@ function showEditCampaign(id) {
     );
 }
 
-// API request helper
+// API request helper, fetches data as a json
 async function getCampaign(url, method, campaign) {
     const response = await fetch(url, {
         method,
@@ -116,7 +117,7 @@ async function updateCampaign(campaign, id) {
 
     await loadCampaigns();
 }
-
+// Delete campaign function
 export async function deleteCampaign(campaignId) {
     console.log(campaignId);
     console.log("we are here in the delete campaign");
