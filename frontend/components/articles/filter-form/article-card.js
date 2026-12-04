@@ -1,4 +1,4 @@
-export function getArticleCardHTML(article){
+function createArticleCard(article){
 
     return `
     <a href="#/article?id=${article.id}" class="article-card">
@@ -16,11 +16,19 @@ export function getArticleCardHTML(article){
                 ${article.tags.map(tag =>
                 `<span>${tag.name}</span>`)
                 .join('')}
-             </div>
-                
+             </div>     
       </div>          
     
     </a>
-        
+        `
+}
+
+export function createGridArticle(articles) {
+    return ` 
+        <div class="article-grid">
+            ${articles.map(article =>
+        createArticleCard(article))
+        .join('')}
+        </div>
     `
 }
