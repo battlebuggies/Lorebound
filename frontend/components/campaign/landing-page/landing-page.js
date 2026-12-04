@@ -90,6 +90,7 @@ export function renderCreateCampaignForm(
             });
     }
 
+
     // Now the buttons and form exist
     document.getElementById("back-btn")
         .addEventListener("click", backBtn);
