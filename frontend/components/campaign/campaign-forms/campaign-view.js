@@ -3,6 +3,16 @@ import {
     getCampaign as fetchCampaign
 } from "../../../api.js";
 
+import { getEditCampaignForm } from "./form.js";
+
+// Gets existing campaign data for the edit form
+export async function getEditCampaign(params) {
+    const id = params.get("campaignId");
+    const campaign = await fetchCampaign(id);
+
+    return getEditCampaignForm(campaign);
+}
+
 // Lists all campaigns
 export async function getAllCampaigns() {
     const campaigns = await loadAllCampaigns();
@@ -27,9 +37,8 @@ export async function getAllCampaigns() {
     `;
 }
 
-// Displays the selected campaign
+// Displays the selected campaign, and fetches existing campaign data into the input form
 export async function getCampaign(id) {
-    //Call the function in api.js, overwrite it as an alias to get 1 campaign by ID
     const campaign = await fetchCampaign(id);
 
     return `

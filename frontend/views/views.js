@@ -2,7 +2,8 @@
 // Functions to export all or a single campaign
 export {
     getAllCampaigns,
-    getCampaign
+    getCampaign,
+    getEditCampaign
 } from "../components/campaign/campaign-forms/campaign-view.js";
 
 
