@@ -10,6 +10,7 @@ const routes = {
     "#/campaign": Views.getAllCampaigns,
     "#/campaignId" : Views.getCampaign,
     "#/createCampaign": Views.getCreateCampaignForm,
+
     // Fills edit form of an existing campaign, with the latest data saved
     "#/editCampaign": async (params) => {
         const campaignId = params.get("campaignId");

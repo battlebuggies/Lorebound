@@ -1,5 +1,3 @@
-
-
 export function getCreateCampaignForm() {
     return `
         <h1>Create campaign</h1>

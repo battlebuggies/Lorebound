@@ -1,24 +1,9 @@
+import {
+    loadAllCampaigns,
+    getCampaign as fetchCampaign
+} from "../../../api.js";
 
-
-const BASE_URL = "http://localhost:8080";
-
-//Connection with Backend to get all campaign, using the endpoint: getAllCampaigns
-export async function loadAllCampaigns() {
-    try {
-        const response = await fetch(`${BASE_URL}/campaign`);
-
-        if (!response.ok) {
-            throw new Error("Could not fetch campaigns");
-        }
-        return await response.json();
-
-    } catch (error) {
-        console.error("Campaign loading error:", error);
-        throw error;
-    }
-
-}
-// Lists all campaigns, and displays every campaign with html
+// Lists all campaigns
 export async function getAllCampaigns() {
     const campaigns = await loadAllCampaigns();
 
@@ -42,22 +27,14 @@ export async function getAllCampaigns() {
     `;
 }
 
-// Function to click on a campaign and get details
+// Displays the selected campaign
 export async function getCampaign(id) {
+    //Call the function in api.js, overwrite it as an alias to get 1 campaign by ID
+    const campaign = await fetchCampaign(id);
 
-//Connection with Backend, uses controller endpoint: getCampaignById
-    const response = await fetch(`${BASE_URL}/campaign/${id}`);
-
-    if (!response.ok) {
-        throw new Error("Could not fetch campaign");
-    }
-
-    const campaign = await response.json();
-
-    console.log("Campaign received:", campaign);
-//Displays the selected campaign with html
     return `
         <a href="#/campaign">← Back to campaigns</a>
+
         <h1>${campaign.title}</h1>
 
         <img src="${campaign.bannerPath || ""}"
