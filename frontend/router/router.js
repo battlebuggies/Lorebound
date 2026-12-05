@@ -10,7 +10,19 @@ const routes = {
     "#/campaign": Views.getAllCampaigns,
     "#/campaignId" : Views.getCampaign,
     "#/createCampaign": Views.getCreateCampaignForm,
-    "#/editCampaign": Views.getEditCampaignForm
+    // Fills edit form of an existing campaign, with the latest data saved
+    "#/editCampaign": async (params) => {
+        const campaignId = params.get("campaignId");
+        const response = await fetch(`http://localhost:8080/campaign/${campaignId}`);
+
+        if (!response.ok) {
+            throw new Error("Could not fetch campaign");
+        }
+
+        const campaign = await response.json();
+
+        return Views.getEditCampaignForm(campaign);
+    }
 };
 
 async function handleRoute() {

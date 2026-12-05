@@ -26,7 +26,7 @@ export function getCreateCampaignForm() {
     `;
 }
 
-
+// Router has a hash function that uses the conditional value to fill the form with the latest saved data
 export function getEditCampaignForm(campaign) {
     return `
         <h1>Edit campaign</h1>
@@ -55,12 +55,4 @@ export function getEditCampaignForm(campaign) {
             <button type="button" id="delete-campaign-btn">Delete Campaign</button>
         </form>
     `;
-}
-
-export function readCampaignForm() {
-    return {
-        title: document.getElementById("campaign-title").value.trim(),
-        description: document.getElementById("campaign-description").value.trim(),
-        bannerPath: document.getElementById("campaign-banner-url").value.trim()
-    };
 }
