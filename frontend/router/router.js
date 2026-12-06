@@ -1,4 +1,5 @@
 import * as Views from "../views/views.js";
+import * as SetupHandlers from "../components/campaign/campaign-forms/campaign-form-handlers.js"
 import { HttpError } from "../errors/error.js";
 
 const appDiv = document.getElementById("content");
@@ -41,6 +42,7 @@ async function handleRoute() {
         path = "#/campaignId";
     }
 
+
     const renderView = routes[path];
 
     if (!renderView) {
@@ -48,12 +50,14 @@ async function handleRoute() {
         return;
     }
 
+
     appDiv.innerHTML = "<p>Loading page...</p>";
 
     let content;
 
+    //
     try {
-        if (path === "#/campaignId") {
+        if (path === "#/campaignId" || path === "#/editCampaign") {
             content = await renderView(params.get("campaignId"));
         } else {
             content = await renderView(params);
@@ -72,6 +76,17 @@ async function handleRoute() {
     }
 
     appDiv.innerHTML = content;
+
+    if (path === "#/createCampaign") {
+        SetupHandlers.setupCreateCampaignForm();
+    }
+
+    if (path === "#/editCampaign") {
+        const campaignId = params.get("campaignId");
+
+        SetupHandlers.setupEditCampaignForm(campaignId);
+        SetupHandlers.setupDeleteCampaignButton(campaignId);
+    }
 }
 
 // Start router

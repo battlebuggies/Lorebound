@@ -51,7 +51,6 @@ async function sendCampaignRequest(url, method, campaign = null) {
     return response;
 }
 
-// TODO: POST, PUT, DELETE need to implemented so that the btns does its function
 
 export async function createCampaign(campaign) {
     return sendCampaignRequest(`${BASE_URL}/campaign`, "POST", campaign);

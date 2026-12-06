@@ -6,8 +6,7 @@ import {
 import { getEditCampaignForm } from "./form.js";
 
 // Gets existing campaign data for the edit form
-export async function getEditCampaign(params) {
-    const id = params.get("campaignId");
+export async function getEditCampaign(id) {
     const campaign = await fetchCampaign(id);
 
     return getEditCampaignForm(campaign);
