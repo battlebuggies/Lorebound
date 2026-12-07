@@ -1,5 +1,5 @@
 import {getCampaignFormHTML, readCampaignForm, fillCampaignForm} from "../campaign-forms/form.js";
-import {deleteCampaign, showCampaigns} from "../campaign.js";
+import {deleteCampaign, showCampaigns} from "../campaign-view.js";
 
 export function getLandingPage() {
     return "<h1>Landing Page</h1>";

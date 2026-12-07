@@ -1,66 +1,73 @@
-// This router exposes two main methods:
-// handleRoute() and setupHashRouting()
-// The setup starts the event listeners and handleRoute() deals with the paths
-import * as Views from "../views/views.js";
-import {HttpError} from "../errors/error.js";
 
-// Constants
-const appDiv = document.getElementById('content');
-let routeRequestId = 0;
+import * as Views from "../views/views.js";
+
+import * as SetupHandlers from "../components/campaign/campaign-forms/campaign-form-handlers.js";
+import * as LoginHandlers from "../components/login/login-form-handler.js";
+
+const routes = {
+    "#/": Views.getLandingPage,
+    "#/campaign": Views.getAllCampaigns,
+    "#/campaignId": Views.getCampaign,
+    "#/createCampaign": Views.getCreateCampaignForm,
+    "#/editCampaign": Views.getEditCampaign,
+    "#/login": Views.getLoginForm
+};
+
+async function renderView(path, params) {
+    const view = routes[path];
+
+    if (!view) {
+        return "<h1>Page not found</h1>";
+    }
+
+    return await view(params);
+}
 
 async function handleRoute() {
-    const fullHash = window.location.hash === '#' ? '#/' : window.location.hash || '#/';
-    const requestId = ++routeRequestId;
-    const [path, queryString] = fullHash.split('?');
-    const params = new URLSearchParams(queryString || '');
-    const renderView = routes[path];
+    const hash = window.location.hash || "#/";
 
-    if (!renderView) {
-        appDiv.innerHTML = '<h1>404 - Page not found</h1>'
-        return;
+    const parts = hash.split("/");
+    let path = hash;
+    const params = new URLSearchParams();
+
+    if (parts[1] === "campaign" && parts[2]) {
+        path = "#/campaignId";
+        params.set("campaignId", parts[2]);
     }
 
-    appDiv.innerHTML = '<p>Loading page...</p>'
+    if (parts[1] === "editCampaign" && parts[2]) {
+        path = "#/editCampaign";
+        params.set("campaignId", parts[2]);
+    }
+
     let content;
-    try {
-        content = await renderView(params);
-    } catch (err) {
-        if (err instanceof HttpError && err.status === 403) {
-            // content = Views.getForbiddenPage();
-        } else {
-            console.error('Route failed', fullHash, err);
-            content = '<p>Something went wrong loading this page.</p>';
-        }
+
+    if (path === "#/campaignId" || path === "#/editCampaign") {
+        content = await renderView(path, params.get("campaignId"));
+    } else {
+        content = await renderView(path);
     }
 
-    const currentHash = window.location.hash === '#' ? '#/' : window.location.hash || '#/';
-    if (requestId !== routeRequestId || fullHash !== currentHash) {
-        return;
+    document.getElementById("content").innerHTML = content;
+
+    if (path === "#/login") {
+        LoginHandlers.setupLoginForm();
     }
 
-    appDiv.innerHTML = content;
-
-    // If the user clicks a specific # path then >
-    //
-    if (fullHash === '#/') {
-        Views.showCampaigns()
+    if (path === "#/createCampaign") {
+        SetupHandlers.setupCreateCampaignForm();
     }
 
+    if (path === "#/editCampaign") {
+        const campaignId = params.get("campaignId");
 
-}
-// Lists all campaigns, and can interact with campaign
-const routes = {
-    '#/': Views.getLandingPage,
-    '#/campaign': Views.getLandingPage,
-
-}
-
-// This starts the event listener for the hash change and calls handleroute when needed
-// Basically we want to handleRoute everytime the route changes 
-function setupHashRouting() {
-    window.addEventListener('hashchange', handleRoute);
-    window.addEventListener('load', handleRoute);
+        SetupHandlers.setupEditCampaignForm(campaignId);
+        SetupHandlers.setupDeleteCampaignButton(campaignId);
+    }
 }
 
-export {setupHashRouting, handleRoute};
+export function setupHashRouting() {
+    window.addEventListener("hashchange", handleRoute);
+    handleRoute();
 
+}

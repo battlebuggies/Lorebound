@@ -1,4 +1,22 @@
-export {renderCampaignLandingPage} from '../components/campaign/landing-page/landing-page.js'
-export { getLandingPage} from '../components/campaign/landing-page/landing-page.js'
-export { showCampaigns } from '../components/campaign/campaign.js'
-export { renderCampaignDetails } from '../components/campaign/landing-page/landing-page.js'
+
+import {
+    getAllCampaigns,
+    getCampaign,
+    getEditCampaign
+} from "../components/campaign/campaign-view.js";
+
+import {
+    getCreateCampaignForm,
+    getEditCampaignForm
+} from "../components/campaign/campaign-forms/form.js";
+
+import { getLoginForm } from "../components/login/login-view.js";
+
+export {
+    getAllCampaigns,
+    getCampaign,
+    getEditCampaign,
+    getCreateCampaignForm,
+    getEditCampaignForm,
+    getLoginForm
+};

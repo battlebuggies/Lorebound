@@ -1,45 +1,63 @@
 
-export function getCampaignFormHTML(mode = "create") {
-    const isEdit = mode === "edit";
+export function getCreateCampaignForm() {
     return `
-        <h1 id="header">${isEdit ? "Edit campaign" : "Create campaign"}</h1>
+        <h1>Create Campaign</h1>
 
-        <form id="campaign-form" class="form">
+        <form id="create-campaign-form">
             <label>
-                Title:
-                <input required type="text" id="campaign-title">
+                Title
+                <input type="text" name="title" required>
             </label>
 
             <label>
-                Description:
-                <input required type="text" id="campaign-description">
-            </label>
-            <label>
-                Banner URL:
-                <input type="url" id="campaign-banner-url">
+                Description
+                <textarea name="description"></textarea>
             </label>
 
-            <button type="submit">
-                ${isEdit ? "Save changes" : "Create"}
-            </button>
-            <button type="button" id="back-btn">Back</button>
-            <!-- Show delete button only when editing -->
-            ${isEdit ? '<button type="button" id="delete-campaign-btn">Delete Campaign</button>' : ''}
+            <label>
+                Banner URL
+                <input type="text" name="bannerPath">
+            </label>
+
+            <button type="submit">Create Campaign</button>
         </form>
     `;
 }
 
+export function getEditCampaignForm(campaign) {
+    return `
+        <h1>Edit Campaign</h1>
 
-export function fillCampaignForm(campaign = {}) {
-    document.getElementById("campaign-title").value = campaign.title ?? "";
-    document.getElementById("campaign-description").value = campaign.description ?? "";
-    document.getElementById("campaign-banner-url").value = campaign.bannerPath ?? "";
-}
+        <form id="edit-campaign-form">
+            <label>
+                Title
+                <input
+                    type="text"
+                    name="title"
+                    value="${campaign.title || ""}"
+                    required
+                >
+            </label>
 
-export function readCampaignForm() {
-    return {
-        title: document.getElementById("campaign-title").value.trim(),
-        description: document.getElementById("campaign-description").value.trim(),
-        bannerPath: document.getElementById("campaign-banner-url").value.trim(),
-    };
+            <label>
+                Description
+                <textarea name="description">${campaign.description || ""}</textarea>
+            </label>
+
+            <label>
+                Banner URL
+                <input
+                    type="text"
+                    name="bannerPath"
+                    value="${campaign.bannerPath || ""}"
+                >
+            </label>
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <button id="delete-campaign-button" type="button">
+            Delete Campaign
+        </button>
+    `;
 }

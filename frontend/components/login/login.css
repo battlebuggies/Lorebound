@@ -1,0 +1,120 @@
+
+/* Login page background */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+            radial-gradient(circle at top, #292044 0%, transparent 50%),
+            linear-gradient(135deg, #100e1b, #191527, #0d0c16);
+    font-family: Georgia, serif;
+    padding: 20px;
+}
+
+/* Login card */
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 45px 40px;
+    background: rgba(27, 24, 42, 0.95);
+    border: 1px solid rgba(201, 168, 106, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    color: #eee8dc;
+}
+
+/* Heading */
+.login-container h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #d6b875;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #a7a0b7;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* Form */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #d6cdbd;
+    font-size: 14px;
+}
+
+/* Inputs */
+.login-form input {
+    padding: 13px 15px;
+    background: #171423;
+    border: 1px solid #494158;
+    border-radius: 7px;
+    color: #f5f0e8;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.login-form input:focus {
+    border-color: #c9a86a;
+    box-shadow: 0 0 10px rgba(201, 168, 106, 0.2);
+}
+
+.login-form input::placeholder {
+    color: #777084;
+}
+
+/* Login button */
+.login-form button {
+    margin-top: 10px;
+    padding: 14px;
+    background: linear-gradient(135deg, #c9a86a, #a98245);
+    border: none;
+    border-radius: 7px;
+    color: #171321;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(201, 168, 106, 0.25);
+}
+
+/* Register link */
+.login-register {
+    text-align: center;
+    margin-top: 25px;
+    color: #a7a0b7;
+    font-size: 14px;
+}
+
+.login-register a {
+    color: #d6b875;
+    text-decoration: none;
+}
+
+.login-register a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 35px 25px;
+    }
+}
