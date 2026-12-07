@@ -1,6 +1,7 @@
 package org.battlebuggies.lorebound.service;
 
 import jakarta.transaction.Transactional;
+import org.battlebuggies.lorebound.exceptions.ArticleNotFound;
 import org.battlebuggies.lorebound.exceptions.ArticleTypeNotFound;
 import org.battlebuggies.lorebound.exceptions.CampaignNotFound;
 import org.battlebuggies.lorebound.model.*;
@@ -164,7 +165,13 @@ public class ArticleService {
         articleRepository.save(article);
     }
 
+    @Transactional
     public void deleteArticle(int id) {
-        articleRepository.deleteById(id);
+        Article article = articleRepository.findById(id)
+                .orElseThrow(() -> new ArticleNotFound(
+                        "Article not found: " + id
+                ));
+
+        articleRepository.delete(article);
     }
 }

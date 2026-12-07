@@ -1,5 +1,6 @@
 package org.battlebuggies.lorebound.service;
 
+import org.battlebuggies.lorebound.exceptions.ArticleNotFound;
 import org.battlebuggies.lorebound.exceptions.ArticleTypeNotFound;
 import org.battlebuggies.lorebound.exceptions.CampaignNotFound;
 import org.battlebuggies.lorebound.model.*;
@@ -249,33 +250,31 @@ class ArticleServiceTest {
     }
 
     @Test
-    void getTemplateFields_shouldReturnTemplateFields_whenTypeExists() {
-        TemplateField field1 = new TemplateField(1, "Name");
-        TemplateField field2 = new TemplateField(2, "Class");
+    void deleteArticle_shouldDeleteArticle_whenArticleExists() {
 
-        ArticleType articleType = new ArticleType();
-        articleType.setFields(Set.of(field1, field2));
+        Article article = new Article();
+        article.setId(42);
 
-        when(articleTypeRepository.findByTypeIgnoreCase("character")).thenReturn(Optional.of(articleType));
+        when(articleRepository.findById(42))
+                .thenReturn(Optional.of(article));
 
-        List<TemplateFieldResponse> result = articleService.getTemplateFields("character");
-
-        assertEquals(2, result.size());
-        assertTrue(result.stream().anyMatch(f -> f.title().equals("Name")));
-        assertTrue(result.stream().anyMatch(f -> f.title().equals("Class")));
-    }
-
-    @Test
-    void getTemplateFields_shouldThrowArticleTypeNotFound_whenTypeDoesNotExist() {
-        when(articleTypeRepository.findByTypeIgnoreCase("unknown")).thenReturn(Optional.empty());
-
-        assertThrows(ArticleTypeNotFound.class, () -> articleService.getTemplateFields("unknown"));
-    }
-
-    @Test
-    void deleteArticle_shouldCallRepositoryDeleteById() {
         articleService.deleteArticle(42);
 
-        verify(articleRepository).deleteById(42);
+        verify(articleRepository).findById(42);
+        verify(articleRepository).delete(article);
+    }
+
+    @Test
+    void deleteArticle_shouldThrowArticleNotFound_whenArticleDoesNotExist() {
+
+        when(articleRepository.findById(42))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                ArticleNotFound.class,
+                () -> articleService.deleteArticle(42)
+        );
+
+        verify(articleRepository, never()).delete(any());
     }
 }

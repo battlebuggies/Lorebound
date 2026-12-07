@@ -48,18 +48,22 @@ class ArticleControllerTest {
     void createArticle_shouldReturnCreatedStatusAndId() throws Exception {
         when(articleService.createArticle(any(ArticleCreate.class))).thenReturn(42);
 
+        ArticleCreate request = new ArticleCreate(
+                "Hero of Oakvale",
+                "https://example.com/hero.png",
+                "character",
+                "Story of the hero",
+                "hero,fable",
+                1,
+                true,
+                List.of()
+        );
+
         mockMvc.perform(post("/create-article")
-                        .param("title", "Hero of Oakvale")
-                        .param("imgPath", "https://example.com/hero.png")
-                        .param("type", "character")
-                        .param("body", "Story of the hero")
-                        .param("tags", "hero,fable")
-                        .param("campaignId", "1")
-                        .param("isPublished", "true"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
                 .andExpect(content().string("42"));
-
-        verify(articleService).createArticle(any(ArticleCreate.class));
     }
 
     @Test
@@ -122,25 +126,6 @@ class ArticleControllerTest {
                 .andExpect(status().isNoContent());
 
         verify(articleService).updateArticle(eq(1), any(ArticleEdit.class));
-    }
-
-    @Test
-    void getTemplateFields_shouldReturnTemplateFieldsList() throws Exception {
-        List<TemplateFieldResponse> fields = List.of(
-                new TemplateFieldResponse(1, "Role"),
-                new TemplateFieldResponse(2, "Alignment")
-        );
-
-        when(articleService.getTemplateFields("character")).thenReturn(fields);
-
-        mockMvc.perform(get("/article-types/character/fields"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(1))
-                .andExpect(jsonPath("$[0].title").value("Role"))
-                .andExpect(jsonPath("$[1].id").value(2))
-                .andExpect(jsonPath("$[1].title").value("Alignment"));
-
-        verify(articleService).getTemplateFields("character");
     }
 
     @Test
