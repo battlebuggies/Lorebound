@@ -1,8 +1,13 @@
+//Crud functions imported from api
+
 import {
     createCampaign,
     deleteCampaign,
     updateCampaign
 } from "../../../api.js";
+
+
+// POST, PUT DELETE btn functions
 
 //CREATE
 export function setupCreateCampaignForm() {
@@ -13,7 +18,7 @@ export function setupCreateCampaignForm() {
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        // Read values from the form
+        // Read values from the form, to create a campaign object in JSON, and throws any errors. If successful -> #/campaign
         const campaign = {
             title: document.getElementById("campaign-title").value.trim(),
             description: document.getElementById("campaign-description").value.trim(),
@@ -30,7 +35,7 @@ export function setupCreateCampaignForm() {
     });
 }
 
-// UPDATE
+// UPDATE uses the updateforms from id
 export function setupEditCampaignForm(campaignId) {
     const form = document.getElementById("edit-campaign-form");
 
@@ -55,7 +60,7 @@ export function setupEditCampaignForm(campaignId) {
         }
     });
 }
-//DELETE
+// DELETE function for btn,
 export function setupDeleteCampaignButton(campaignId) {
     const deleteButton = document.getElementById("delete-campaign-btn");
 

@@ -30,6 +30,8 @@ export async function getCampaign(id) {
     return await response.json();
 }
 
+
+// Helper to send base URL and method
 async function sendCampaignRequest(url, method, campaign = null) {
     const options = {
         method,
@@ -51,7 +53,7 @@ async function sendCampaignRequest(url, method, campaign = null) {
     return response;
 }
 
-
+// Uses the helper and given methods
 export async function createCampaign(campaign) {
     return sendCampaignRequest(`${BASE_URL}/campaign`, "POST", campaign);
 }
