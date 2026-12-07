@@ -17,20 +17,23 @@ import java.util.stream.Collectors;
 @Service
 public class ArticleService {
 
-    @Autowired
-    ArticleRepository articleRepository;
+    private final ArticleRepository articleRepository;
 
-    @Autowired
-    CampaignRepository campaignRepository;
+    private final CampaignRepository campaignRepository;
 
-    @Autowired
-    TagRepository tagRepository;
+    private final TagRepository tagRepository;
 
-    @Autowired
-    ArticleTypeRepository articleTypeRepository;
+    private final ArticleTypeRepository articleTypeRepository;
 
-    @Autowired
-    TemplateFieldRepository templateFieldRepository;
+    private final TemplateFieldRepository templateFieldRepository;
+
+    public ArticleService(ArticleRepository articleRepository, CampaignRepository campaignRepository, TagRepository tagRepository, ArticleTypeRepository articleTypeRepository, TemplateFieldRepository templateFieldRepository) {
+        this.articleRepository = articleRepository;
+        this.campaignRepository = campaignRepository;
+        this.tagRepository = tagRepository;
+        this.articleTypeRepository = articleTypeRepository;
+        this.templateFieldRepository = templateFieldRepository;
+    }
 
     //TODO: private List<FieldValue> fields;  From Database. Should be seeded onstart of spring application
     public int createArticle(ArticleCreate request) {
@@ -159,27 +162,6 @@ public class ArticleService {
         }
 
         articleRepository.save(article);
-    }
-
-    @Transactional
-    public List<TemplateFieldResponse> getTemplateFields(String type) {
-
-        ArticleType articleType = articleTypeRepository
-                .findByTypeIgnoreCase(type)
-                .orElseThrow(() -> new ArticleTypeNotFound(
-                        "Article type not found: " + type
-                ));
-
-        List<TemplateFieldResponse> fields = new ArrayList<>();
-
-        for (TemplateField field : articleType.getFields()) {
-            fields.add(new TemplateFieldResponse(
-                    field.getId(),
-                    field.getTitle()
-            ));
-        }
-
-        return fields;
     }
 
     public void deleteArticle(int id) {
