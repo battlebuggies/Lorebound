@@ -5,19 +5,19 @@ import org.battlebuggies.lorebound.exceptions.ArticleTypeNotFound;
 import org.battlebuggies.lorebound.model.ArticleType;
 import org.battlebuggies.lorebound.model.TemplateField;
 import org.battlebuggies.lorebound.model.dto.TemplateFieldResponse;
-import org.battlebuggies.lorebound.repository.TemplateFieldRepository;
+import org.battlebuggies.lorebound.repository.ArticleTypeRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class TemplateFieldService {
+public class ArticleTypeService {
 
-    private final TemplateFieldRepository templateFieldRepository;
+   private final ArticleTypeRepository articleTypeRepository;
 
-    public TemplateFieldService(TemplateFieldRepository templateFieldRepository) {
-        this.templateFieldRepository = templateFieldRepository;
+    public ArticleTypeService(ArticleTypeRepository articleTypeRepository) {
+        this.articleTypeRepository = articleTypeRepository;
     }
 
     @Transactional

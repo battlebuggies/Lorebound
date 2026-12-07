@@ -1,7 +1,7 @@
 package org.battlebuggies.lorebound.controller;
 
 import org.battlebuggies.lorebound.model.dto.TemplateFieldResponse;
-import org.battlebuggies.lorebound.service.TemplateFieldService;
+import org.battlebuggies.lorebound.service.ArticleTypeService;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,11 +11,11 @@ import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:63342")
-public class TemplateFieldController {
+public class ArticleTypeController {
 
-    private final TemplateFieldService templateFieldService;
+    private final ArticleTypeService templateFieldService;
 
-    public TemplateFieldController(TemplateFieldService templateFieldService) {
+    public ArticleTypeController(ArticleTypeService templateFieldService) {
         this.templateFieldService = templateFieldService;
     }
 
