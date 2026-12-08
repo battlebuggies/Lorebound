@@ -2,8 +2,7 @@ import * as Views from "../views/views.js";
 import * as SetupHandlers from "../components/campaign/campaign-forms/campaign-form-handlers.js"
 import { setupLoginForm } from "../components/login/login-form-handlers.js";
 import {isLoggedIn} from "../api.js";
-import {getEditCampaign} from "../views/views.js";
-import {setupEditCampaignForm} from "../components/campaign/campaign-forms/campaign-form-handlers.js";
+import { setupNavbarHandlers } from "../components/navbar/navbar-form-handlers.js";
 
 const appDiv = document.getElementById("content");
 let routeRequestId = 0;
@@ -96,6 +95,9 @@ async function handleRoute() {
 
     appDiv.innerHTML = content;
 
+    setupNavbarHandlers();
+
+
     // Login
     if (path === "#/login") {
         setupLoginForm();
@@ -120,3 +122,5 @@ function setupHashRouting() {
 }
 
 export { setupHashRouting, handleRoute };
+
+

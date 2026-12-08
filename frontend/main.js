@@ -1,6 +1,6 @@
 import { setupHashRouting } from './router/router.js';
-import { navBar } from './components/navbar/navbar.js';
+import { navbarView } from './components/navbar/navbar-view.js';
 
 console.log("im here");
 setupHashRouting();
-navBar();
+navbarView();
