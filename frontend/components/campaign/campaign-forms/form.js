@@ -1,10 +1,8 @@
-
-export function getCampaignFormHTML(mode = "create") {
-    const isEdit = mode === "edit";
+export function getCreateCampaignForm() {
     return `
-        <h1 id="header">${isEdit ? "Edit campaign" : "Create campaign"}</h1>
+        <h1>Create campaign</h1>
 
-        <form id="campaign-form" class="form">
+        <form id="create-campaign-form" class="form">
             <label>
                 Title:
                 <input required type="text" id="campaign-title">
@@ -14,32 +12,45 @@ export function getCampaignFormHTML(mode = "create") {
                 Description:
                 <input required type="text" id="campaign-description">
             </label>
+
             <label>
                 Banner URL:
                 <input type="url" id="campaign-banner-url">
             </label>
 
-            <button type="submit">
-                ${isEdit ? "Save changes" : "Create"}
-            </button>
-            <button type="button" id="back-btn">Back</button>
-            <!-- Show delete button only when editing -->
-            ${isEdit ? '<button type="button" id="delete-campaign-btn">Delete Campaign</button>' : ''}
+            <button type="submit">Create</button>
+            <a href="#/campaign">Back</a>
         </form>
     `;
 }
 
+// Router has a hash function that uses the conditional value to fill the form with the latest saved data
+export function getEditCampaignForm(campaign) {
+    return `
+        <h1>Edit campaign</h1>
 
-export function fillCampaignForm(campaign = {}) {
-    document.getElementById("campaign-title").value = campaign.title ?? "";
-    document.getElementById("campaign-description").value = campaign.description ?? "";
-    document.getElementById("campaign-banner-url").value = campaign.bannerPath ?? "";
-}
+        <form id="edit-campaign-form" class="form">
+            <label>
+                Title:
+                <input required type="text" id="campaign-title"
+                       value="${campaign.title ?? ""}">
+            </label>
 
-export function readCampaignForm() {
-    return {
-        title: document.getElementById("campaign-title").value.trim(),
-        description: document.getElementById("campaign-description").value.trim(),
-        bannerPath: document.getElementById("campaign-banner-url").value.trim(),
-    };
+            <label>
+                Description:
+                <input required type="text" id="campaign-description"
+                       value="${campaign.description ?? ""}">
+            </label>
+
+            <label>
+                Banner URL:
+                <input type="url" id="campaign-banner-url"
+                       value="${campaign.bannerPath ?? ""}">
+            </label>
+
+            <button type="submit">Save changes</button>
+            <a href="#/campaign">Back</a>
+            <button type="button" id="delete-campaign-btn">Delete Campaign</button>
+        </form>
+    `;
 }
