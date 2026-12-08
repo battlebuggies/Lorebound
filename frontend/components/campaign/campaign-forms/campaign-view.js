@@ -3,11 +3,13 @@ import {
     getCampaign as fetchCampaign
 } from "../../../api.js";
 
-import { getEditCampaignForm } from "./form.js";
+import {getEditCampaignForm} from "./form.js";
+import {isLoggedIn} from "../../../api.js";
 
 // fetches existing campaign data for the edit form
 export async function getEditCampaign(id) {
     const campaign = await fetchCampaign(id);
+    const loggedIn = await isLoggedIn();
 
     return getEditCampaignForm(campaign);
 }
@@ -15,12 +17,12 @@ export async function getEditCampaign(id) {
 // Lists all campaigns
 export async function getAllCampaigns() {
     const campaigns = await loadAllCampaigns();
+    const loggedIn = await isLoggedIn();
 
     return `
         <h1>Campaigns</h1>
 
-        <a href="#/createCampaign">+ Create Campaign</a>
-
+        ${loggedIn ? '<a href="#/createCampaign">+ Create Campaign</a>' : ""}
         <div class="campaign-grid">
             ${campaigns.map(campaign => `
                 <div class="campaign-card">
@@ -39,6 +41,7 @@ export async function getAllCampaigns() {
 // Displays the selected campaign, and injects existing campaign data into the input form
 export async function getCampaign(id) {
     const campaign = await fetchCampaign(id);
+    const loggedIn = await isLoggedIn();
 
     return `
         <a href="#/campaign">← Back to campaigns</a>
@@ -51,6 +54,6 @@ export async function getCampaign(id) {
 
         <p>${campaign.description || "No description available."}</p>
 
-        <a href="#/editCampaign/${campaign.id}">Edit Campaign</a>
+        ${loggedIn ? `<a href="#/editCampaign/${campaign.id}">Edit Campaign</a>` : ""}
     `;
 }

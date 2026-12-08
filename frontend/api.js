@@ -1,8 +1,55 @@
 const BASE_URL = "http://localhost:8080";
 
+//Connection to backend login
+export async function login(username, password) {
+    const response = await fetch(`${BASE_URL}/auth/login`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+    });
 
+    if (!response.ok) {
+        throw new Error(await response.text());
+    }
 
-//Connection with Backend
+    return await response.text();
+}
+
+export async function getUser() {
+    const response = await fetch(`${BASE_URL}/user`, {
+        credentials: "include"
+    });
+
+    if (!response.ok) {
+        throw new Error("Could not fetch user");
+    }
+
+    return await response.json();
+}
+//Logged in check
+export async function isLoggedIn() {
+    try {
+        await getUser();
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+//Gets cookie and reads it, for the POST PUT DELETE functions
+function getCsrfToken() {
+    const cookie = document.cookie
+        .split("; ")
+        .find(row => row.startsWith("XSRF-TOKEN="));
+
+    return cookie
+        ? decodeURIComponent(cookie.substring("XSRF-TOKEN=".length))
+        : null;
+}
+//Connection with Backend for Campaign
 export async function loadAllCampaigns() {
     try {
         const response = await fetch(`${BASE_URL}/campaign`);
@@ -31,12 +78,13 @@ export async function getCampaign(id) {
 }
 
 
-// Helper to send base URL and method
 async function sendCampaignRequest(url, method, campaign = null) {
     const options = {
         method,
+        credentials: "include",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "X-XSRF-TOKEN": getCsrfToken()
         }
     };
 

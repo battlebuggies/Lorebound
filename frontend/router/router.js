@@ -1,12 +1,16 @@
 import * as Views from "../views/views.js";
 import * as SetupHandlers from "../components/campaign/campaign-forms/campaign-form-handlers.js"
-import { HttpError } from "../errors/error.js";
+import { setupLoginForm } from "../components/login/login-form-handlers.js";
+import {isLoggedIn} from "../api.js";
+import {getEditCampaign} from "../views/views.js";
+import {setupEditCampaignForm} from "../components/campaign/campaign-forms/campaign-form-handlers.js";
 
 const appDiv = document.getElementById("content");
 let routeRequestId = 0;
 
 // Available routes
 const routes = {
+    "#/login": Views.getLogin,
     "#/": Views.getLandingPage,
     "#/campaign": Views.getAllCampaigns,
     "#/campaignId" : Views.getCampaign,
@@ -26,11 +30,26 @@ async function handleRoute() {
 
     // Edit campaign route
     if (path.startsWith("#/editCampaign/")) {
-        params.set(
-            "campaignId",
-            decodeURIComponent(path.substring("#/editCampaign/".length))
-        );
+        const loggedIn = await isLoggedIn();
+
+        if (!loggedIn) {
+            window.location.hash = "#/login";
+            return;
+        }
+
+        const id = path.split("/")[2];
+
+        params.set("campaignId", id);
         path = "#/editCampaign";
+    }
+    // Create campaign route
+    if (path === "#/createCampaign") {
+        const loggedIn = await isLoggedIn();
+
+        if (!loggedIn) {
+            window.location.hash = "#/login";
+            return;
+        }
     }
 
     // Campaign details route
@@ -76,6 +95,11 @@ async function handleRoute() {
     }
 
     appDiv.innerHTML = content;
+
+    // Login
+    if (path === "#/login") {
+        setupLoginForm();
+    }
 
     if (path === "#/createCampaign") {
         SetupHandlers.setupCreateCampaignForm();

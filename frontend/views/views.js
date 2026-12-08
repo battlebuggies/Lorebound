@@ -13,7 +13,10 @@ export {
     getEditCampaignForm
 } from "../components/campaign/campaign-forms/form.js";
 
-//So-called "landing" page html
-export {
-    getLandingPage,
-} from '../components/campaign/landing-page/landing-page.js'
+//So-called "landing" page
+export {getLandingPage} from '../components/campaign/landing-page/landing-page.js'
+
+
+export { getLogin } from "../components/login/login-view.js";
+
+export { getUserEditForm } from "../components/login/user-edit-form.js"
