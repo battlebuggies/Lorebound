@@ -8,3 +8,15 @@ export async function apiGet(url) {
     }
     return response.json();
 }
+
+export async function getSessionLogs(campaignId) {
+    const response = await fetch(
+        `http://localhost:8080/logs/${campaignId}`
+    );
+
+    if (!response.ok){
+        throw new Error("Failed to fetch session los");
+    }
+
+    return await response.json();
+}

@@ -1,5 +1,6 @@
 import {getCampaignFormHTML, readCampaignForm, fillCampaignForm} from "../campaign-forms/form.js";
 import {deleteCampaign, showCampaigns} from "../campaign.js";
+import {getSessionLogs} from "../../../api.js";
 
 export function getLandingPage() {
     return "<h1>Landing Page</h1>";
@@ -50,22 +51,32 @@ export function renderCampaignDetails(campaign, backBtn, editCampaign) {
              class="campaign-detail-banner">
 
         <p>${campaign.description || "No description available."}</p>
-        
-        <button id="edit-campaign-btn">Edit Campaign</button>        
-        
+
+        <button id="edit-campaign-btn">Edit Campaign</button>
+
+        <hr>
+
+        <h2>Session Logs</h2>
+
+        <a href="#/log?campaign_id=${campaign.id}">
+            + Create Session Log
+        </a>
+
+        <div id="session-logs"></div>
     `;
+
     document.getElementById("back-btn")
         .addEventListener("click", backBtn);
 
     document.getElementById("edit-campaign-btn")
         .addEventListener("click", () => {
             editCampaign(campaign.id);
-
         });
 
-
-
+    // Load and display session logs for this campaign
+    renderSessionLogs(campaign.id);
 }
+
 export function renderCreateCampaignForm(
     backBtn,
     createCampaign,
@@ -112,4 +123,46 @@ export function renderCreateCampaignForm(
                 alert("Could not save campaign: " + error.message);
             }
         });
+}
+
+export async function renderSessionLogs(campaignId) {
+    const container = document.getElementById("session-logs");
+
+    if (!container) return;
+
+    container.textContent = "Loading session logs...";
+
+    try {
+        const logs = await getSessionLogs(campaignId);
+
+        if (!container.isConnected) return;
+
+        if (logs.length === 0) {
+            container.textContent = "No session logs yet.";
+            return;
+        }
+
+        container.innerHTML = "";
+
+        logs.forEach(log => {
+            const article = document.createElement("article");
+            article.className = "session-log";
+
+            const title = document.createElement("h3");
+            title.textContent = log.title;
+
+            const date = document.createElement("small");
+            date.textContent = log.createdAt;
+
+            const body = document.createElement("p");
+            body.textContent = log.body;
+
+            article.append(title, date, body);
+            container.appendChild(article);
+        });
+
+    } catch (error) {
+        console.error(error);
+        container.textContent = "Could not load session logs.";
+    }
 }

@@ -24,8 +24,6 @@ export function setupSessionLogForm() {
 }
 
 export function getCreateSessionLogForm(campaignId) {
-    // TODO: Should be changed that it takes it in dynamically from a button in the campaign page
-    campaignId = 2; // Just for testing
 
     if (!campaignId) return '<h1>Campaign ID is invalid</h1>';
 
