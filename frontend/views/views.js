@@ -1,3 +1,4 @@
+
 export {getLandingPage} from '../components/landing-page/landing-page.js'
 export {renderCreateCampaign} from "../components/campaign/campaign-forms/campaignCreateForm.js"
 export {getCampaign} from "../components/campaign/campaign-view.js";
@@ -11,7 +12,12 @@ export {renderEditArticle} from './../components/articles/forms/edit-article-for
 export {
     getLoginForm,
     renderLoginForm,
-}
-    from "../components/login/login-form.js"
+} from "../components/login/login-form.js"
 
 export { renderNavbar } from "../components/navbar/navbar-form.js"
+
+// Session Logs
+export {
+    getCreateSessionLogForm,
+    setupSessionLogForm
+} from '../components/logs/create-log-form.js'
