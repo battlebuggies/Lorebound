@@ -19,8 +19,11 @@ public class ArticleService {
 
 
 
-    public List<ArticleCardDTO> getAllArticles(int campaignId){
-        return articleRepository.findAllByCampaignId(campaignId)
+    public List<ArticleCardDTO> getAllArticles(int campaignId, Integer typeId, List<Integer> tagIds) {
+        boolean noTags = tagIds == null || tagIds.isEmpty();
+        List<Integer> ids = noTags ? List.of(-1) : tagIds; // placeholder so the list is never empty
+
+        return articleRepository.filter(campaignId, typeId, noTags, ids)
                 .stream()
                 .map(ArticleCardDTO::translate)
                 .toList();

@@ -19,9 +19,17 @@ public class ArticleController {
         this.articleService = articleService;
     }
 
+//    @GetMapping("/{id}")
+//    public List<ArticleCardDTO> getAllArticleCards (@PathVariable int id){
+//        return articleService.getAllArticles(id);
+//    }
+
     @GetMapping("/{id}")
-    public List<ArticleCardDTO> getAllArticleCards (@PathVariable int id){
-        return articleService.getAllArticles(id);
+    public List<ArticleCardDTO> getAllArticleCards(
+            @PathVariable int id,
+            @RequestParam(required = false) Integer typeId,
+            @RequestParam(required = false) List<Integer> tagIds) {
+        return articleService.getAllArticles(id, typeId, tagIds);
     }
 
 }
