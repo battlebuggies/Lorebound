@@ -1,4 +1,2 @@
-import { setupHashRouting } from './router/router.js';
-
-console.log("im here");
-setupHashRouting();
+import * as router from "./router/router.js"
+router.setupHashRouting();

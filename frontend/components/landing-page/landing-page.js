@@ -1,5 +1,6 @@
-import {getCampaignFormHTML, readCampaignForm, fillCampaignForm} from "../campaign-forms/form.js";
-import {deleteCampaign, showCampaigns} from "../campaign.js";
+import {getCampaignFormHTML, readCampaignForm, fillCampaignForm} from "../campaign/campaign-forms/form.js";
+import {deleteCampaign, showCampaigns} from "../campaign/campaign.js";
+import {getActionBarItems} from "../articles/campaign-page/action-bar.js";
 
 export function getLandingPage() {
     return "<h1>Landing Page</h1>";
@@ -48,12 +49,15 @@ export function renderCampaignDetails(campaign, backBtn, editCampaign) {
         <img src="${campaign.bannerPath || ""}"
              alt="${campaign.title}"
              class="campaign-detail-banner">
-
         <p>${campaign.description || "No description available."}</p>
         
+       <div class="action-bar-container">
+</div>
         <button id="edit-campaign-btn">Edit Campaign</button>        
         
     `;
+    getActionBarItems();
+
     document.getElementById("back-btn")
         .addEventListener("click", backBtn);
 
@@ -73,7 +77,7 @@ export function renderCreateCampaignForm(
     editCampaign = null,
     existingCampaign = null,
     deleteCampaign = null
-    ) {
+) {
 
     const content = document.getElementById("content");
 
@@ -82,7 +86,7 @@ export function renderCreateCampaignForm(
     if (mode === "edit" && existingCampaign) {
         fillCampaignForm(existingCampaign);
 
-    // After delete, reloads showCampaigns
+        // After delete, reloads showCampaigns
         document.getElementById("delete-campaign-btn")
             .addEventListener("click", () => {
                 deleteCampaign(existingCampaign.id).then(() => showCampaigns())
