@@ -20,3 +20,17 @@ export async function getSessionLogs(campaignId) {
 
     return await response.json();
 }
+
+export async function deleteSessionLog(logId) {
+    const response = await fetch(
+        `http://localhost:8080/delete-log/${logId}`,
+        {
+            method: "DELETE"
+        }
+    );
+
+    if (!response.ok) {
+        const error = await response.text();
+        throw new Error(`HTTP ${response.status}: ${error}`);
+    }
+}

@@ -36,4 +36,23 @@ public class SessionLogService {
     public List<SessionLog> getAllSessionLogsFromCampaignId(int campaingId) {
         return sessionLogRepository.findByCampaignId(campaingId);
     }
+
+    public SessionLog updateSessionLog(int logId, String title, String body) {
+        SessionLog sessionLog = sessionLogRepository.findById(logId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Session Log not found"));
+
+        sessionLog.setTitle(title);
+        sessionLog.setBody(body);
+
+        return sessionLogRepository.save(sessionLog);
+    }
+
+    public void deleteSessionLog(int logId) {
+        SessionLog sessionLog = sessionLogRepository.findById(logId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Session Log not found"));
+
+        sessionLogRepository.delete(sessionLog);
+    }
 }

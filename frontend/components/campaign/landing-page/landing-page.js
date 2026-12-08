@@ -1,6 +1,7 @@
 import {getCampaignFormHTML, readCampaignForm, fillCampaignForm} from "../campaign-forms/form.js";
 import {deleteCampaign, showCampaigns} from "../campaign.js";
-import {getSessionLogs} from "../../../api.js";
+import {getSessionLogs, deleteSessionLog} from "../../../api.js";
+import {getCreateSessionLogForm, setupSessionLogForm} from "../../logs/create-log-form.js";
 
 export function getLandingPage() {
     return "<h1>Landing Page</h1>";
@@ -148,6 +149,7 @@ export async function renderSessionLogs(campaignId) {
             const article = document.createElement("article");
             article.className = "session-log";
 
+
             const title = document.createElement("h3");
             title.textContent = log.title;
 
@@ -157,7 +159,39 @@ export async function renderSessionLogs(campaignId) {
             const body = document.createElement("p");
             body.textContent = log.body;
 
-            article.append(title, date, body);
+            // Create an edit button for this session log.
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit Session Log";
+
+            editBtn.addEventListener("click", () => {
+                container.innerHTML = getCreateSessionLogForm(
+                    campaignId, "edit"
+                );
+                // I chose to have it render the edit in the same page instead of having a new view and router for it specifically
+                // When its in cards maybe it will need changing, but I think it might still look good.
+                setupSessionLogForm("edit", log, () => {
+                    renderSessionLogs(campaignId);
+                });
+            });
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete Session Log";
+
+            deleteBtn.addEventListener("click", async () => {
+                //IDK if that looks good enough but just a fail-safe is needed
+                if (!confirm("Are you sure you want to delete this session log?")) {
+                    return;
+                }
+
+                try {
+                    await deleteSessionLog(log.id);
+                    await renderSessionLogs(campaignId);
+                } catch (error) {
+                    console.error(error);
+                }
+            });
+
+            article.append(title, date, body, editBtn, deleteBtn);
             container.appendChild(article);
         });
 

@@ -39,4 +39,16 @@ public class SessionLogController {
                 sessionLogService.getAllSessionLogsFromCampaignId(campaignId)
         );
     }
+
+    @PutMapping("/edit-log/{log_id}")
+    public ResponseEntity<SessionLog> updateSessionLog(@PathVariable("log_id") int logId, @RequestBody CreateSessionLogRequest request) {
+        SessionLog sessionLog = sessionLogService.updateSessionLog(logId, request.title(), request.body());
+        return ResponseEntity.ok(sessionLog);
+    }
+
+    @DeleteMapping("delete-log/{log_id}")
+    public ResponseEntity<Void> deleteSessionLog(@PathVariable("log_id") int logId){
+        sessionLogService.deleteSessionLog(logId);
+        return ResponseEntity.noContent().build();
+    }
 }
