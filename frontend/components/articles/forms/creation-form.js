@@ -1,5 +1,5 @@
 import {campaignId} from "../../campaign/campaign.js";
-import {apiGet, apiPost} from "../../../api";
+import {apiGet, apiPost} from "../../../api.js";
 
 export async function getCreateArticle(params) {
     const type = (params.get("type") ?? "")

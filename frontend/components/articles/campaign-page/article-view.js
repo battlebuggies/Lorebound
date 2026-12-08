@@ -1,4 +1,4 @@
-import {apiGet} from "../../../api";
+import {apiGet} from "../../../api.js";
 
 export async function getArticle() {
     const path = window.location.hash;

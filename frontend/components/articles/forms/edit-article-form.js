@@ -1,4 +1,4 @@
-import {apiGet, apiDelete, apiPut} from "../../../api";
+import {apiGet, apiDelete, apiPut} from "../../../api.js";
 let articleId;
 
 export function getEditArticle() {
