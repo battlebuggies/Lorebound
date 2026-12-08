@@ -14,7 +14,10 @@ export async function apiGet(url) {
 export async function apiPost(url, body) {
     const response = await fetch(BASE_URL + url, {
         method: "POST",
-        body
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
     });
 
     if (!response.ok) {
