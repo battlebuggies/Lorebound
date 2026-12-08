@@ -10,7 +10,7 @@ const API_BASE_URL = "http://localhost:8080";
 let campaigns = [];
 
 // This fetches all campaigns
-async function loadCampaigns() {
+export async function loadCampaigns() {
     try {
         const response = await fetch(`${API_BASE_URL}/campaign`);
 
@@ -129,4 +129,4 @@ export async function deleteCampaign(campaignId) {
     await loadCampaigns();
 }
 // Start application
-document.addEventListener("DOMContentLoaded", loadCampaigns);
+// document.addEventListener("DOMContentLoaded", loadCampaigns); // this fucks up the router

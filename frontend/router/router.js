@@ -42,8 +42,13 @@ async function handleRoute() {
 
     // If the user clicks a specific # path then >
     //
-    if (fullHash === '#/') {
-        Views.showCampaigns()
+    if (path === '#/' || path === '#/campaign') {
+        await Views.loadCampaigns();
+    }
+
+    // I can not use fullHash because it can contain query params
+    if (path === '#/log') {
+        Views.setupSessionLogForm();
     }
 
 
@@ -53,6 +58,8 @@ const routes = {
     '#/': Views.getLandingPage,
     '#/campaign': Views.getLandingPage,
 
+    // I wanted to try a new way of passing params
+    '#/log': (params) => Views.getCreateSessionLogForm(params.get("campaign_id")),
 }
 
 // This starts the event listener for the hash change and calls handleroute when needed

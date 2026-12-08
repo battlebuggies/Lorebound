@@ -21,5 +21,16 @@ public class SessionLog {
     @JoinColumn(name = "campaign_id")
     private Campaign campaign;
 
+    public SessionLog(String title, String body, Campaign campaign) {
+        this.title = title;
+        this.body = body;
+        this.campaign = campaign;
+        this.createdAt = LocalDate.now();
+    }
+
+    public int getId() {
+        return id;
+    }
+
 
 }

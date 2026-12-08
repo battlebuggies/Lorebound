@@ -1,0 +1,33 @@
+package org.battlebuggies.lorebound.service;
+
+import org.battlebuggies.lorebound.model.Campaign;
+import org.battlebuggies.lorebound.model.SessionLog;
+import org.battlebuggies.lorebound.repository.CampaignRepository;
+import org.battlebuggies.lorebound.repository.SessionLogRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
+public class SessionLogService {
+
+    private final SessionLogRepository sessionLogRepository;
+    private final CampaignRepository campaignRepository;
+
+    public SessionLogService(SessionLogRepository sessionLogRepository, CampaignRepository campaignRepository) {
+        this.sessionLogRepository = sessionLogRepository;
+        this.campaignRepository = campaignRepository;
+    }
+
+    public SessionLog createSessionLog(int campaignId, String title, String body) {
+
+        Campaign campaign = campaignRepository.findById(campaignId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Campaign not found"));
+
+        // Date is populated automatically
+        SessionLog sessionLog = new SessionLog(title, body, campaign);
+
+        return sessionLogRepository.save(sessionLog);
+    }
+}
