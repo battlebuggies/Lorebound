@@ -1,31 +1,18 @@
-let type = "";
 import {campaignId} from "../../campaign/campaign.js";
-async function setupCreateArticle(type) {
-
-    const response = await fetch(
-        `http://localhost:8080/article-types/${encodeURIComponent(type)}/fields`
-    );
-
-    if (!response.ok) {
-        throw new Error("Could not load template fields");
-    }
-
-    return await response.json();
-}
+import {apiGet, apiPost} from "../../../api.js";
+let articleFields = [];
 
 export async function getCreateArticle(params) {
     const type = (params.get("type") ?? "")
         .replace("/", "")
         .toLowerCase();
 
-    const articleFields = await setupCreateArticle(type);
-
-    console.log("Template fields:", articleFields);
+    articleFields = await apiGet(
+        `article-types/${encodeURIComponent(type)}/fields`
+    );
 
     return `
-    <form action="http://localhost:8080/create-article"
-      method="post"
-      class="article-creation-form">
+    <form class="article-creation-form">
 
   <h1 id="form-title">Create ${type}</h1>
 
@@ -109,7 +96,6 @@ ${articleFields.map((field, index) =>
 }
 
 
-
 export function setupCreateArticleForm() {
     const form = document.querySelector(".article-creation-form");
 
@@ -120,21 +106,25 @@ export function setupCreateArticleForm() {
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        const formData = new URLSearchParams(new FormData(form));
+        const article = {
+            title: document.getElementById("title").value,
+            imgPath: document.getElementById("imgPath").value,
+            type: document.getElementById("type-input").value,
+            body: document.getElementById("body").value,
+            tags: document.getElementById("tags").value,
+            campaignId: Number(document.getElementById("campaignId").value),
+            isPublished: document.getElementById("isPublished").checked,
+            fields: articleFields.map((field, index) => ({
+                templateFieldId: field.id,
+                value: document.getElementById(`field-${index}`).value
+            }))
+        };
 
         try {
-            const response = await fetch(form.action, {
-                method: "POST",
-                body: formData
-            });
-
-            if (!response.ok) {
-                throw new Error("Could not create article");
-            }
-
-            const articleId = await response.json();
-            console.log(articleId);
-
+            const articleId = await apiPost(
+                "create-article",
+                article
+            );
 
             window.location.hash = `#/editArticle/${encodeURIComponent(articleId)}`;
 

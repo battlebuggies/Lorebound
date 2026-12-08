@@ -1,7 +1,6 @@
 package org.battlebuggies.lorebound.model;
 
 import jakarta.persistence.*;
-import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
 import java.util.Set;

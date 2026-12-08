@@ -1,5 +1,4 @@
-const API_URL = "http://localhost:8080";
-
+import {apiGet, apiDelete, apiPut} from "../../../api.js";
 let articleId;
 
 export function getEditArticle() {
@@ -59,23 +58,8 @@ async function deleteArticle() {
         return;
     }
 
-
-
     try {
-        const response = await fetch(
-            `${API_URL}/delete/article/${articleId}`,
-            {
-                method: "DELETE",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(articleId)
-            }
-        );
-
-        if (!response.ok) {
-            throw new Error("Could not delete article");
-        }
+        await apiDelete(`delete/article/${articleId}`);
 
         alert("Article with id: " + articleId + " deleted successfully!");
 
@@ -115,17 +99,7 @@ export async function setupEditArticle() {
 
 async function loadArticle() {
     try {
-        const response = await fetch(
-            `${API_URL}/article/${articleId}`
-        );
-
-        if (!response.ok) {
-            throw new Error("Could not load article");
-        }
-
-        const article = await response.json();
-
-        console.log("Received article:", article);
+        const article = await apiGet(`article/${articleId}`);
 
         document.getElementById("title").value = article.title;
 
@@ -169,20 +143,10 @@ async function saveArticle(event) {
     };
 
     try {
-        const response = await fetch(
-            `${API_URL}/article/${articleId}`,
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(article)
-            }
+        await apiPut(
+            `article/${articleId}`,
+            article
         );
-
-        if (!response.ok) {
-            throw new Error("Could not update article");
-        }
 
         alert("Article updated successfully!");
 

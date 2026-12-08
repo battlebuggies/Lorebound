@@ -1,96 +1,77 @@
 package org.battlebuggies.lorebound.service;
 
 import jakarta.transaction.Transactional;
+import org.battlebuggies.lorebound.exceptions.ArticleNotFound;
 import org.battlebuggies.lorebound.exceptions.ArticleTypeNotFound;
 import org.battlebuggies.lorebound.exceptions.CampaignNotFound;
+import org.battlebuggies.lorebound.exceptions.TemplateFieldNotFound;
 import org.battlebuggies.lorebound.model.*;
 import org.battlebuggies.lorebound.model.dto.*;
 import org.battlebuggies.lorebound.repository.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Service
 public class ArticleService {
 
-    @Autowired
-    ArticleRepository articleRepository;
+    private final ArticleRepository articleRepository;
+    private final CampaignRepository campaignRepository;
+    private final ArticleTypeRepository articleTypeRepository;
+    private final TemplateFieldRepository templateFieldRepository;
+    private final TagService tagService;
 
-    @Autowired
-    CampaignRepository campaignRepository;
+    public ArticleService(
+            ArticleRepository articleRepository,
+            CampaignRepository campaignRepository,
+            ArticleTypeRepository articleTypeRepository,
+            TemplateFieldRepository templateFieldRepository,
+            TagService tagService) {
 
-    @Autowired
-    TagRepository tagRepository;
+        this.articleRepository = articleRepository;
+        this.campaignRepository = campaignRepository;
+        this.articleTypeRepository = articleTypeRepository;
+        this.templateFieldRepository = templateFieldRepository;
+        this.tagService = tagService;
+    }
 
-    @Autowired
-    ArticleTypeRepository articleTypeRepository;
-
-    @Autowired
-    TemplateFieldRepository templateFieldRepository;
-
-    //TODO: private List<FieldValue> fields;  From Database. Should be seeded onstart of spring application
     public int createArticle(ArticleCreate request) {
-        Set<Tag> ourTags =  new TreeSet<>(Comparator.comparing(Tag::getTitle));
-        String[] tags = request.tags().split(",");
 
-        for (String item : tags) {
-            Tag currentTag = new Tag(item);
-            ourTags.add(currentTag);
-            tagRepository.save(currentTag);
-        }
+        Campaign campaign = campaignRepository.findById(request.campaignId())
+                .orElseThrow(() -> new CampaignNotFound(
+                        "Campaign not found: " + request.campaignId()));
+
+        ArticleType articleType = articleTypeRepository
+                .findByTypeIgnoreCase(request.type())
+                .orElseThrow(() -> new ArticleTypeNotFound(
+                        "Article type not found: " + request.type()));
 
         Article article = new Article();
-        Campaign campaign = campaignRepository.findById(request.campaignId()).orElseThrow(
-                () -> new CampaignNotFound("Couldn't find a campaign to populate article in create articles: " + request.campaignId()));
 
-        ArticleType articleType = articleTypeRepository.findByTypeIgnoreCase(request.type()).orElseThrow(
-                () -> new ArticleTypeNotFound("Couldn't find an Article Type to populate article in create articles: " + request.type())
-        );
-
-        article.setTitle(request.title());
-        article.setType(articleType);
-        article.setBody(request.body());
         article.setCampaign(campaign);
-        article.setTags(ourTags);
+        article.setType(articleType);
+        article.setTitle(request.title());
+        article.setBody(request.body());
         article.setImgPath(request.imgPath());
         article.setStatus(request.isPublished());
 
-        List<FieldValue> articleFieldValues = new ArrayList<>();
+        article.setTags(
+                tagService.getOrCreateTags(
+                        Arrays.asList(request.tags().split(","))
+                )
+        );
 
-        for (FieldValueRequest field : request.fields()) {
+        article.setFields(
+                createFieldValues(article, request.fields())
+        );
 
-            TemplateField templateField = templateFieldRepository
-                    .findById(field.templateFieldId())
-                    .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.NOT_FOUND,
-                            "Template field not found"
-                    ));
-
-            FieldValue value = new FieldValue();
-
-            value.setArticle(article);
-            value.setTemplateField(templateField);
-            value.setValue(field.value());
-
-            articleFieldValues.add(value);
-        }
-
-        article.setFields(articleFieldValues);
-
-        Article savedArticle = articleRepository.save(article);
-        System.out.println("Article + " + savedArticle.getId() + " Body: " + savedArticle.getBody());
-        return savedArticle.getId();
+        return articleRepository.save(article).getId();
     }
 
-    @Transactional()
-    public ArticleResponse getArticle(int id){
-        Article article = articleRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Article not found"));
+    @Transactional
+    public ArticleResponse getArticle(int id) {
+
+        Article article = findArticleById(id);
 
         List<FieldValueResponse> fields = new ArrayList<>();
 
@@ -102,6 +83,12 @@ public class ArticleService {
             ));
         }
 
+        Set<String> tags = new HashSet<>();
+
+        for (Tag tag : article.getTags()) {
+            tags.add(tag.getTitle());
+        }
+
         return new ArticleResponse(
                 article.getId(),
                 article.getCampaign().getId(),
@@ -110,79 +97,86 @@ public class ArticleService {
                 article.getBody(),
                 article.getImgPath(),
                 article.isStatus(),
-                article.getTags().stream().map(Tag::getTitle).collect(Collectors.toSet()),
+                tags,
                 fields
         );
     }
 
     @Transactional
     public void updateArticle(int id, ArticleEdit request) {
-        Article article = articleRepository.findById(id)
-                .orElseThrow( () -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Article not found"
-                ));
+
+        Article article = findArticleById(id);
 
         article.setTitle(request.title());
         article.setBody(request.body());
         article.setImgPath(request.imgPath());
         article.setStatus(request.isPublished());
 
-        Set<Tag> updatedTags = new HashSet<>();
-        for (String title: request.tags()) {
-            String cleanTitle = title.trim();
-            if (cleanTitle.isEmpty())
-                continue;
+        article.setTags(
+                tagService.getOrCreateTags(request.tags())
+        );
 
-            // Search database for existing tag otherwise create a new one bishes
-            Tag tag = tagRepository.findByTitleIgnoreCase(cleanTitle)
-                    .stream()
-                    .findFirst()
-                    .orElseGet(() -> tagRepository.save(new Tag(cleanTitle)));
-            updatedTags.add(tag);
+        updateFieldValues(article, request.fields());
+    }
+
+    @Transactional
+    public void deleteArticle(int id) {
+
+        articleRepository.delete(findArticleById(id));
+    }
+
+    private Article findArticleById(int id) {
+
+        return articleRepository.findById(id)
+                .orElseThrow(() ->
+                        new ArticleNotFound(
+                                "Article not found: " + id));
+    }
+
+    private List<FieldValue> createFieldValues(
+            Article article,
+            List<FieldValueRequest> requests) {
+
+        List<FieldValue> fieldValues = new ArrayList<>();
+
+        for (FieldValueRequest request : requests) {
+
+            TemplateField templateField = templateFieldRepository
+                    .findById(request.templateFieldId())
+                    .orElseThrow(() ->
+                            new TemplateFieldNotFound(
+                                    "Template field not found: "
+                                            + request.templateFieldId()));
+
+            FieldValue fieldValue = new FieldValue();
+
+            fieldValue.setArticle(article);
+            fieldValue.setTemplateField(templateField);
+            fieldValue.setValue(request.value());
+
+            fieldValues.add(fieldValue);
         }
-        article.setTags(updatedTags);
 
-        for (FieldValueRequest updatedField : request.fields()) {
+        return fieldValues;
+    }
+
+    private void updateFieldValues(
+            Article article,
+            List<FieldValueRequest> requests) {
+
+        for (FieldValueRequest request : requests) {
 
             FieldValue existingField = article.getFields()
                     .stream()
                     .filter(field ->
                             field.getTemplateField().getId()
-                                    == updatedField.templateFieldId())
+                                    == request.templateFieldId())
                     .findFirst()
-                    .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.BAD_REQUEST,
-                            "Invalid article field"
-                    ));
+                    .orElseThrow(() ->
+                            new TemplateFieldNotFound(
+                                    "Invalid article field"));
 
-            existingField.setValue(updatedField.value());
+            existingField.setValue(request.value());
         }
-
-        articleRepository.save(article);
-    }
-
-    @Transactional
-    public List<TemplateFieldResponse> getTemplateFields(String type) {
-
-        ArticleType articleType = articleTypeRepository
-                .findByTypeIgnoreCase(type)
-                .orElseThrow(() -> new ArticleTypeNotFound(
-                        "Article type not found: " + type
-                ));
-
-        List<TemplateFieldResponse> fields = new ArrayList<>();
-
-        for (TemplateField field : articleType.getFields()) {
-            fields.add(new TemplateFieldResponse(
-                    field.getId(),
-                    field.getTitle()
-            ));
-        }
-
-        return fields;
-    }
-
-    public void deleteArticle(int id) {
-        articleRepository.deleteById(id);
     }
 }

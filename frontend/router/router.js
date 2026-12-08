@@ -27,6 +27,13 @@ async function handleRoute() {
         params.set("id", articleId);
         path = "#/editArticle";
     }
+    if (path.startsWith("#/viewArticle/")) {
+        const articleId = decodeURIComponent(
+            path.substring("#/viewArticle/".length)
+        );
+        params.set("id", articleId);
+        path = "#/viewArticle";
+    }
 
     const renderView = routes[path];
 

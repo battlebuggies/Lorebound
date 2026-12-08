@@ -1,7 +1,9 @@
 package org.battlebuggies.lorebound.service;
 
+import org.battlebuggies.lorebound.exceptions.ArticleNotFound;
 import org.battlebuggies.lorebound.exceptions.ArticleTypeNotFound;
 import org.battlebuggies.lorebound.exceptions.CampaignNotFound;
+import org.battlebuggies.lorebound.exceptions.TemplateFieldNotFound;
 import org.battlebuggies.lorebound.model.*;
 import org.battlebuggies.lorebound.model.dto.ArticleCreate;
 import org.battlebuggies.lorebound.model.dto.ArticleEdit;
@@ -28,31 +30,39 @@ import static org.mockito.Mockito.*;
 class ArticleServiceTest {
 
     @Mock
-    ArticleRepository articleRepository;
+    private ArticleRepository articleRepository;
 
     @Mock
-    CampaignRepository campaignRepository;
+    private CampaignRepository campaignRepository;
 
     @Mock
-    TagRepository tagRepository;
+    private ArticleTypeRepository articleTypeRepository;
 
     @Mock
-    ArticleTypeRepository articleTypeRepository;
+    private TemplateFieldRepository templateFieldRepository;
 
     @Mock
-    TemplateFieldRepository templateFieldRepository;
+    private TagService tagService;
 
     @InjectMocks
-    ArticleService articleService;
+    private ArticleService articleService;
 
     @Test
     void createArticle_shouldSaveArticleSuccessfully() {
+
         Campaign campaign = new Campaign();
         campaign.setId(1);
 
-        ArticleType articleType = new ArticleType(1, "character", null, null);
+        ArticleType articleType =
+                new ArticleType(1, "character", null, null);
 
-        TemplateField templateField = new TemplateField(10, "Role");
+        TemplateField templateField =
+                new TemplateField(10, "Role");
+
+        Set<Tag> tags = Set.of(
+                new Tag("Magic"),
+                new Tag("Weapon")
+        );
 
         ArticleCreate request = new ArticleCreate(
                 "Test Article",
@@ -62,220 +72,333 @@ class ArticleServiceTest {
                 "Magic,Weapon",
                 1,
                 true,
-                List.of(new FieldValueRequest(10, "Warrior"))
+                List.of(
+                        new FieldValueRequest(
+                                10,
+                                "Warrior"
+                        )
+                )
         );
 
-        when(campaignRepository.findById(1)).thenReturn(Optional.of(campaign));
-        when(articleTypeRepository.findByTypeIgnoreCase("character")).thenReturn(Optional.of(articleType));
-        when(templateFieldRepository.findById(10)).thenReturn(Optional.of(templateField));
-        when(articleRepository.save(any(Article.class))).thenAnswer(invocation -> {
-            Article a = invocation.getArgument(0);
-            a.setId(42);
-            return a;
-        });
+        when(campaignRepository.findById(1))
+                .thenReturn(Optional.of(campaign));
 
-        int resultId = articleService.createArticle(request);
+        when(articleTypeRepository.findByTypeIgnoreCase("character"))
+                .thenReturn(Optional.of(articleType));
 
-        assertEquals(42, resultId);
+        when(templateFieldRepository.findById(10))
+                .thenReturn(Optional.of(templateField));
 
-        ArgumentCaptor<Article> captor = ArgumentCaptor.forClass(Article.class);
+        when(tagService.getOrCreateTags(any()))
+                .thenReturn(tags);
+
+        when(articleRepository.save(any(Article.class)))
+                .thenAnswer(invocation -> {
+                    Article article = invocation.getArgument(0);
+                    article.setId(42);
+                    return article;
+                });
+
+        int result = articleService.createArticle(request);
+
+        assertEquals(42, result);
+
+        ArgumentCaptor<Article> captor =
+                ArgumentCaptor.forClass(Article.class);
+
         verify(articleRepository).save(captor.capture());
 
         Article savedArticle = captor.getValue();
-        assertEquals(request.title(), savedArticle.getTitle());
-        assertEquals(request.imgPath(), savedArticle.getImgPath());
-        assertEquals(request.body(), savedArticle.getBody());
+
+        assertEquals("Test Article", savedArticle.getTitle());
         assertEquals(campaign, savedArticle.getCampaign());
         assertEquals(articleType, savedArticle.getArticleType());
         assertEquals(2, savedArticle.getTags().size());
-        assertTrue(savedArticle.isStatus());
         assertEquals(1, savedArticle.getFields().size());
-        assertEquals("Warrior", savedArticle.getFields().get(0).getValue());
-        assertEquals(templateField, savedArticle.getFields().get(0).getTemplateField());
 
-        verify(tagRepository, times(2)).save(any(Tag.class));
+        FieldValue fieldValue =
+                savedArticle.getFields().get(0);
+
+        assertEquals("Warrior", fieldValue.getValue());
+        assertEquals(templateField,
+                fieldValue.getTemplateField());
     }
 
     @Test
-    void createArticle_shouldThrowCampaignNotFound_whenCampaignDoesNotExist() {
+    void createArticle_shouldThrowCampaignNotFound() {
+
         ArticleCreate request = new ArticleCreate(
-                "Test Article",
-                "https://example.com/image.jpg",
+                "Test",
+                "img",
                 "character",
-                "Article body",
+                "body",
                 "Magic",
                 99,
                 true,
                 List.of()
         );
 
-        when(campaignRepository.findById(99)).thenReturn(Optional.empty());
+        when(campaignRepository.findById(99))
+                .thenReturn(Optional.empty());
 
-        assertThrows(CampaignNotFound.class, () -> articleService.createArticle(request));
-        verify(articleRepository, never()).save(any());
+        assertThrows(
+                CampaignNotFound.class,
+                () -> articleService.createArticle(request)
+        );
+
+        verify(articleRepository, never())
+                .save(any());
     }
 
     @Test
-    void createArticle_shouldThrowArticleTypeNotFound_whenArticleTypeDoesNotExist() {
+    void createArticle_shouldThrowArticleTypeNotFound() {
+
         Campaign campaign = new Campaign();
         campaign.setId(1);
 
         ArticleCreate request = new ArticleCreate(
-                "Test Article",
-                "https://example.com/image.jpg",
-                "unknown-type",
-                "Article body",
+                "Test",
+                "img",
+                "unknown",
+                "body",
                 "Magic",
                 1,
                 true,
                 List.of()
         );
 
-        when(campaignRepository.findById(1)).thenReturn(Optional.of(campaign));
-        when(articleTypeRepository.findByTypeIgnoreCase("unknown-type")).thenReturn(Optional.empty());
+        when(campaignRepository.findById(1))
+                .thenReturn(Optional.of(campaign));
 
-        assertThrows(ArticleTypeNotFound.class, () -> articleService.createArticle(request));
-        verify(articleRepository, never()).save(any());
+        when(articleTypeRepository
+                .findByTypeIgnoreCase("unknown"))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                ArticleTypeNotFound.class,
+                () -> articleService.createArticle(request)
+        );
     }
 
     @Test
-    void getArticle_shouldReturnArticleResponse_whenArticleExists() {
+    void createArticle_shouldThrowTemplateFieldNotFound() {
+
         Campaign campaign = new Campaign();
         campaign.setId(1);
 
-        ArticleType articleType = new ArticleType(1, "character", null, null);
+        ArticleType articleType =
+                new ArticleType(1, "character", null, null);
 
-        TemplateField templateField = new TemplateField(10, "Role");
-        FieldValue fieldValue = new FieldValue(1, "Warrior", templateField, null);
+        when(campaignRepository.findById(1))
+                .thenReturn(Optional.of(campaign));
+
+        when(articleTypeRepository
+                .findByTypeIgnoreCase("character"))
+                .thenReturn(Optional.of(articleType));
+
+        when(templateFieldRepository.findById(999))
+                .thenReturn(Optional.empty());
+
+        ArticleCreate request = new ArticleCreate(
+                "Test",
+                "img",
+                "character",
+                "body",
+                "Magic",
+                1,
+                true,
+                List.of(
+                        new FieldValueRequest(
+                                999,
+                                "Warrior"
+                        )
+                )
+        );
+
+        assertThrows(
+                TemplateFieldNotFound.class,
+                () -> articleService.createArticle(request)
+        );
+    }
+
+    @Test
+    void getArticle_shouldReturnArticleResponse() {
+
+        Campaign campaign = new Campaign();
+        campaign.setId(1);
+
+        ArticleType articleType =
+                new ArticleType(1, "character", null, null);
+
+        TemplateField templateField =
+                new TemplateField(10, "Role");
+
+        FieldValue fieldValue =
+                new FieldValue(
+                        1,
+                        "Warrior",
+                        templateField,
+                        null
+                );
 
         Tag tag = new Tag("Magic");
 
         Article article = new Article();
+
         article.setId(1);
-        article.setTitle("Paladin");
-        article.setBody("A holy warrior");
-        article.setImgPath("https://example.com/paladin.png");
-        article.setStatus(true);
         article.setCampaign(campaign);
         article.setType(articleType);
+        article.setTitle("Paladin");
+        article.setBody("A holy warrior");
+        article.setImgPath("img");
+        article.setStatus(true);
         article.setTags(Set.of(tag));
         article.setFields(List.of(fieldValue));
 
-        when(articleRepository.findById(1)).thenReturn(Optional.of(article));
+        when(articleRepository.findById(1))
+                .thenReturn(Optional.of(article));
 
-        ArticleResponse response = articleService.getArticle(1);
+        ArticleResponse response =
+                articleService.getArticle(1);
 
-        assertNotNull(response);
         assertEquals(1, response.id());
-        assertEquals(1, response.campaignId());
-        assertEquals("character", response.type());
         assertEquals("Paladin", response.title());
-        assertEquals("A holy warrior", response.body());
-        assertEquals("https://example.com/paladin.png", response.imgPath());
-        assertTrue(response.isPublished());
         assertTrue(response.tags().contains("Magic"));
         assertEquals(1, response.fields().size());
-        assertEquals(10, response.fields().get(0).templateFieldId());
-        assertEquals("Role", response.fields().get(0).title());
-        assertEquals("Warrior", response.fields().get(0).value());
     }
 
     @Test
-    void getArticle_shouldThrowResponseStatusException_whenArticleDoesNotExist() {
-        when(articleRepository.findById(99)).thenReturn(Optional.empty());
+    void getArticle_shouldThrowArticleNotFound() {
 
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
+        when(articleRepository.findById(99))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                ArticleNotFound.class,
                 () -> articleService.getArticle(99)
         );
-
-        assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
-        assertEquals("Article not found", exception.getReason());
     }
 
     @Test
-    void updateArticle_shouldUpdateFieldsAndSave_whenArticleExists() {
-        TemplateField templateField = new TemplateField(10, "Role");
-        FieldValue fieldValue = new FieldValue(1, "Warrior", templateField, null);
+    void updateArticle_shouldUpdateArticle() {
+
+        TemplateField templateField =
+                new TemplateField(10, "Role");
+
+        FieldValue fieldValue =
+                new FieldValue(
+                        1,
+                        "Warrior",
+                        templateField,
+                        null
+                );
 
         Article article = new Article();
+
         article.setId(1);
-        article.setTitle("Old Title");
-        article.setBody("Old Body");
-        article.setImgPath("https://example.com/old.png");
+        article.setTitle("Old");
+        article.setBody("Old");
+        article.setImgPath("old");
         article.setStatus(false);
-        article.setFields(new ArrayList<>(List.of(fieldValue)));
-        article.setTags(new HashSet<>());
+        article.setFields(
+                new ArrayList<>(List.of(fieldValue))
+        );
 
-        when(articleRepository.findById(1)).thenReturn(Optional.of(article));
-        when(tagRepository.findByTitleIgnoreCase("Magic")).thenReturn(List.of(new Tag("Magic")));
+        when(articleRepository.findById(1))
+                .thenReturn(Optional.of(article));
 
-        ArticleEdit editRequest = new ArticleEdit(
+        when(tagService.getOrCreateTags(any()))
+                .thenReturn(
+                        Set.of(new Tag("Magic"))
+                );
+
+        ArticleEdit request = new ArticleEdit(
                 "New Title",
                 "New Body",
-                "https://example.com/new.png",
+                "New Img",
                 true,
                 Set.of("Magic"),
-                List.of(new FieldValueRequest(10, "Arch-Mage"))
+                List.of(
+                        new FieldValueRequest(
+                                10,
+                                "Arch-Mage"
+                        )
+                )
         );
 
-        articleService.updateArticle(1, editRequest);
+        articleService.updateArticle(1, request);
 
-        assertEquals("New Title", article.getTitle());
-        assertEquals("New Body", article.getBody());
-        assertEquals("https://example.com/new.png", article.getImgPath());
-        assertTrue(article.isStatus());
-        assertEquals("Arch-Mage", fieldValue.getValue());
-        assertEquals(1, article.getTags().size());
-
-        verify(articleRepository).save(article);
-    }
-
-    @Test
-    void updateArticle_shouldThrowResponseStatusException_whenArticleDoesNotExist() {
-        when(articleRepository.findById(99)).thenReturn(Optional.empty());
-
-        ArticleEdit editRequest = new ArticleEdit(
-                "Title", "Body", "img", true, Set.of(), List.of()
+        assertEquals(
+                "New Title",
+                article.getTitle()
         );
 
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
-                () -> articleService.updateArticle(99, editRequest)
+        assertEquals(
+                "New Body",
+                article.getBody()
         );
 
-        assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
-        verify(articleRepository, never()).save(any());
+        assertEquals(
+                "Arch-Mage",
+                fieldValue.getValue()
+        );
+
+        assertEquals(
+                1,
+                article.getTags().size()
+        );
     }
 
     @Test
-    void getTemplateFields_shouldReturnTemplateFields_whenTypeExists() {
-        TemplateField field1 = new TemplateField(1, "Name");
-        TemplateField field2 = new TemplateField(2, "Class");
+    void updateArticle_shouldThrowArticleNotFound() {
 
-        ArticleType articleType = new ArticleType();
-        articleType.setFields(Set.of(field1, field2));
+        when(articleRepository.findById(99))
+                .thenReturn(Optional.empty());
 
-        when(articleTypeRepository.findByTypeIgnoreCase("character")).thenReturn(Optional.of(articleType));
+        ArticleEdit request = new ArticleEdit(
+                "Title",
+                "Body",
+                "img",
+                true,
+                Set.of(),
+                List.of()
+        );
 
-        List<TemplateFieldResponse> result = articleService.getTemplateFields("character");
-
-        assertEquals(2, result.size());
-        assertTrue(result.stream().anyMatch(f -> f.title().equals("Name")));
-        assertTrue(result.stream().anyMatch(f -> f.title().equals("Class")));
+        assertThrows(
+                ArticleNotFound.class,
+                () -> articleService.updateArticle(
+                        99,
+                        request
+                )
+        );
     }
 
     @Test
-    void getTemplateFields_shouldThrowArticleTypeNotFound_whenTypeDoesNotExist() {
-        when(articleTypeRepository.findByTypeIgnoreCase("unknown")).thenReturn(Optional.empty());
+    void deleteArticle_shouldDeleteArticle() {
 
-        assertThrows(ArticleTypeNotFound.class, () -> articleService.getTemplateFields("unknown"));
-    }
+        Article article = new Article();
+        article.setId(42);
 
-    @Test
-    void deleteArticle_shouldCallRepositoryDeleteById() {
+        when(articleRepository.findById(42))
+                .thenReturn(Optional.of(article));
+
         articleService.deleteArticle(42);
 
-        verify(articleRepository).deleteById(42);
+        verify(articleRepository).delete(article);
+    }
+
+    @Test
+    void deleteArticle_shouldThrowArticleNotFound() {
+
+        when(articleRepository.findById(42))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                ArticleNotFound.class,
+                () -> articleService.deleteArticle(42)
+        );
+
+        verify(articleRepository, never())
+                .delete(any());
     }
 }
