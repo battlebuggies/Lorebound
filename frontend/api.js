@@ -83,3 +83,7 @@ export function getCsrfToken() {
         ? decodeURIComponent(cookie.substring("XSRF-TOKEN=".length))
         : null;
 }
+
+export async function getSessionLogs(campaignId) {
+    return await apiGet(`logs/${campaignId}`);
+}

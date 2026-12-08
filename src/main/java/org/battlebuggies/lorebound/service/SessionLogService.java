@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 public class SessionLogService {
 
@@ -29,5 +31,9 @@ public class SessionLogService {
         SessionLog sessionLog = new SessionLog(title, body, campaign);
 
         return sessionLogRepository.save(sessionLog);
+    }
+
+    public List<SessionLog> getAllSessionLogsFromCampaignId(int campaingId) {
+        return sessionLogRepository.findByCampaignId(campaingId);
     }
 }

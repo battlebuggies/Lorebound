@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @CrossOrigin(origins = "*")
 @RestController
 public class SessionLogController {
@@ -28,5 +30,13 @@ public class SessionLogController {
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(sessionLog.getId());
+    }
+
+    @GetMapping("/logs/{campaign_id}")
+    public ResponseEntity<List<SessionLog>> getSessionLogs(@PathVariable("campaign_id") int campaignId) {
+
+        return ResponseEntity.ok(
+                sessionLogService.getAllSessionLogsFromCampaignId(campaignId)
+        );
     }
 }

@@ -1,4 +1,5 @@
 import { apiPost } from "../../api.js";
+
 export function setupSessionLogForm() {
     const form = document.getElementById("createSessionLogForm");
 
@@ -23,7 +24,6 @@ export function setupSessionLogForm() {
         }
     });
 }
-
 
 export function getCreateSessionLogForm(params) {
     const campaignId = params.get("campaign_id");
@@ -57,7 +57,6 @@ export function getCreateSessionLogForm(params) {
         </form>
     `;
 }
-
 
 async function createSessionLog(campaignId, title, body) {
     return await apiPost(`create-log/${campaignId}`, {
