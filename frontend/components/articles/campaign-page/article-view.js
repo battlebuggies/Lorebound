@@ -1,18 +1,17 @@
-const BASE_URL = "http://localhost:8080/"
-async function setupArticle() {
-    // TODO: Connect to backend
-    let res = await fetch(BASE_URL + "article/1");
-
-    if (!res.ok) {
-        throw new Error(`Failed to fetch article: ${res.status}`);
-    }
-
-    return await res.json();
-}
+import {apiGet} from "../../../api";
 
 export async function getArticle() {
-    let article = await setupArticle();
-    let user_has_role_admin = true;
+    const path = window.location.hash;
+    const articleId = path
+        .substring("#/viewArticle".length)
+        .replace("/", "");
+
+    if (!articleId) {
+        alert("No article ID provided.");
+        return;
+    }
+
+    let article = await apiGet(`article/${articleId}`);
     return `
         <div class="article-view">
             <h1>${article.title}</h1>

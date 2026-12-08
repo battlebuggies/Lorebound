@@ -1,31 +1,17 @@
-let type = "";
 import {campaignId} from "../../campaign/campaign.js";
-async function setupCreateArticle(type) {
-
-    const response = await fetch(
-        `http://localhost:8080/article-types/${encodeURIComponent(type)}/fields`
-    );
-
-    if (!response.ok) {
-        throw new Error("Could not load template fields");
-    }
-
-    return await response.json();
-}
+import {apiGet, apiPost} from "../../../api";
 
 export async function getCreateArticle(params) {
     const type = (params.get("type") ?? "")
         .replace("/", "")
         .toLowerCase();
 
-    const articleFields = await setupCreateArticle(type);
-
-    console.log("Template fields:", articleFields);
+    const articleFields = await apiGet(
+        `article-types/${encodeURIComponent(type)}/fields`
+    );
 
     return `
-    <form action="http://localhost:8080/create-article"
-      method="post"
-      class="article-creation-form">
+    <form class="article-creation-form">
 
   <h1 id="form-title">Create ${type}</h1>
 
@@ -109,7 +95,6 @@ ${articleFields.map((field, index) =>
 }
 
 
-
 export function setupCreateArticleForm() {
     const form = document.querySelector(".article-creation-form");
 
@@ -123,18 +108,10 @@ export function setupCreateArticleForm() {
         const formData = new URLSearchParams(new FormData(form));
 
         try {
-            const response = await fetch(form.action, {
-                method: "POST",
-                body: formData
-            });
-
-            if (!response.ok) {
-                throw new Error("Could not create article");
-            }
-
-            const articleId = await response.json();
-            console.log(articleId);
-
+            const articleId = await apiPost(
+                "create-article",
+                formData
+            );
 
             window.location.hash = `#/editArticle/${encodeURIComponent(articleId)}`;
 
