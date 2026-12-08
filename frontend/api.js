@@ -7,7 +7,6 @@ export async function apiGet(url) {
         const errorMessage = await response.text();
         throw new Error(errorMessage);
     }
-
     return response.json();
 }
 
@@ -86,4 +85,8 @@ export function getCsrfToken() {
 
 export async function getSessionLogs(campaignId) {
     return await apiGet(`logs/${campaignId}`);
+}
+
+export async function deleteSessionLog(logId) {
+    return await apiDelete(`delete-log/${logId}`);
 }

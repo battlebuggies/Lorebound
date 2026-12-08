@@ -1,8 +1,18 @@
 
-import { apiGet, getSessionLogs } from "../../api.js";
+import {
+    apiGet,
+    getSessionLogs,
+    deleteSessionLog
+} from "../../api.js";
+
 import { getActionBarItems } from "../articles/campaign-page/action-bar.js";
 import { showArticleSection } from "../articles/filter-form/article-section.js";
 import { isLoggedIn } from "../login/login-form.js";
+
+import {
+    getSessionLogFormHTML,
+    setupSessionLogForm
+} from "../logs/create-log-form.js";
 
 export async function getCampaign(params) {
     const campaignId = params.get("campaignId");
@@ -20,7 +30,9 @@ export async function getCampaign(params) {
         <p>${campaign.description || "No description available."}</p>
 
         ${loggedIn ? `
-            <a href="#/campaign/${campaignId}/edit">Edit Campaign</a>
+            <a href="#/campaign/${campaignId}/edit">
+                Edit Campaign
+            </a>
         ` : ""}
 
         <section id="campaign-articles"></section>
@@ -49,11 +61,14 @@ export async function getCampaign(params) {
             campaignId,
             document.getElementById("campaign-articles")
         ),
-        renderSessionLogs(campaignId)
+        renderSessionLogs(campaignId, loggedIn)
     ]);
 }
 
-export async function renderSessionLogs(campaignId) {
+export async function renderSessionLogs(
+    campaignId,
+    loggedIn = false
+) {
     const container = document.getElementById("session-logs");
 
     if (!container) return;
@@ -86,6 +101,57 @@ export async function renderSessionLogs(campaignId) {
             body.textContent = log.body;
 
             article.append(title, date, body);
+
+            if (loggedIn) {
+                const editBtn = document.createElement("button");
+                editBtn.textContent = "Edit Session Log";
+
+                editBtn.addEventListener("click", () => {
+                    container.innerHTML = getSessionLogFormHTML(
+                        campaignId,
+                        "edit"
+                    );
+
+                    setupSessionLogForm("edit", log, async () => {
+                        await renderSessionLogs(campaignId, loggedIn);
+                    });
+
+                    const cancelBtn = document.createElement("button");
+                    cancelBtn.textContent = "Cancel";
+
+                    cancelBtn.addEventListener("click", async () => {
+                        await renderSessionLogs(campaignId, loggedIn);
+                    });
+
+                    container.appendChild(cancelBtn);
+                });
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete Session Log";
+
+                deleteBtn.addEventListener("click", async () => {
+                    if (!confirm(
+                        "Are you sure you want to delete this session log?"
+                    )) {
+                        return;
+                    }
+
+                    try {
+                        await deleteSessionLog(log.id);
+
+                        if (container.isConnected) {
+                            await renderSessionLogs(campaignId, loggedIn);
+                        }
+
+                    } catch (error) {
+                        console.error(error);
+                        alert("Could not delete session log: " + error.message);
+                    }
+                });
+
+                article.append(editBtn, deleteBtn);
+            }
+
             container.appendChild(article);
         });
 
