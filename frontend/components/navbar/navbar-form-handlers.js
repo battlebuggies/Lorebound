@@ -1,3 +1,4 @@
+import {setLoggedIn, logout} from "../../api.js";
 
 export function setupNavbarHandlers() {
     const loginBtn = document.getElementById("login-btn");
@@ -13,6 +14,9 @@ export function setupNavbarHandlers() {
     }
 }
 
+
 async function handleLogout() {
-    // Logout logic will go here when your backend logout endpoint is ready.
+    setLoggedIn(false);
+    await logout();
+    window.location.hash = "#/login";
 }

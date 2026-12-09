@@ -18,6 +18,22 @@ export async function login(username, password) {
     return await response.text();
 }
 
+export async function logout() {
+    const response = await fetch(`${BASE_URL}/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "X-XSRF-TOKEN": getCsrfToken()
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error(await response.text());
+    }
+
+    return await response.text();
+}
+
 export async function getUser() {
     const response = await fetch(`${BASE_URL}/user`, {
         credentials: "include"
@@ -126,3 +142,4 @@ export function  setLoggedIn(value) {
 export function getLoggedIn(){
     return loggedIn;
 }
+
