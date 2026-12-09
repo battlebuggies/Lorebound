@@ -1,4 +1,4 @@
-import {apiGet} from "../../../api.js";
+import {apiGet} from "../../api.js";
 
 export async function getCampaign(params) {
 
@@ -17,6 +17,6 @@ export async function getCampaign(params) {
 
         <p>${campaign.description || "No description available."}</p>
 
-        <a href="#/campaign/${campaign.id}/edit">Edit Campaign</a>
+        <a href="#/campaign/${campaignId}/edit">Edit Campaign</a>
     `;
 }
