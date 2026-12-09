@@ -1,17 +1,11 @@
 import {createGridArticle} from "./article-card.js";
 import {apiGet} from "../../../api.js";
 
-export async function getArticlePage(){
-
-    const articles = await apiGet("article/1")
-
-      document.getElementById("content").innerHTML
-    = `
-    <h1>Article</h1>
+export async function getArticlePage(campaignId, query) {
+    const articles = await apiGet(`article/${campaignId}?${query}`);
     
-    ${createGridArticle(articles)}
-    
-    `
-
+    return articles.length
+        ? createGridArticle(articles)
+        : "<p>No articles match the filter.</p>";
 
 }

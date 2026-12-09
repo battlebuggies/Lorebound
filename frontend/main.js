@@ -1,6 +1,3 @@
-import {getArticlePage} from "./components/articles/filter-form/article-card-collector.js";
-import { setupHashRouting } from './router/router.js';
+import {getArticlePage} from "./components/articles/filter-form/article-page.js";
 
-// setupHashRouting();
 getArticlePage();
-setupHashRouting();
