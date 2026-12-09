@@ -1,7 +1,7 @@
 function createArticleCard(article){
 
     return `
-    <a href="#/article?id=${article.id}" class="article-card">
+    <a href="#/viewArticle/${article.id}" class="article-card">
         <img src="${article.imgPath}" alt="No Image">
         
         <div class="article-card-content">

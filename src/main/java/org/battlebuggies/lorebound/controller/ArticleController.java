@@ -48,15 +48,15 @@ public class ArticleController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/campaign/{campaignId}/articles")
     public List<ArticleCardDTO> getAllArticleCards(
-            @PathVariable int id,
+            @PathVariable int campaignId,
             @RequestParam(required = false) Integer typeId,
             @RequestParam(required = false) List<Integer> tagIds) {
-        return articleService.getAllArticles(id, typeId, tagIds);
+        return articleService.getAllArticles(campaignId, typeId, tagIds);
     }
 
-    @GetMapping("/filters")
+    @GetMapping("article/filters")
     public FilterOptionsDTO getFilterOptions(){
         return articleService.getFilterOptions();
     }

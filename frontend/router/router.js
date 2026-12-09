@@ -71,6 +71,10 @@ async function handleRoute() {
             Views.setupCreateArticleForm();
         }
 
+    if (path === '#/articles') {
+        await Views.setupArticleList(params);
+    }
+
         if (path === '#/editArticle' && document.getElementById("article-edit-form")) {
             await Views.setupEditArticle(params);
         }
@@ -80,6 +84,7 @@ async function handleRoute() {
 // Lists all campaigns, and can interact with campaign
 const routes = {
     '#/': Views.getLandingPage,
+    '#/articles': Views.getArticleListPage,
     '#/createArticle': Views.getCreateArticle,
     '#/viewArticle': Views.getArticle,
     '#/editArticle': Views.getEditArticle

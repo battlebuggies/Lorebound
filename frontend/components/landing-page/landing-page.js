@@ -50,6 +50,7 @@ export function renderCampaignDetails(campaign, backBtn, editCampaign) {
              alt="${campaign.title}"
              class="campaign-detail-banner">
         <p>${campaign.description || "No description available."}</p>
+                <p><a href="#/articles?campaignId=${campaign.id}">View articles</a></p>
         
        <div class="action-bar-container">
 </div>

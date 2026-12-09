@@ -5,3 +5,4 @@ export {getArticle} from './../components/articles/campaign-page/article-view.js
 export {getEditArticle, setupEditArticle} from './../components/articles/forms/edit-article-form.js'
 export { showCampaigns } from '../components/campaign/campaign.js'
 export {renderCampaignLandingPage} from '../components/landing-page/landing-page.js'
+export {getArticleListPage, setupArticleList} from '../components/articles/filter-form/article-page.js'
