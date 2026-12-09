@@ -21,6 +21,7 @@ public class ArticleService {
     private final CampaignRepository campaignRepository;
     private final ArticleTypeRepository articleTypeRepository;
     private final TemplateFieldRepository templateFieldRepository;
+    private final TagRepository tagRepository;
     private final TagService tagService;
 
     public ArticleService(
@@ -28,12 +29,14 @@ public class ArticleService {
             CampaignRepository campaignRepository,
             ArticleTypeRepository articleTypeRepository,
             TemplateFieldRepository templateFieldRepository,
+            TagRepository tagRepository,
             TagService tagService) {
 
         this.articleRepository = articleRepository;
         this.campaignRepository = campaignRepository;
         this.articleTypeRepository = articleTypeRepository;
         this.templateFieldRepository = templateFieldRepository;
+        this.tagRepository = tagRepository;
         this.tagService = tagService;
     }
 
@@ -182,11 +185,11 @@ public class ArticleService {
         }
     }
 
-    public List<ArticleCardDTO> getAllArticles(int campaignId, Integer typeId, List<Integer> tagIds) {
+    public List<ArticleCardDTO> getAllArticles(int campaignId, Integer articleTypeId, List<Integer> tagIds) {
         boolean noTags = tagIds == null || tagIds.isEmpty();
         List<Integer> ids = noTags ? List.of(-1) : tagIds; // placeholder so the list is never empty
 
-        return articleRepository.filter(campaignId, typeId, noTags, ids)
+        return articleRepository.filter(campaignId, articleTypeId, noTags, ids)
                 .stream()
                 .map(ArticleCardDTO::translate)
                 .toList();
