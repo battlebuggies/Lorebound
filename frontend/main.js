@@ -1,3 +1,2 @@
-import {getArticlePage} from "./components/articles/filter-form/article-page.js";
-
-getArticlePage();
+import * as router from "./router/router.js"
+router.setupHashRouting();
