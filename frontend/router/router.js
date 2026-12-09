@@ -34,6 +34,13 @@ async function handleRoute() {
         params.set("id", articleId);
         path = "#/viewArticle";
     }
+    if (path.startsWith("#/campaign/")) {
+        const campaignId = decodeURIComponent(
+            path.substring("#/campaign/".length)
+        );
+        params.set("id", campaignId);
+        path = "#/campaign";
+    }
 
     const renderView = routes[path];
 
@@ -80,6 +87,7 @@ async function handleRoute() {
 // Lists all campaigns, and can interact with campaign
 const routes = {
     '#/': Views.getLandingPage,
+    '#/campaign': Views.getCampaign(),
     '#/createArticle': Views.getCreateArticle,
     '#/viewArticle': Views.getArticle,
     '#/editArticle': Views.getEditArticle

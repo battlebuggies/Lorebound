@@ -1,6 +1,24 @@
-export function getLandingPage() {
-    return `
-        <h1>Landing Page</h1>
-        <a href="#/campaign">View Campaigns</a>
+import {apiGet} from "../../api.js";
+// Lists all campaigns
+export async function getLandingPage() {
+    const campaigns = await apiGet("campaign");
+
+    document.getElementById("content").innerHTML = `
+        <h1>Campaigns</h1>
+
+        <a href="#/campaign/create">+ Create Campaign</a>
+
+        <div class="campaign-grid">
+            ${campaigns.map(campaign => `
+                <div class="campaign-card">
+                    <a href="#/campaign/${campaign.id}">
+                        <div class="campaign-banner-img"
+                             style="background-image: url('${campaign.bannerPath || ""}')">
+                            <h2>${campaign.title}</h2>
+                        </div>
+                    </a>
+                </div>
+            `).join("")}
+        </div>
     `;
 }

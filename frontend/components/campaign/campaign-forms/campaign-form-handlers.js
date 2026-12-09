@@ -1,14 +1,5 @@
 //Crud functions imported from api
 
-import {
-    createCampaign,
-    deleteCampaign,
-    updateCampaign
-} from "../../../api.js";
-
-
-// POST, PUT DELETE btn functions
-
 //CREATE
 export function setupCreateCampaignForm() {
     const form = document.getElementById("create-campaign-form");

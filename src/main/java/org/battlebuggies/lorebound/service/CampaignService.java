@@ -3,6 +3,8 @@ package org.battlebuggies.lorebound.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.battlebuggies.lorebound.dto.CampaignDTO;
+import org.battlebuggies.lorebound.exceptions.ArticleNotFound;
+import org.battlebuggies.lorebound.exceptions.CampaignNotFound;
 import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.repository.CampaignRepository;
 import org.springframework.stereotype.Service;
@@ -24,11 +26,13 @@ public class CampaignService {
         return campaignRepository.findAll();
     }
 
-    public Optional<Campaign> getCampaignById(int id) {
-        if (!campaignRepository.existsById(id)) {
-            throw new EntityNotFoundException("Campaign does with id: " + id + " was not found");
-        }
-        return campaignRepository.findById(id);
+    public CampaignDTO getCampaignById(int id) {
+        Campaign campaign = campaignRepository.findById(id).orElseThrow(() ->
+                new CampaignNotFound(
+                        "Campaign not found: " + id));
+
+        return new CampaignDTO(campaign.getTitle(),campaign.getDescription(),campaign.getBannerPath());
+
     }
 
     public Campaign createCampaign(CampaignDTO campaign) {
