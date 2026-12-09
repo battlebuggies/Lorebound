@@ -92,6 +92,15 @@ export async function login(username, password) {
     return response.text();
 }
 
+export async function logout() {
+    const response = await apiRequest(
+        "/auth/logout",
+        "POST"
+    );
+
+    return response.text();
+}
+
 export async function getUser() {
     return apiGet("/user");
 }

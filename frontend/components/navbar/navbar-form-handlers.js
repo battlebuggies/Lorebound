@@ -1,7 +1,9 @@
+import { setLoggedIn, logout } from "../../api.js";
 
 export function setupNavbarHandlers() {
     const loginBtn = document.getElementById("login-btn");
     const logoutBtn = document.getElementById("logout-btn");
+
     if (loginBtn) {
         loginBtn.addEventListener("click", () => {
             window.location.hash = "#/login";
@@ -14,5 +16,12 @@ export function setupNavbarHandlers() {
 }
 
 async function handleLogout() {
-    // Logout logic will go here when your backend logout endpoint is ready.
+    try {
+        await logout();
+        setLoggedIn(false);
+        window.location.hash = "#/login";
+    } catch (error) {
+        console.error("Logout failed:", error);
+        alert("Logout failed. Please try again.");
+    }
 }

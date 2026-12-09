@@ -3,6 +3,10 @@ let articleFields = [];
 
 export async function getCreateArticle(params) {
     const campaignId = params.get("campaignId");
+
+    if (!campaignId) {
+        throw new Error("Missing campaign ID");
+    }
     const type = (params.get("type") ?? "")
         .replace("/", "")
         .toLowerCase();
