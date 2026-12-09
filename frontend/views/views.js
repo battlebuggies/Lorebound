@@ -21,4 +21,4 @@ export { getLogin } from "../components/login/login-view.js";
 
 export { getUserEditForm } from "../components/login/user-edit-form.js"
 
-export { getNavbarView } from "../components/navbar/navbar-view"
+export { getNavbarView } from "../components/navbar/navbar-view.js"

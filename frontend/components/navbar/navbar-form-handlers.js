@@ -1,5 +1,6 @@
 
 export function setupNavbarHandlers() {
+    console.log("I am in Setup Nav Bar")
     const loginBtn = document.getElementById("login-btn");
     const logoutBtn = document.getElementById("logout-btn");
 

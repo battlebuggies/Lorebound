@@ -117,6 +117,7 @@ async function handleRoute() {
 
 // Start router
 function setupHashRouting() {
+    console.log("Setup hash routing being done")
     window.addEventListener("hashchange", handleRoute);
     window.addEventListener("load", handleRoute);
 }
