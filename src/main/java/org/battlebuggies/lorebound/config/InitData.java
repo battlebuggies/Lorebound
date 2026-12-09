@@ -94,9 +94,9 @@ public class InitData implements CommandLineRunner {
         );
 
         // ArticleTypes
-        ArticleType npc = articleTypeRepository.save(new ArticleType(
+        ArticleType item = articleTypeRepository.save(new ArticleType(
                 0,
-                "NPC",
+                "Item",
                 new ArrayList<>(),
                 Set.of(race, occupation)
         ));
@@ -108,12 +108,20 @@ public class InitData implements CommandLineRunner {
                 Set.of(challengeRating, habitat)
         ));
 
-        ArticleType location = articleTypeRepository.save(new ArticleType(
+        ArticleType religion = articleTypeRepository.save(new ArticleType(
                 0,
-                "Location",
+                "Religion",
                 new ArrayList<>(),
                 Set.of(population, region)
         ));
+
+        ArticleType organization = articleTypeRepository.save(new ArticleType(
+                0,
+                "Organization",
+                new ArrayList<>(),
+                Set.of(population, region)
+        ));
+
 
         // Articles
         Article marcus = articleRepository.save(new Article(
@@ -124,7 +132,7 @@ public class InitData implements CommandLineRunner {
                 "A veteran ranger who guides travelers through the ruins of the old empire.",
                 "/img/npcs/marcus.jpg",
                 true,
-                npc,
+                item,
                 new ArrayList<>()
         ));
 
@@ -148,7 +156,7 @@ public class InitData implements CommandLineRunner {
                 "The former capital of the empire.",
                 "/img/locations/eldoria.jpg",
                 true,
-                location,
+                organization,
                 new ArrayList<>()
         ));
 

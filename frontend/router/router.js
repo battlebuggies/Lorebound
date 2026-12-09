@@ -1,98 +1,96 @@
+// This router exposes two main methods:
+// handleRoute() and setupHashRouting()
+// The setup starts the event listeners and handleRoute() deals with the paths
 import * as Views from "../views/views.js";
-import * as SetupHandlers from "../components/campaign/campaign-forms/campaign-form-handlers.js"
-import { HttpError } from "../errors/error.js";
+import {HttpError} from "../errors/error.js";
 
-const appDiv = document.getElementById("content");
+// Constants
+const appDiv = document.getElementById('content');
 let routeRequestId = 0;
 
-// Available routes
-const routes = {
-    "#/": Views.getLandingPage,
-    "#/campaign": Views.getAllCampaigns,
-    "#/campaignId" : Views.getCampaign,
-    "#/createCampaign": Views.getCreateCampaignForm,
-    "#/editCampaign": Views.getEditCampaign,
-};
-
 async function handleRoute() {
-    const fullHash = window.location.hash === "#"
-        ? "#/"
-        : window.location.hash || "#/";
-
+    const fullHash = window.location.hash === '#' ? '#/' : window.location.hash || '#/';
     const requestId = ++routeRequestId;
+    let [path, queryString] = fullHash.split('?');
+    const params = new URLSearchParams(queryString || '');
 
-    let [path, queryString] = fullHash.split("?");
-    const params = new URLSearchParams(queryString || "");
-
-    // Edit campaign route
-    if (path.startsWith("#/editCampaign/")) {
-        params.set(
-            "campaignId",
-            decodeURIComponent(path.substring("#/editCampaign/".length))
-        );
-        path = "#/editCampaign";
+    if (path.startsWith("#/createArticle/")) {
+        const type = decodeURIComponent(
+            path.substring('#/createArticle'.length)).toLowerCase();
+            params.set("type", type);
+            path = '#/createArticle';
     }
-
-    // Campaign details route
-    if (path.startsWith("#/campaign/")) {
-        params.set(
-            "campaignId",
-            decodeURIComponent(path.substring("#/campaign/".length))
+    if (path.startsWith("#/editArticle/")) {
+        const articleId = decodeURIComponent(
+            path.substring("#/editArticle/".length)
         );
-        path = "#/campaignId";
+        params.set("id", articleId);
+        path = "#/editArticle";
     }
-
+    if (path.startsWith("#/viewArticle/")) {
+        const articleId = decodeURIComponent(
+            path.substring("#/viewArticle/".length)
+        );
+        params.set("id", articleId);
+        path = "#/viewArticle";
+    }
 
     const renderView = routes[path];
 
     if (!renderView) {
-        appDiv.innerHTML = "<h1>404 - Page not found</h1>";
+        appDiv.innerHTML = '<h1>404 - Page not found</h1>'
         return;
     }
 
-
-    appDiv.innerHTML = "<p>Loading page...</p>";
-
+    appDiv.innerHTML = '<p>Loading page...</p>'
     let content;
-
-    //
     try {
-        if (path === "#/campaignId" || path === "#/editCampaign") {
-            content = await renderView(params.get("campaignId"));
-        } else {
-            content = await renderView(params);
-        }
+        content = await renderView(params);
     } catch (err) {
-        console.error("Route failed:", fullHash, err);
-        content = "<p>Something went wrong loading this page.</p>";
+        if (err instanceof HttpError && err.status === 403) {
+            // content = Views.getForbiddenPage();
+        } else {
+            console.error('Route failed', fullHash, err);
+            content = '<p>Something went wrong loading this page.</p>';
+        }
     }
 
-    const currentHash = window.location.hash === "#"
-        ? "#/"
-        : window.location.hash || "#/";
-
+    const currentHash = window.location.hash === '#' ? '#/' : window.location.hash || '#/';
     if (requestId !== routeRequestId || fullHash !== currentHash) {
         return;
     }
 
     appDiv.innerHTML = content;
 
-    if (path === "#/createCampaign") {
-        SetupHandlers.setupCreateCampaignForm();
-    }
+    // If the user clicks a specific # path then >
+        if (fullHash === '#/') {
+            Views.showCampaigns()
+        }
+        if (path === '#/createArticle') {
+            // Add listener to the submit of the form to redirect the user to the article
+            Views.setupCreateArticleForm();
+        }
 
-    if (path === "#/editCampaign") {
-        const campaignId = params.get("campaignId");
+        if (path === '#/editArticle' && document.getElementById("article-edit-form")) {
+            await Views.setupEditArticle(params);
+        }
 
-        SetupHandlers.setupEditCampaignForm(campaignId);
-        SetupHandlers.setupDeleteCampaignButton(campaignId);
-    }
+
+}
+// Lists all campaigns, and can interact with campaign
+const routes = {
+    '#/': Views.getLandingPage,
+    '#/createArticle': Views.getCreateArticle,
+    '#/viewArticle': Views.getArticle,
+    '#/editArticle': Views.getEditArticle
 }
 
-// Start router
+// This starts the event listener for the hash change and calls handleroute when needed
+// Basically we want to handleRoute everytime the route changes
 function setupHashRouting() {
-    window.addEventListener("hashchange", handleRoute);
-    window.addEventListener("load", handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+    window.addEventListener('load', handleRoute);
 }
 
-export { setupHashRouting, handleRoute };
+export {setupHashRouting, handleRoute};
+

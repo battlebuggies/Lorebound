@@ -1,67 +1,59 @@
-const BASE_URL = "http://localhost:8080";
+const BASE_URL = "http://localhost:8080/";
 
-
-
-//Connection with Backend
-export async function loadAllCampaigns() {
-    try {
-        const response = await fetch(`${BASE_URL}/campaign`);
-
-        if (!response.ok) {
-            throw new Error("Could not fetch campaigns");
-        }
-        return await response.json();
-
-    } catch (error) {
-        console.error("Campaign loading error:", error);
-        throw error;
-    }
-
-}
-export async function getCampaign(id) {
-
-//Connection with Backend, uses controller endpoint: getCampaignById
-    const response = await fetch(`${BASE_URL}/campaign/${id}`);
+export async function apiGet(url) {
+    const response = await fetch(BASE_URL + url);
 
     if (!response.ok) {
-        throw new Error("Could not fetch campaign");
+        const errorMessage = await response.text();
+        throw new Error(errorMessage);
     }
 
-    return await response.json();
+    return response.json();
 }
 
-
-// Helper to send base URL and method
-async function sendCampaignRequest(url, method, campaign = null) {
-    const options = {
-        method,
+export async function apiPost(url, body) {
+    const response = await fetch(BASE_URL + url, {
+        method: "POST",
         headers: {
             "Content-Type": "application/json"
-        }
-    };
-
-    if (campaign !== null) {
-        options.body = JSON.stringify(campaign);
-    }
-
-    const response = await fetch(url, options);
+        },
+        body: JSON.stringify(body)
+    });
 
     if (!response.ok) {
-        throw new Error(await response.text());
+        const errorMessage = await response.text();
+        throw new Error(errorMessage);
+    }
+
+    return response.json();
+}
+
+export async function apiPut(url, body) {
+    const response = await fetch(BASE_URL + url, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+    });
+
+    if (!response.ok) {
+        const errorMessage = await response.text();
+        throw new Error(errorMessage);
     }
 
     return response;
 }
 
-// Uses the helper and given methods
-export async function createCampaign(campaign) {
-    return sendCampaignRequest(`${BASE_URL}/campaign`, "POST", campaign);
-}
+export async function apiDelete(url) {
+    const response = await fetch(BASE_URL + url, {
+        method: "DELETE"
+    });
 
-export async function updateCampaign(campaign, id) {
-    return sendCampaignRequest(`${BASE_URL}/campaign/${id}`, "PUT", campaign);
-}
+    if (!response.ok) {
+        const errorMessage = await response.text();
+        throw new Error(errorMessage);
+    }
 
-export async function deleteCampaign(id) {
-    return sendCampaignRequest(`${BASE_URL}/campaign/delete/${id}`, "DELETE");
+    return response;
 }
