@@ -2,7 +2,6 @@
 export function setupNavbarHandlers() {
     const loginBtn = document.getElementById("login-btn");
     const logoutBtn = document.getElementById("logout-btn");
-
     if (loginBtn) {
         loginBtn.addEventListener("click", () => {
             window.location.hash = "#/login";

@@ -1,4 +1,4 @@
-import { login } from "../../api.js";
+import {login, setLoggedIn} from "../../api.js";
 
 export function setupLoginForm() {
     const form = document.getElementById("login-form");
@@ -20,6 +20,7 @@ async function handleLogin(event) {
     try {
         await login(username, password);
 
+        setLoggedIn(true);
         window.location.hash = "#/campaign";
     } catch (error) {
         console.error("Login error:", error);

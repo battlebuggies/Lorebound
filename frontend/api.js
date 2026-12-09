@@ -113,3 +113,16 @@ export async function updateCampaign(campaign, id) {
 export async function deleteCampaign(id) {
     return sendCampaignRequest(`${BASE_URL}/campaign/delete/${id}`, "DELETE");
 }
+
+// Maybe should be an auth file:
+
+let loggedIn = sessionStorage.getItem("loggedIn") === "true";
+
+export function  setLoggedIn(value) {
+    loggedIn = value;
+    sessionStorage.setItem("loggedIn", String(value));
+}
+
+export function getLoggedIn(){
+    return loggedIn;
+}

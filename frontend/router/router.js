@@ -1,7 +1,7 @@
 import * as Views from "../views/views.js";
 import * as SetupHandlers from "../components/campaign/campaign-forms/campaign-form-handlers.js"
 import { setupLoginForm } from "../components/login/login-form-handlers.js";
-import {getCampaign as fetchCampaign, isLoggedIn} from "../api.js";
+import {getCampaign as fetchCampaign, getLoggedIn, isLoggedIn} from "../api.js";
 import { setupNavbarHandlers } from "../components/navbar/navbar-form-handlers.js";
 
 const appDiv = document.getElementById("content");
@@ -91,7 +91,9 @@ async function handleRoute() {
     if (requestId !== routeRequestId || fullHash !== currentHash) {
         return;
     }
-    appDiv.innerHTML =  Views.getNavbarView("loggedOut", campaignTitle) + content;
+    const navbarState = getLoggedIn() ? "loggedIn": "loggedOut";
+
+    appDiv.innerHTML = Views.getNavbarView(navbarState, campaignTitle) + content;
 
     setupNavbarHandlers();
 
