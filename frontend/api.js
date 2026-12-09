@@ -1,45 +1,10 @@
+
 const BASE_URL = "http://localhost:8080";
 
-//Connection to backend login
-export async function login(username, password) {
-    const response = await fetch(`${BASE_URL}/auth/login`, {
-        method: "POST",
-        credentials: "include",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ username, password })
-    });
+// ==============================
+// CSRF token
+// ==============================
 
-    if (!response.ok) {
-        throw new Error(await response.text());
-    }
-
-    return await response.text();
-}
-
-export async function getUser() {
-    const response = await fetch(`${BASE_URL}/user`, {
-        credentials: "include"
-    });
-
-    if (!response.ok) {
-        throw new Error("Could not fetch user");
-    }
-
-    return await response.json();
-}
-//Logged in check
-export async function isLoggedIn() {
-    try {
-        await getUser();
-        return true;
-    } catch (error) {
-        return false;
-    }
-}
-
-//Gets cookie and reads it, for the POST PUT DELETE functions
 function getCsrfToken() {
     const cookie = document.cookie
         .split("; ")
@@ -49,50 +14,44 @@ function getCsrfToken() {
         ? decodeURIComponent(cookie.substring("XSRF-TOKEN=".length))
         : null;
 }
-//Connection with Backend for Campaign
-export async function loadAllCampaigns() {
-    try {
-        const response = await fetch(`${BASE_URL}/campaign`);
 
-        if (!response.ok) {
-            throw new Error("Could not fetch campaigns");
+// ==============================
+// Generic API functions
+// ==============================
+
+async function apiRequest(url, method = "GET", body = null) {
+    const headers = {};
+
+    if (body !== null) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    if (method !== "GET") {
+        const csrfToken = getCsrfToken();
+
+        if (csrfToken) {
+            headers["X-XSRF-TOKEN"] = csrfToken;
         }
-        return await response.json();
-
-    } catch (error) {
-        console.error("Campaign loading error:", error);
-        throw error;
     }
 
-}
-export async function getCampaign(id) {
-
-//Connection with Backend, uses controller endpoint: getCampaignById
-    const response = await fetch(`${BASE_URL}/campaign/${id}`);
-
-    if (!response.ok) {
-        throw new Error("Could not fetch campaign");
-    }
-
-    return await response.json();
-}
-
-
-async function sendCampaignRequest(url, method, campaign = null) {
     const options = {
         method,
         credentials: "include",
-        headers: {
-            "Content-Type": "application/json",
-            "X-XSRF-TOKEN": getCsrfToken()
-        }
+        headers
     };
 
-    if (campaign !== null) {
-        options.body = JSON.stringify(campaign);
+    if (body !== null) {
+        options.body = JSON.stringify(body);
     }
 
-    const response = await fetch(url, options);
+    const normalizedUrl = url.startsWith("/")
+        ? url
+        : "/" + url;
+
+    const response = await fetch(
+        BASE_URL + normalizedUrl,
+        options
+    );
 
     if (!response.ok) {
         throw new Error(await response.text());
@@ -101,28 +60,86 @@ async function sendCampaignRequest(url, method, campaign = null) {
     return response;
 }
 
-// Uses the helper and given methods
+export async function apiGet(url) {
+    const response = await apiRequest(url);
+    return response.json();
+}
+
+export async function apiPost(url, body) {
+    const response = await apiRequest(url, "POST", body);
+    return response.json();
+}
+
+export async function apiPut(url, body) {
+    return apiRequest(url, "PUT", body);
+}
+
+export async function apiDelete(url) {
+    return apiRequest(url, "DELETE");
+}
+
+// ==============================
+// Authentication
+// ==============================
+
+export async function login(username, password) {
+    const response = await apiRequest(
+        "/auth/login",
+        "POST",
+        { username, password }
+    );
+
+    return response.text();
+}
+
+export async function getUser() {
+    return apiGet("/user");
+}
+
+export async function isLoggedIn() {
+    try {
+        await getUser();
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+// ==============================
+// Campaign API
+// ==============================
+
+export async function loadAllCampaigns() {
+    return apiGet("/campaign");
+}
+
+export async function getCampaign(id) {
+    return apiGet(`/campaign/${id}`);
+}
+
 export async function createCampaign(campaign) {
-    return sendCampaignRequest(`${BASE_URL}/campaign`, "POST", campaign);
+    return apiRequest("/campaign", "POST", campaign);
 }
 
 export async function updateCampaign(campaign, id) {
-    return sendCampaignRequest(`${BASE_URL}/campaign/${id}`, "PUT", campaign);
+    return apiPut(`/campaign/${id}`, campaign);
 }
 
 export async function deleteCampaign(id) {
-    return sendCampaignRequest(`${BASE_URL}/campaign/delete/${id}`, "DELETE");
+    return apiDelete(`/campaign/delete/${id}`);
 }
 
-// Maybe should be an auth file:
+// ==============================
+// Frontend authentication state
+// ==============================
 
 let loggedIn = sessionStorage.getItem("loggedIn") === "true";
 
-export function  setLoggedIn(value) {
+export function setLoggedIn(value) {
     loggedIn = value;
     sessionStorage.setItem("loggedIn", String(value));
 }
 
-export function getLoggedIn(){
+export function getLoggedIn() {
     return loggedIn;
 }

@@ -1,63 +1,114 @@
+
 import * as Views from "../views/views.js";
-import * as SetupHandlers from "../components/campaign/campaign-forms/campaign-form-handlers.js"
+import * as SetupHandlers from "../components/campaign/campaign-forms/campaign-form-handlers.js";
+
 import { setupLoginForm } from "../components/login/login-form-handlers.js";
-import {getCampaign as fetchCampaign, getLoggedIn, isLoggedIn} from "../api.js";
 import { setupNavbarHandlers } from "../components/navbar/navbar-form-handlers.js";
+
+import {
+    getCampaign as fetchCampaign,
+    setLoggedIn,
+    isLoggedIn
+} from "../api.js";
 
 const appDiv = document.getElementById("content");
 let routeRequestId = 0;
 
 // Available routes
 const routes = {
-    "#/login": Views.getLogin,
     "#/": Views.getLandingPage,
+    "#/login": Views.getLogin,
+
+    // Campaign routes
     "#/campaign": Views.getAllCampaigns,
-    "#/campaignId" : Views.getCampaign,
+    "#/campaignId": Views.getCampaign,
     "#/createCampaign": Views.getCreateCampaignForm,
     "#/editCampaign": Views.getEditCampaign,
+
+    // Article routes
+    "#/createArticle": Views.getCreateArticle,
+    "#/viewArticle": Views.getArticle,
+    "#/editArticle": Views.getEditArticle
 };
 
-async function handleRoute() {
-    const fullHash = window.location.hash === "#"
+const protectedRoutes = [
+    "#/createCampaign",
+    "#/editCampaign",
+    "#/createArticle",
+    "#/editArticle"
+];
+
+function getCurrentHash() {
+    return window.location.hash === "#"
         ? "#/"
         : window.location.hash || "#/";
+}
 
+async function handleRoute() {
+    const fullHash = getCurrentHash();
     const requestId = ++routeRequestId;
 
     let [path, queryString] = fullHash.split("?");
     const params = new URLSearchParams(queryString || "");
 
-    // Edit campaign route
+    // Edit campaign
     if (path.startsWith("#/editCampaign/")) {
-        const loggedIn = await isLoggedIn();
+        params.set(
+            "campaignId",
+            decodeURIComponent(
+                path.substring("#/editCampaign/".length)
+            )
+        );
 
-        if (!loggedIn) {
-            window.location.hash = "#/login";
-            return;
-        }
-
-        const id = path.split("/")[2];
-
-        params.set("campaignId", id);
         path = "#/editCampaign";
     }
-    // Create campaign route
-    if (path === "#/createCampaign") {
-        const loggedIn = await isLoggedIn();
 
-        if (!loggedIn) {
-            window.location.hash = "#/login";
-            return;
-        }
-    }
-
-    // Campaign details route
+    // Campaign details
     if (path.startsWith("#/campaign/")) {
         params.set(
             "campaignId",
-            decodeURIComponent(path.substring("#/campaign/".length))
+            decodeURIComponent(
+                path.substring("#/campaign/".length)
+            )
         );
+
         path = "#/campaignId";
+    }
+
+    // Create article
+    if (path.startsWith("#/createArticle/")) {
+        params.set(
+            "type",
+            decodeURIComponent(
+                path.substring("#/createArticle/".length)
+            ).toLowerCase()
+        );
+
+        path = "#/createArticle";
+    }
+
+    // Edit article
+    if (path.startsWith("#/editArticle/")) {
+        params.set(
+            "id",
+            decodeURIComponent(
+                path.substring("#/editArticle/".length)
+            )
+        );
+
+        path = "#/editArticle";
+    }
+
+    // View article
+    if (path.startsWith("#/viewArticle/")) {
+        params.set(
+            "id",
+            decodeURIComponent(
+                path.substring("#/viewArticle/".length)
+            )
+        );
+
+        path = "#/viewArticle";
     }
 
     const renderView = routes[path];
@@ -69,40 +120,79 @@ async function handleRoute() {
 
     appDiv.innerHTML = "<p>Loading page...</p>";
 
+    // Verify authentication
+    const loggedIn = await isLoggedIn();
+
+    if (
+        requestId !== routeRequestId ||
+        fullHash !== getCurrentHash()
+    ) {
+        return;
+    }
+
+    setLoggedIn(loggedIn);
+
+    // Protect routes that require authentication
+    if (protectedRoutes.includes(path) && !loggedIn) {
+        window.location.hash = "#/login";
+        return;
+    }
+
     let content;
     let campaignTitle = "";
+    let renderSuccessful = false;
+
     try {
-        if (path === "#/campaignId" || path === "#/editCampaign") {
-            content = await renderView(params.get("campaignId"));
-            const campaign = await fetchCampaign(params.get("campaignId"));
+        if (
+            path === "#/campaignId" ||
+            path === "#/editCampaign"
+        ) {
+            const campaignId = params.get("campaignId");
+
+            content = await renderView(campaignId);
+
+            const campaign = await fetchCampaign(campaignId);
             campaignTitle = campaign.title;
         } else {
             content = await renderView(params);
         }
+
+        renderSuccessful = true;
+
     } catch (err) {
         console.error("Route failed:", fullHash, err);
+
         content = "<p>Something went wrong loading this page.</p>";
     }
 
-    const currentHash = window.location.hash === "#"
-        ? "#/"
-        : window.location.hash || "#/";
-
-    if (requestId !== routeRequestId || fullHash !== currentHash) {
+    // Prevent outdated requests from rendering
+    if (
+        requestId !== routeRequestId ||
+        fullHash !== getCurrentHash()
+    ) {
         return;
     }
-    const navbarState = getLoggedIn() ? "loggedIn": "loggedOut";
 
-    appDiv.innerHTML = Views.getNavbarView(navbarState, campaignTitle) + content;
+    const navbarState = loggedIn
+        ? "loggedIn"
+        : "loggedOut";
+
+    appDiv.innerHTML =
+        Views.getNavbarView(navbarState, campaignTitle) +
+        content;
 
     setupNavbarHandlers();
 
+    if (!renderSuccessful) {
+        return;
+    }
 
-    // Login
+    // Login handlers
     if (path === "#/login") {
         setupLoginForm();
     }
 
+    // Campaign handlers
     if (path === "#/createCampaign") {
         SetupHandlers.setupCreateCampaignForm();
     }
@@ -113,6 +203,23 @@ async function handleRoute() {
         SetupHandlers.setupEditCampaignForm(campaignId);
         SetupHandlers.setupDeleteCampaignButton(campaignId);
     }
+
+    // Article action bar
+    if (path === "#/campaignId" && loggedIn) {
+        Views.getActionBarItems(params.get("campaignId"));
+    }
+
+    // Article handlers
+    if (path === "#/createArticle") {
+        Views.setupCreateArticleForm();
+    }
+
+    if (
+        path === "#/editArticle" &&
+        document.getElementById("article-edit-form")
+    ) {
+        await Views.setupEditArticle(params);
+    }
 }
 
 // Start router
@@ -122,5 +229,3 @@ function setupHashRouting() {
 }
 
 export { setupHashRouting, handleRoute };
-
-

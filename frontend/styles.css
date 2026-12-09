@@ -1,2 +1,3 @@
-@import URL("../frontend/components/campaign/campaign.css");
+@import url("../frontend/components/campaign/campaign.css");
 @import url("../frontend/components/navbar/navbar.css");
+@import url("../frontend/components/articles/campaign-page/action-bar.css");

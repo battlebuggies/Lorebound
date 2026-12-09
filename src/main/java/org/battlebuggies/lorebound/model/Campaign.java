@@ -18,7 +18,9 @@ public class Campaign {
     private String description;
     private String bannerPath;
 
-    @OneToMany(mappedBy = "campaign")
+    @OneToMany(mappedBy = "campaign",
+    cascade = CascadeType.ALL,
+    orphanRemoval = true)
     private Set<Article> articles;
 
     public Campaign(int id, String title, String description, String bannerPath) {
