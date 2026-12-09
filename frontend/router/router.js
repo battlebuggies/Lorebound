@@ -1,7 +1,7 @@
 import * as Views from "../views/views.js";
 import * as SetupHandlers from "../components/campaign/campaign-forms/campaign-form-handlers.js"
 import { setupLoginForm } from "../components/login/login-form-handlers.js";
-import {isLoggedIn} from "../api.js";
+import {getCampaign as fetchCampaign, isLoggedIn} from "../api.js";
 import { setupNavbarHandlers } from "../components/navbar/navbar-form-handlers.js";
 
 const appDiv = document.getElementById("content");
@@ -60,7 +60,6 @@ async function handleRoute() {
         path = "#/campaignId";
     }
 
-
     const renderView = routes[path];
 
     if (!renderView) {
@@ -68,15 +67,15 @@ async function handleRoute() {
         return;
     }
 
-
     appDiv.innerHTML = "<p>Loading page...</p>";
 
     let content;
-
-    //
+    let campaignTitle = "";
     try {
         if (path === "#/campaignId" || path === "#/editCampaign") {
             content = await renderView(params.get("campaignId"));
+            const campaign = await fetchCampaign(params.get("campaignId"));
+            campaignTitle = campaign.title;
         } else {
             content = await renderView(params);
         }
@@ -92,8 +91,7 @@ async function handleRoute() {
     if (requestId !== routeRequestId || fullHash !== currentHash) {
         return;
     }
-
-    appDiv.innerHTML = content;
+    appDiv.innerHTML =  Views.getNavbarView("loggedOut", campaignTitle) + content;
 
     setupNavbarHandlers();
 
@@ -117,7 +115,6 @@ async function handleRoute() {
 
 // Start router
 function setupHashRouting() {
-    console.log("Setup hash routing being done")
     window.addEventListener("hashchange", handleRoute);
     window.addEventListener("load", handleRoute);
 }
