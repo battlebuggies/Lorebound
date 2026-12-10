@@ -1,6 +1,8 @@
 package org.battlebuggies.lorebound.securityConfig;
 
+import org.battlebuggies.lorebound.controller.ArticleController;
 import org.battlebuggies.lorebound.repository.UserRepository;
+import org.battlebuggies.lorebound.service.ArticleService;
 import org.battlebuggies.lorebound.service.CampaignService;
 import org.battlebuggies.lorebound.controller.CampaignRestController;
 import org.junit.jupiter.api.Test;
@@ -17,7 +19,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(CampaignRestController.class)
+@WebMvcTest({CampaignRestController.class, ArticleController.class})
 @Import(SecurityConfig.class)
 class SecurityConfigTest {
 
@@ -28,16 +30,21 @@ class SecurityConfigTest {
     private CampaignService campaignService;
 
     @MockitoBean
+    private ArticleService articleService;
+
+    @MockitoBean
     private UserRepository userRepository;
 
+
+    //Test for campaigns
     @Test
-    void canViewCampaigns_WhenNotLoggedIn() throws Exception {
+    void canViewCampaigns_WhenNot_LoggedIn() throws Exception {
         mockMvc.perform(get("/campaign"))
                 .andExpect(status().isOk());
     }
 
     @Test
-    void cantCreateCampaign_WhenNotLoggedIn() throws Exception {
+    void cantCreateCampaign_WhenNot_LoggedIn() throws Exception {
         mockMvc.perform(post("/campaign")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -53,7 +60,7 @@ class SecurityConfigTest {
 
 
     @Test
-    void canCreateCampaign_WhenLoggedIn() throws Exception {
+    void canCreateCampaign_When_LoggedIn() throws Exception {
         mockMvc.perform(post("/campaign")
                         .with(user("admin"))
                         .with(csrf())
@@ -84,7 +91,7 @@ class SecurityConfigTest {
     }
 
     @Test
-    void canUpdateCampaign_WhenLoggedIn() throws Exception {
+    void canUpdateCampaign_When_LoggedIn() throws Exception {
         mockMvc.perform(put("/campaign/1")
                         .with(user("admin"))
                         .with(csrf())
@@ -101,7 +108,7 @@ class SecurityConfigTest {
 
     @Test
     @WithMockUser
-    void canDeleteCampaign_WhenLoggedIn() throws Exception {
+    void canDeleteCampaign_When_LoggedIn() throws Exception {
         mockMvc.perform(delete("/campaign/delete/1")
                         .with(user("admin"))
                         .with(csrf()))
@@ -109,8 +116,154 @@ class SecurityConfigTest {
     }
 
     @Test
-    void cantDeleteCampaign_WhenNotLoggedIn() throws Exception {
+    void cantDeleteCampaign_WhenNot_LoggedIn() throws Exception {
         mockMvc.perform(delete("/campaign/delete/1")
+                        .with(csrf()))
+                .andExpect(status().isForbidden());
+    }
+
+    //Test for articles
+    @Test
+    void canViewArticles_WhenNot_LoggedIn() throws Exception {
+        mockMvc.perform(get("/article/1"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void cantCreateArticle_WhenNot_LoggedIn() throws Exception {
+        mockMvc.perform(post("/create-article")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                        {
+                            "campaignId": 1,
+                            "campaign": "TestCampaign",
+                            "title": "Test Campaign",
+                            "tags": "Test, For, Create, Article",
+                            "body": "Test",
+                            "imgPath": "test.png",
+                            "isPublished": true,
+                            "articleType": "Organisation",
+                            "fields": [
+                                {
+                                    "templateFieldId": 1,
+                                    "value": "TEST"
+                                },
+                                {
+                                    "templateFieldId": 2,
+                                    "value": "TEST"
+                                }
+                            ]
+                        }
+                        """)
+                        .with(csrf()))
+                .andExpect(status().isForbidden());
+    }
+
+
+    @Test
+    void canCreateArticle_When_LoggedIn() throws Exception {
+        mockMvc.perform(post("/create-article")
+                .with(user("admin"))
+                .with(csrf())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                            "campaignId": 1,
+                            "campaign": "TestCampaign",
+                            "title": "Test Campaign",
+                            "tags": "Test, For, Create, Article",
+                            "body": "Test",
+                            "imgPath": "test.png",
+                            "isPublished": true,
+                            "articleType": "Organisation",
+                            "fields": [
+                                {
+                                    "templateFieldId": 1,
+                                    "value": "TEST"
+                                },
+                                {
+                                    "templateFieldId": 2,
+                                    "value": "TEST"
+                                }
+                            ]
+                        }
+                        """))
+                .andExpect(status().isCreated());
+    }
+
+    @Test
+    @WithMockUser
+    void createArticle_Requires_CSRFTOKEN() throws Exception {
+        mockMvc.perform(post("/campaign")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                        {
+                            "campaignId": 1,
+                            "campaign": "TestCampaign",
+                            "title": "Test Campaign",
+                            "tags": "Test, For, Create, Article",
+                            "body": "Test",
+                            "imgPath": "test.png",
+                            "isPublished": true,
+                            "articleType": "Organisation",
+                            "fields": [
+                                {
+                                    "templateFieldId": 1,
+                                    "value": "TEST"
+                                },
+                                {
+                                    "templateFieldId": 2,
+                                    "value": "TEST"
+                                }
+                            ]
+                        }
+                        """))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void canUpdateArticle_When_LoggedIn() throws Exception {
+        mockMvc.perform(put("/campaign/1")
+                        .with(user("admin"))
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                        {
+                            "campaignId": 1,
+                            "campaign": "Updated",
+                            "title": "Update Test Campaign",
+                            "tags": "Test, For, Update, Article",
+                            "body": "Test",
+                            "imgPath": "test.png",
+                            "isPublished": true,
+                            "articleType": "Organisation",
+                            "fields": [
+                                {
+                                    "templateFieldId": 1,
+                                    "value": "TEST update"
+                                },
+                                {
+                                    "templateFieldId": 2,
+                                    "value": "TEST update"
+                                }
+                            ]
+                        }
+                        """))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    @WithMockUser
+    void canDeleteArticle_When_LoggedIn() throws Exception {
+        mockMvc.perform(delete("/delete/article/1")
+                        .with(user("admin"))
+                        .with(csrf()))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void cantDeleteArticle_WhenNot_LoggedIn() throws Exception {
+        mockMvc.perform(delete("/delete/article/1")
                         .with(csrf()))
                 .andExpect(status().isForbidden());
     }

@@ -77,27 +77,31 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/login").permitAll()
 
-                        // Everyone can read campaigns
+                        // Everyone can read campaigns and articles
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/campaign",
-                                "/campaign/**"
+                                "/campaign/**",
+                                "/article/**"
                         ).permitAll()
 
-                        // Logged-in users can modify campaigns
+                        // Logged-in users can manipulate campaigns and articles
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/campaign/**"
+                                "/campaign/**",
+                                "/create-article/**"
                         ).authenticated()
 
                         .requestMatchers(
                                 HttpMethod.PUT,
-                                "/campaign/**"
+                                "/campaign/**",
+                                "/article/**"
                         ).authenticated()
 
                         .requestMatchers(
                                 HttpMethod.DELETE,
-                                "/campaign/**"
+                                "/campaign/**",
+                                "/delete/article/**"
                         ).authenticated()
 
                         .anyRequest().permitAll()
