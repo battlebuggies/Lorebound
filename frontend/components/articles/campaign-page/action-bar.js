@@ -1,7 +1,4 @@
-
-// lorebound.com/#openArticle{articleType}
-
-export function getActionBarItems() {
+export function getActionBarItems(campaignId) {
     const appDiv = document.getElementById("content");
     const actionBar = document.createElement("div");
     actionBar.id = "action-bar";
@@ -37,12 +34,10 @@ export function getActionBarItems() {
     {
         item.addEventListener("click", () => {
             let type = item.textContent.trim().toLowerCase();
-            window.location.hash = `#/createArticle/${encodeURIComponent(type)}`
+            window.location.hash = `#/campaign/${campaignId}/article/create/${encodeURIComponent(type)}`
         })
     })
 
     return parentDiv;
-
-
 }
 

@@ -25,9 +25,9 @@ export const routes = [
     },
 
     {
-        pattern: /^#\/campaign\/(\d+)\/article\/create$/,
-        view: Views.getCreateArticle,
-        params: ["campaignId"]
+        pattern: /^#\/campaign\/(\d+)\/article\/create\/([^/]+)$/,
+        view: Views.renderCreateArticleForm,
+        params: ["campaignId", "articleType"]
     },
 
     {
