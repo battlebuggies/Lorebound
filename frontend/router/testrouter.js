@@ -36,18 +36,6 @@ async function handleRoute() {
 
         await route.view(params);
 
-        const currentHash =
-            window.location.hash === "#"
-                ? "#/"
-                : window.location.hash || "#/";
-
-        if (
-            requestId !== routeRequestId ||
-            currentHash !== fullHash
-        ) {
-            return;
-        }
-
     } catch (err) {
 
         if (
