@@ -1,6 +1,7 @@
 import {apiGet} from "../../../api.js";
 
 export async function getArticle(params) {
+    const campaignId = params.get("campaignId")
     const articleId = params.get("articleId")
 
     if (!articleId) {
@@ -33,5 +34,7 @@ export async function getArticle(params) {
                 <span class="article-tag">${tag}</span>
             `).join("")}
         </div>
+        
+        <a href="#/campaign/${campaignId}/article/${articleId}/edit">Edit Article</a>
     `;
 }

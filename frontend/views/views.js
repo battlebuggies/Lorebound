@@ -6,7 +6,4 @@ export {renderEditCampaign} from "../components/campaign/campaign-forms/campaign
 export {getArticle} from './../components/articles/campaign-page/article-view.js'
 export {renderCreateArticleForm} from './../components/articles/forms/creation-form.js'
 
-// export {getEditArticle, setupEditArticle} from './../components/articles/forms/edit-article-campaignEditForm.js'
-
-
-
+export {renderEditArticle} from './../components/articles/forms/edit-article-form.js'
