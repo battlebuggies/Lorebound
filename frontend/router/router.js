@@ -49,26 +49,9 @@ async function handleRoute() {
 
         console.error(err);
 
-    if (path === '#/articles') {
-        await Views.setupArticleList(params);
-    }
-
-        if (path === '#/editArticle' && document.getElementById("article-edit-form")) {
-            await Views.setupEditArticle(params);
-        }
-
-
         appDiv.innerHTML =
             "<p>Something went wrong.</p>";
     }
-}
-// Lists all campaigns, and can interact with campaign
-const routes = {
-    '#/': Views.getLandingPage,
-    '#/articles': Views.getArticleListPage,
-    '#/createArticle': Views.getCreateArticle,
-    '#/viewArticle': Views.getArticle,
-    '#/editArticle': Views.getEditArticle
 }
 
 function setupHashRouting() {

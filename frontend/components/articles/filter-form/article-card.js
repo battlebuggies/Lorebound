@@ -1,7 +1,7 @@
-function createArticleCard(article){
+function createArticleCard(article, campaignId){
 
     return `
-    <a href="#/viewArticle/${article.id}" class="article-card">
+    <a href="#/campaign/${campaignId}/articles/${article.id}" class="article-card">
         <img src="${article.imgPath}" alt="No Image">
         
         <div class="article-card-content">
@@ -14,8 +14,8 @@ function createArticleCard(article){
         
             <div class="tags">
                 ${article.tags.map(tag =>
-                `<span>${tag.title}</span>`)
-                .join('')}
+        `<span>${tag.title}</span>`)
+        .join('')}
              </div>     
       </div>          
     
@@ -23,11 +23,11 @@ function createArticleCard(article){
         `
 }
 
-export function createGridArticle(articles) {
+export function createGridArticle(articles, campaignId) {
     return ` 
         <div class="article-grid">
             ${articles.map(article =>
-        createArticleCard(article))
+        createArticleCard(article, campaignId))
         .join('')}
         </div>
     `
