@@ -38,7 +38,7 @@
     display: block;
 }
 
-/* Cards: tall and slim, like Bilbasen */
+/* Cards: tall and slim */
 .article-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
