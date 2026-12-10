@@ -1,28 +1,22 @@
-import {getCampaignFormHTML, readCampaignForm, fillCampaignForm} from "../campaign/campaign-forms/form.js";
-import {deleteCampaign, showCampaigns} from "../campaign/campaign.js";
-import {getActionBarItems} from "../articles/campaign-page/action-bar.js";
+import {apiGet} from "../../api.js";
+// Lists all campaigns
+export async function getLandingPage() {
+    const campaigns = await apiGet("campaign");
 
-export function getLandingPage() {
-    return "<h1>Landing Page</h1>";
-}
-
-export function renderCampaignLandingPage(campaigns, openCampaign, createCampaign) {
-    console.log(campaigns);
-    console.log("in the render campaign function")
-    const app = document.getElementById("content");
-
-    app.innerHTML = `
+    document.getElementById("content").innerHTML = `
         <h1>Campaigns</h1>
 
-        <button id="add-campaign-btn">+ Create Campaign</button>
+        <a href="#/campaign/create">+ Create Campaign</a>
 
         <div class="campaign-grid">
             ${campaigns.map(campaign => `
-                <div class="campaign-card" data-id="${campaign.id}">
-                    <div class="campaign-banner-img"
-                         style="background-image: url('${campaign.bannerPath || ""}')">
-                        <h2>${campaign.title}</h2>
-                    </div>
+                <div class="campaign-card">
+                    <a href="#/campaign/${campaign.id}">
+                        <div class="campaign-banner-img"
+                             style="background-image: url('${campaign.bannerPath || ""}')">
+                            <h2>${campaign.title}</h2>
+                        </div>
+                    </a>
                 </div>
             `).join("")}
         </div>

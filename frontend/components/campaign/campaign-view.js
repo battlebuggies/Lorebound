@@ -1,0 +1,22 @@
+import {apiGet} from "../../api.js";
+
+export async function getCampaign(params) {
+
+    const campaignId = params.get("campaignId")
+
+    const campaign = await apiGet(`campaign/${campaignId}`);
+
+    document.getElementById("content").innerHTML = `
+        <a href="#">← Back to campaigns</a>
+
+        <h1>${campaign.title}</h1>
+
+        <img src="${campaign.bannerPath || ""}"
+             alt="${campaign.title}"
+             class="campaign-detail-banner">
+
+        <p>${campaign.description || "No description available."}</p>
+
+        <a href="#/campaign/${campaignId}/edit">Edit Campaign</a>
+    `;
+}

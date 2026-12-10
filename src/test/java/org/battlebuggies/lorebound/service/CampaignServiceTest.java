@@ -2,6 +2,7 @@ package org.battlebuggies.lorebound.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.battlebuggies.lorebound.dto.CampaignDTO;
+import org.battlebuggies.lorebound.exceptions.CampaignNotFound;
 import org.battlebuggies.lorebound.model.Campaign;
 import org.battlebuggies.lorebound.repository.CampaignRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -80,15 +81,13 @@ class CampaignServiceTest {
     void getCampaignById() {
         Campaign campaign = campaigns.getFirst();
 
-        when(campaignRepository.existsById(2)).thenReturn(true);
-        when(campaignRepository.findById(2)).thenReturn(Optional.of(campaign));
+        when(campaignRepository.findById(2))
+                .thenReturn(Optional.of(campaign));
 
-        Optional<Campaign> result = campaignService.getCampaignById(2);
+        CampaignDTO result = campaignService.getCampaignById(2);
 
-        assertTrue(result.isPresent());
-        assertEquals("Blood of the Ancients", result.get().getTitle());
+        assertEquals("Blood of the Ancients", result.title());
 
-        verify(campaignRepository).existsById(2);
         verify(campaignRepository).findById(2);
     }
 
@@ -216,29 +215,28 @@ class CampaignServiceTest {
     @Test
     void getSingleCampaign_ShouldReturnSteampunkEmpire_whenGivenId1() {
 
-        when(campaignRepository.existsById(1)).thenReturn(true);
-        when(campaignRepository.findById(1)).thenReturn(Optional.of(campaign));
+        when(campaignRepository.findById(1))
+                .thenReturn(Optional.of(campaign));
 
+        CampaignDTO result = campaignService.getCampaignById(1);
 
-        Optional<Campaign> result = campaignService.getCampaignById(1);
+        assertEquals("Steampunk empire", result.title());
 
-        assertTrue(result.isPresent());
-        assertEquals(1, result.get().getId());
-        assertEquals("Steampunk empire", result.get().getTitle());
-
+        verify(campaignRepository).findById(1);
     }
 
     @Test
     void getSingleCampaign_ShouldThrow_whenIdDoesNotExist() {
 
-        when(campaignRepository.existsById(99)).thenReturn(false);
+        when(campaignRepository.findById(99))
+                .thenReturn(Optional.empty());
+
         assertThrows(
-                EntityNotFoundException.class,
+                CampaignNotFound.class,
                 () -> campaignService.getCampaignById(99)
         );
 
-        verify(campaignRepository).existsById(99);
-        verify(campaignRepository, never()).findById(99);
+        verify(campaignRepository).findById(99);
     }
 
 
