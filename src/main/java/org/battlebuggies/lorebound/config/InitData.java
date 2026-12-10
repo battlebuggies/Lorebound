@@ -46,7 +46,7 @@ public class InitData implements CommandLineRunner {
                         0,
                         "The Fallen Empire",
                         "A once mighty empire destroyed by arcane war.",
-                        "/images/fallen-empire.jpg"
+                        "https://cdn.prod.website-files.com/5ef533ae985e4ec69badc014/66dbbdcf2d24625a20237bec_66dbbc5089b1d60204ccee36_GVlvJEzXoAAeH4v.jpeg"
                 )
         );
 
