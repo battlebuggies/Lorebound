@@ -7,20 +7,17 @@ function getEditCampaignForm(campaignId, campaign) {
         <form id="edit-campaign-form" class="form">
             <label>
                 Title:
-                <input required type="text" id="campaign-title"
-                       value="${campaign.title ?? ""}">
+                <input required type="text" id="campaign-title">
             </label>
 
             <label>
                 Description:
-                <input required type="text" id="campaign-description"
-                       value="${campaign.description ?? ""}">
+                <input required type="text" id="campaign-description">
             </label>
 
             <label>
                 Banner URL:
-                <input type="url" id="campaign-banner-url"
-                       value="${campaign.bannerPath ?? ""}">
+                <input type="url" id="campaign-banner-url">
             </label>
 
             <button type="submit">Save changes</button>
@@ -36,6 +33,15 @@ export async function renderEditCampaign(params) {
     const campaign = await apiGet(`campaign/${campaignId}`);
 
     document.getElementById("content").innerHTML = getEditCampaignForm(campaignId, campaign);
+
+    document.getElementById("campaign-title").value =
+        campaign.title ?? "";
+
+    document.getElementById("campaign-description").value =
+        campaign.description ?? "";
+
+    document.getElementById("campaign-banner-url").value =
+        campaign.bannerPath ?? "";
 
     const form = document.getElementById("edit-campaign-form");
 
@@ -54,7 +60,7 @@ export async function renderEditCampaign(params) {
                 "campaign-description"
             ).value,
 
-            bannerUrl:
+            bannerPath:
             document.getElementById(
                 "campaign-banner-url"
             ).value
@@ -66,7 +72,7 @@ export async function renderEditCampaign(params) {
             `#/campaign/${campaignId}`;
     });
 
-    setupDeleteCampaignButton(campaignId)
+    setupDeleteCampaignButton(campaignId);
 }
 
 function setupDeleteCampaignButton(campaignId) {

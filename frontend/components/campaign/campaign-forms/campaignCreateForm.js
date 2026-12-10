@@ -60,7 +60,7 @@ export async function renderCreateCampaign() {
                 "campaign-description"
             ).value,
 
-            bannerUrl:
+            bannerPath:
             document.getElementById(
                 "campaign-banner-url"
             ).value
