@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/article")
 @CrossOrigin(origins = "http://localhost:63342")
 public class ArticleController {
 
