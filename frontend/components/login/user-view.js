@@ -16,7 +16,7 @@ export async function getUser() {
     const user = await fetchUser();
 
     return `
-        <h1>Admin Account</h1>
+        <h1>My Account</h1>
 
         <div class="user-details">
             <h2>${user.username}</h2>
