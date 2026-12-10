@@ -1,4 +1,5 @@
 import {apiGet} from "../../api.js";
+import {getActionBarItems} from "../articles/campaign-page/action-bar.js";
 
 export async function getCampaign(params) {
 
@@ -16,7 +17,8 @@ export async function getCampaign(params) {
              class="campaign-detail-banner">
 
         <p>${campaign.description || "No description available."}</p>
-
+        
         <a href="#/campaign/${campaignId}/edit">Edit Campaign</a>
     `;
+    getActionBarItems(campaignId);
 }
