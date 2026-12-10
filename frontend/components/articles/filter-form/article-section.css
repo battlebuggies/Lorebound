@@ -15,6 +15,7 @@
 .article-results {
     flex: 1;
     min-width: 0;
+    min-height: 200px;
     padding: 16px;
     border: 1px solid #ccc;
     border-radius: 8px;
@@ -41,7 +42,7 @@
 /* Cards: tall and slim */
 .article-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
 }
 
@@ -113,5 +114,58 @@
 
     .filter-panel {
         width: auto;
+    }
+}
+
+/* Empty states: same boxes, short message inside */
+.article-empty,
+.filter-empty {
+    margin: 0;
+    color: #666;
+}
+
+/* Page buttons under the cards */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.pagination:empty {
+    margin-top: 0;
+}
+
+.pagination button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+    border-color: #999;
+}
+
+.pagination button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* Fewer cards per row on smaller screens */
+@media (max-width: 800px) {
+    .article-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .article-grid {
+        grid-template-columns: 1fr;
     }
 }

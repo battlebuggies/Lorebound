@@ -3,6 +3,10 @@ export function createFilterForm({types, tags}) {
     return `
         <form id="filter-form" class="filter-panel">
             <h3>Filter articles</h3>
+            
+             ${!types.length && !tags.length
+        ? `<p class="filter-empty">Filters appear when articles are added.</p>`
+        : ''}
 
             ${types.length ? `
                 <label>Type

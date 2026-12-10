@@ -203,6 +203,355 @@ public class InitData implements CommandLineRunner {
                 region,
                 eldoria
         ));
+
+
+        // ===== League of Legends campaign =====
+        // Tags are the champion roles from Riot's champion data - check them against the current patch.
+        // Image URLs are left empty, paste one per champion where it says TODO.
+
+        Campaign leagueOfLegends = campaignRepository.save(
+                new Campaign(
+                        0,
+                        "League of Legends: Runeterra",
+                        "Champions from across Runeterra and the conflicts that shape the world.",
+                        "" // TODO banner image URL
+                )
+        );
+
+        // Tags
+        Tag mage = tagRepository.save(new Tag(0, new HashSet<>(), "Mage"));
+        Tag assassin = tagRepository.save(new Tag(0, new HashSet<>(), "Assassin"));
+        Tag fighter = tagRepository.save(new Tag(0, new HashSet<>(), "Fighter"));
+        Tag marksman = tagRepository.save(new Tag(0, new HashSet<>(), "Marksman"));
+        Tag support = tagRepository.save(new Tag(0, new HashSet<>(), "Support"));
+        Tag tank = tagRepository.save(new Tag(0, new HashSet<>(), "Tank"));
+
+        // TemplateField (Region is reused from above)
+        TemplateField championTitle = templateFieldRepository.save(
+                new TemplateField(0, "Title")
+        );
+
+        // ArticleType
+        ArticleType champion = articleTypeRepository.save(new ArticleType(
+                0,
+                "Champion",
+                new ArrayList<>(),
+                Set.of(championTitle, region)
+        ));
+
+        // Articles
+        Article ahri = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Ahri",
+                Set.of(mage, assassin),
+                "A fox-like vastaya from Ionia who charms her prey before drawing out their life essence.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article garen = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Garen",
+                Set.of(fighter, tank),
+                "Demacia's disciplined vanguard, a stalwart soldier who fights in service of his kingdom.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article jinx = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Jinx",
+                Set.of(marksman),
+                "A chaotic, rocket-happy criminal from Zaun who leaves destruction wherever she goes.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article lux = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Lux",
+                Set.of(mage, support),
+                "A Demacian mage who hides her talent for light magic from a kingdom that fears magic.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article yasuo = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Yasuo",
+                Set.of(fighter, assassin),
+                "An Ionian swordsman, hunted for a crime he did not commit, who wanders with his wind-bound blade.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article thresh = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Thresh",
+                Set.of(support, fighter),
+                "A sadistic spirit from the Shadow Isles who collects souls and torments them in his lantern.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article leona = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Leona",
+                Set.of(tank, support),
+                "A devoted warrior of the Solari who wields the power of the sun on Mount Targon.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article ashe = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Ashe",
+                Set.of(marksman, support),
+                "Frost archer and leader of the Avarosan tribe, who hopes to unite the Freljord.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article darius = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Darius",
+                Set.of(fighter, tank),
+                "A Noxian general who believes strength is the only law, and the iron fist of the empire.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article zed = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Zed",
+                Set.of(assassin),
+                "Leader of the Order of Shadow, who turned to forbidden shadow magic in pursuit of power.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article leeSin = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Lee Sin",
+                Set.of(fighter, assassin),
+                "A blind monk of Ionia who fights with the discipline of the dragon spirit.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        Article teemo = articleRepository.save(new Article(
+                0,
+                leagueOfLegends,
+                "Teemo",
+                Set.of(marksman, assassin),
+                "A cheerful yordle scout from Bandle City who sets mushroom traps with ruthless enthusiasm.",
+                "", // TODO image URL
+                true,
+                champion,
+                new ArrayList<>()
+        ));
+
+        // FieldValues
+        FieldValue ahriTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Nine-Tailed Fox",
+                championTitle,
+                ahri
+        ));
+
+        FieldValue ahriRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Ionia",
+                region,
+                ahri
+        ));
+
+        FieldValue garenTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "The Might of Demacia",
+                championTitle,
+                garen
+        ));
+
+        FieldValue garenRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Demacia",
+                region,
+                garen
+        ));
+
+        FieldValue jinxTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Loose Cannon",
+                championTitle,
+                jinx
+        ));
+
+        FieldValue jinxRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Zaun",
+                region,
+                jinx
+        ));
+
+        FieldValue luxTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Lady of Luminosity",
+                championTitle,
+                lux
+        ));
+
+        FieldValue luxRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Demacia",
+                region,
+                lux
+        ));
+
+        FieldValue yasuoTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Unforgiven",
+                championTitle,
+                yasuo
+        ));
+
+        FieldValue yasuoRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Ionia",
+                region,
+                yasuo
+        ));
+
+        FieldValue threshTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Chain Warden",
+                championTitle,
+                thresh
+        ));
+
+        FieldValue threshRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Shadow Isles",
+                region,
+                thresh
+        ));
+
+        FieldValue leonaTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Radiant Dawn",
+                championTitle,
+                leona
+        ));
+
+        FieldValue leonaRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Targon",
+                region,
+                leona
+        ));
+
+        FieldValue asheTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Frost Archer",
+                championTitle,
+                ashe
+        ));
+
+        FieldValue asheRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Freljord",
+                region,
+                ashe
+        ));
+
+        FieldValue dariusTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Hand of Noxus",
+                championTitle,
+                darius
+        ));
+
+        FieldValue dariusRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Noxus",
+                region,
+                darius
+        ));
+
+        FieldValue zedTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Master of Shadows",
+                championTitle,
+                zed
+        ));
+
+        FieldValue zedRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Ionia",
+                region,
+                zed
+        ));
+
+        FieldValue leeSinTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Blind Monk",
+                championTitle,
+                leeSin
+        ));
+
+        FieldValue leeSinRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Ionia",
+                region,
+                leeSin
+        ));
+
+        FieldValue teemoTitle = fieldValueRepository.save(new FieldValue(
+                0,
+                "the Swift Scout",
+                championTitle,
+                teemo
+        ));
+
+        FieldValue teemoRegion = fieldValueRepository.save(new FieldValue(
+                0,
+                "Bandle City",
+                region,
+                teemo
+        ));
     }
 
 }

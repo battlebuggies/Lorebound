@@ -3,6 +3,7 @@ package org.battlebuggies.lorebound.service;
 import jakarta.transaction.Transactional;
 import org.battlebuggies.lorebound.dto.ArticleCardDTO;
 import org.battlebuggies.lorebound.dto.FilterOptionsDTO;
+import org.battlebuggies.lorebound.dto.PageResponse;
 import org.battlebuggies.lorebound.exceptions.ArticleNotFound;
 import org.battlebuggies.lorebound.exceptions.ArticleTypeNotFound;
 import org.battlebuggies.lorebound.exceptions.CampaignNotFound;
@@ -10,12 +11,18 @@ import org.battlebuggies.lorebound.exceptions.TemplateFieldNotFound;
 import org.battlebuggies.lorebound.model.*;
 import org.battlebuggies.lorebound.model.dto.*;
 import org.battlebuggies.lorebound.repository.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
 
 @Service
 public class ArticleService {
+// FOR PAGINATION
+    public static final int PAGE_SIZE = 9;
 
     private final ArticleRepository articleRepository;
     private final CampaignRepository campaignRepository;
@@ -183,14 +190,18 @@ public class ArticleService {
         }
     }
 
-    public List<ArticleCardDTO> getAllArticles(int campaignId, Integer articleTypeId, List<Integer> tagIds) {
+    public PageResponse<ArticleCardDTO> getAllArticles(int campaignId, Integer articleTypeId, List<Integer> tagIds, int page) {
         boolean noTags = tagIds == null || tagIds.isEmpty();
         List<Integer> ids = noTags ? List.of(-1) : tagIds; // placeholder so the list is never empty
 
-        return articleRepository.filter(campaignId, articleTypeId, noTags, ids)
-                .stream()
-                .map(ArticleCardDTO::translate)
-                .toList();
+        // Sorted, so the same article never moves between pages
+        Pageable pageable = PageRequest.of(Math.max(page, 0), PAGE_SIZE, Sort.by("title", "id"));
+
+        Page<ArticleCardDTO> cards = articleRepository
+                .filter(campaignId, articleTypeId, noTags, ids, pageable)
+                .map(ArticleCardDTO::translate);
+
+        return PageResponse.from(cards);
     }
 
     public FilterOptionsDTO getFilterOptions(int campaignId) {

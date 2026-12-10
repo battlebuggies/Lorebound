@@ -2,6 +2,7 @@ package org.battlebuggies.lorebound.controller;
 
 import org.battlebuggies.lorebound.dto.ArticleCardDTO;
 import org.battlebuggies.lorebound.dto.FilterOptionsDTO;
+import org.battlebuggies.lorebound.dto.PageResponse;
 import org.battlebuggies.lorebound.model.dto.ArticleCreate;
 import org.battlebuggies.lorebound.model.dto.ArticleEdit;
 import org.battlebuggies.lorebound.model.dto.ArticleResponse;
@@ -48,11 +49,12 @@ public class ArticleController {
     }
 
     @GetMapping("/campaign/{campaignId}/articles")
-    public List<ArticleCardDTO> getAllArticleCards(
+    public PageResponse<ArticleCardDTO> getAllArticleCards(
             @PathVariable int campaignId,
             @RequestParam(required = false) Integer typeId,
-            @RequestParam(required = false) List<Integer> tagIds) {
-        return articleService.getAllArticles(campaignId, typeId, tagIds);
+            @RequestParam(required = false) List<Integer> tagIds,
+            @RequestParam(defaultValue = "0") int page) {
+        return articleService.getAllArticles(campaignId, typeId, tagIds, page);
     }
 
     @GetMapping("/campaign/{campaignId}/article-filters")
