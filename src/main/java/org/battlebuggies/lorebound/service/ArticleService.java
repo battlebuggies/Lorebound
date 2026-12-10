@@ -195,12 +195,16 @@ public class ArticleService {
                 .toList();
     }
 
-    public FilterOptionsDTO getFilterOptions() {
-        var types = articleTypeRepository.findAll().stream()
+    public FilterOptionsDTO getFilterOptions(int campaignId) {
+        var byTitle = java.util.Comparator.comparing(FilterOptionsDTO.Option::title, String.CASE_INSENSITIVE_ORDER);
+
+        var types = articleRepository.findTypesInCampaign(campaignId).stream()
                 .map(type -> new FilterOptionsDTO.Option(type.getId(), type.getType()))
+                .sorted(byTitle)
                 .toList();
-        var tags = tagRepository.findAll().stream()
+        var tags = articleRepository.findTagsInCampaign(campaignId).stream()
                 .map(tag -> new FilterOptionsDTO.Option(tag.getId(), tag.getTitle()))
+                .sorted(byTitle)
                 .toList();
         return new FilterOptionsDTO(types, tags);
     }

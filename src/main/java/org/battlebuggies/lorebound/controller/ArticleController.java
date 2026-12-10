@@ -55,9 +55,9 @@ public class ArticleController {
         return articleService.getAllArticles(campaignId, typeId, tagIds);
     }
 
-    @GetMapping("article/filters")
-    public FilterOptionsDTO getFilterOptions(){
-        return articleService.getFilterOptions();
+    @GetMapping("/campaign/{campaignId}/article-filters")
+    public FilterOptionsDTO getFilterOptions(@PathVariable int campaignId) {
+        return articleService.getFilterOptions(campaignId);
     }
 
 

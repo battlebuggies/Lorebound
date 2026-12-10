@@ -1,5 +1,5 @@
 import {apiGet} from "../../api.js";
-import {showArticleSection} from "../articles/filter-form/article-section";
+import {showArticleSection} from "../articles/filter-form/article-section.js";
 
 export async function getCampaign(params) {
 
