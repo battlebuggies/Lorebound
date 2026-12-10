@@ -1,4 +1,5 @@
 import {apiGet} from "../../api.js";
+import {getActionBarItems} from "../articles/campaign-page/action-bar.js";
 import {showArticleSection} from "../articles/filter-form/article-section.js";
 
 export async function getCampaign(params) {
@@ -21,6 +22,7 @@ export async function getCampaign(params) {
         <a href="#/campaign/${campaignId}/edit">Edit Campaign</a>
          <section id="campaign-articles"></section>
     `;
+    getActionBarItems(campaignId);
 
      await showArticleSection(campaignId, document.getElementById("campaign-articles"));
 }

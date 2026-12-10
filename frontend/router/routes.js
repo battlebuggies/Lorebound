@@ -25,20 +25,20 @@ export const routes = [
     },
 
     {
-        pattern: /^#\/campaign\/(\d+)\/articles\/create$/,
-        view: Views.getCreateArticle,
-        params: ["campaignId"]
+        pattern: /^#\/campaign\/(\d+)\/article\/create\/([^/]+)$/,
+        view: Views.renderCreateArticleForm,
+        params: ["campaignId", "articleType"]
     },
 
     {
-        pattern: /^#\/campaign\/(\d+)\/articles\/(\d+)$/,
+        pattern: /^#\/campaign\/(\d+)\/article\/(\d+)$/,
         view: Views.getArticle,
         params: ["campaignId", "articleId"]
     },
 
     {
-        pattern: /^#\/campaign\/(\d+)\/articles\/(\d+)\/edit$/,
-        view: Views.getEditArticle,
+        pattern: /^#\/campaign\/(\d+)\/article\/(\d+)\/edit$/,
+        view: Views.renderEditArticle,
         params: ["campaignId", "articleId"]
     }
 ];
