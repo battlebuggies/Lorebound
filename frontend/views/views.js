@@ -1,22 +1,17 @@
+// export {getActionBarItems} from './../components/articles/campaign-page/action-bar.js'
+// export {getCreateArticle, setupCreateArticleForm} from './../components/articles/forms/creation-campaignEditForm.js'
+// export {getArticle} from './../components/articles/campaign-page/article-view.js'
+// export {getEditArticle, setupEditArticle} from './../components/articles/forms/edit-article-campaignEditForm.js'
 
-// Functions to export all or a single campaign
+
+export {getLandingPage} from '../components/landing-page/landing-page.js'
+export {renderCreateCampaign} from "../components/campaign/campaign-forms/campaignCreateForm.js"
+export {getCampaign} from "../components/campaign/campaign-view.js";
+export {renderEditCampaign} from "../components/campaign/campaign-forms/campaignEditForm.js";
+
 export {
-    getAllCampaigns,
-    getCampaign,
-    getEditCampaign
-} from "../components/campaign/campaign-forms/campaign-view.js";
+    getLoginForm,
+    renderLoginForm,
+}
+    from "../components/login/login-form.js"
 
-
-// Get forms
-export {
-    getCreateCampaignForm,
-    getEditCampaignForm
-} from "../components/campaign/campaign-forms/form.js";
-
-//So-called "landing" page
-export {getLandingPage} from '../components/campaign/landing-page/landing-page.js'
-
-
-export { getLogin } from "../components/login/login-view.js";
-
-export { getUserEditForm } from "../components/login/user-edit-form.js"

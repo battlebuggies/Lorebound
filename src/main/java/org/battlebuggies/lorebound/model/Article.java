@@ -28,7 +28,8 @@ public class Article {
 
     private String body;
     private String imgPath;
-    private boolean status;
+    // Published or not
+    private boolean status = false;
 
     @ManyToOne
     @JoinColumn(name = "article_type_id")
