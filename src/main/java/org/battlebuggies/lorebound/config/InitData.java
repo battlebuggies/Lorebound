@@ -207,16 +207,15 @@ public class InitData implements CommandLineRunner {
 
         // ===== League of Legends campaign =====
         // Tags are the champion roles from Riot's champion data - check them against the current patch.
-        // Image URLs are left empty, paste one per champion where it says TODO.
+
 
         Campaign leagueOfLegends = campaignRepository.save(
                 new Campaign(
                         0,
                         "League of Legends: Runeterra",
                         "Champions from across Runeterra and the conflicts that shape the world.",
-                        "" // TODO banner image URL
-                )
-        );
+                        "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/3b37fbd9906411615fcf2e5f00b27bfd372cec12-1598x1080.jpg?accountingTag=LoL"
+        ));
 
         // Tags
         Tag mage = tagRepository.save(new Tag(0, new HashSet<>(), "Mage"));
@@ -246,7 +245,7 @@ public class InitData implements CommandLineRunner {
                 "Ahri",
                 Set.of(mage, assassin),
                 "A fox-like vastaya from Ionia who charms her prey before drawing out their life essence.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -258,7 +257,7 @@ public class InitData implements CommandLineRunner {
                 "Garen",
                 Set.of(fighter, tank),
                 "Demacia's disciplined vanguard, a stalwart soldier who fights in service of his kingdom.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -270,7 +269,7 @@ public class InitData implements CommandLineRunner {
                 "Jinx",
                 Set.of(marksman),
                 "A chaotic, rocket-happy criminal from Zaun who leaves destruction wherever she goes.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -282,7 +281,7 @@ public class InitData implements CommandLineRunner {
                 "Lux",
                 Set.of(mage, support),
                 "A Demacian mage who hides her talent for light magic from a kingdom that fears magic.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -294,7 +293,7 @@ public class InitData implements CommandLineRunner {
                 "Yasuo",
                 Set.of(fighter, assassin),
                 "An Ionian swordsman, hunted for a crime he did not commit, who wanders with his wind-bound blade.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -306,7 +305,7 @@ public class InitData implements CommandLineRunner {
                 "Thresh",
                 Set.of(support, fighter),
                 "A sadistic spirit from the Shadow Isles who collects souls and torments them in his lantern.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -318,7 +317,7 @@ public class InitData implements CommandLineRunner {
                 "Leona",
                 Set.of(tank, support),
                 "A devoted warrior of the Solari who wields the power of the sun on Mount Targon.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Leona_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -330,7 +329,7 @@ public class InitData implements CommandLineRunner {
                 "Ashe",
                 Set.of(marksman, support),
                 "Frost archer and leader of the Avarosan tribe, who hopes to unite the Freljord.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ashe_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -342,7 +341,7 @@ public class InitData implements CommandLineRunner {
                 "Darius",
                 Set.of(fighter, tank),
                 "A Noxian general who believes strength is the only law, and the iron fist of the empire.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Darius_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -354,8 +353,7 @@ public class InitData implements CommandLineRunner {
                 "Zed",
                 Set.of(assassin),
                 "Leader of the Order of Shadow, who turned to forbidden shadow magic in pursuit of power.",
-                "", // TODO image URL
-                true,
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zed_0.jpg",                true,
                 champion,
                 new ArrayList<>()
         ));
@@ -366,7 +364,7 @@ public class InitData implements CommandLineRunner {
                 "Lee Sin",
                 Set.of(fighter, assassin),
                 "A blind monk of Ionia who fights with the discipline of the dragon spirit.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
@@ -378,7 +376,7 @@ public class InitData implements CommandLineRunner {
                 "Teemo",
                 Set.of(marksman, assassin),
                 "A cheerful yordle scout from Bandle City who sets mushroom traps with ruthless enthusiasm.",
-                "", // TODO image URL
+                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Teemo_0.jpg",
                 true,
                 champion,
                 new ArrayList<>()
