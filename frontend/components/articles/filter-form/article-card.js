@@ -2,7 +2,7 @@ function createArticleCard(article, campaignId){
 
     return `
     <a href="#/campaign/${campaignId}/article/${article.id}" class="article-card">
-        <img src="${article.imgPath}" alt="No Image">
+        <img src="${article.imgPath}" alt="">
         
         <div class="article-card-content">
         
@@ -14,7 +14,7 @@ function createArticleCard(article, campaignId){
         
             <div class="tags">
                 ${article.tags.map(tag =>
-        `<span>${tag.title}</span>`)
+        `<span>${tag}</span>`)
         .join('')}
              </div>     
       </div>          

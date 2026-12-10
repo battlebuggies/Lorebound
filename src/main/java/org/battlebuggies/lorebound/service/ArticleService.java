@@ -190,6 +190,7 @@ public class ArticleService {
         }
     }
 
+    @Transactional
     public PageResponse<ArticleCardDTO> getAllArticles(int campaignId, Integer articleTypeId, List<Integer> tagIds, int page) {
         boolean noTags = tagIds == null || tagIds.isEmpty();
         List<Integer> ids = noTags ? List.of(-1) : tagIds; // placeholder so the list is never empty

@@ -453,7 +453,30 @@ class ArticleServiceTest {
         assertEquals("Bone Reaper", card.title());
         assertEquals("Monster", card.articleType());
         assertEquals("img-7.jpg", card.imgPath());
-        assertTrue(card.tags().contains(hostile));
+        assertEquals(List.of("Hostile"), card.tags());
+    }
+
+    @Test
+    void getAllArticles_shouldReturnSortedTagTitles_whenArticleHasSeveralTags() {
+
+        Article eldoria = article(3, "Eldoria", type(1, "Organization"),
+                tag(1, "undead"), tag(2, "Hostile"), tag(3, "friendly"));
+        stubFilterReturning(new PageImpl<>(List.of(eldoria), PageRequest.of(0, 9), 1));
+
+        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(1, null, null, 0);
+
+        assertEquals(List.of("friendly", "Hostile", "undead"), result.content().get(0).tags());
+    }
+
+    @Test
+    void getAllArticles_shouldReturnNoTags_whenArticleHasNoTags() {
+
+        Article marcus = article(1, "Marcus Ironwood", type(1, "Item"));
+        stubFilterReturning(new PageImpl<>(List.of(marcus), PageRequest.of(0, 9), 1));
+
+        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(1, null, null, 0);
+
+        assertTrue(result.content().get(0).tags().isEmpty());
     }
 
     @Test
