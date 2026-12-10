@@ -1,2 +1,2 @@
-import * as router from "./router/testrouter.js"
+import * as router from "./router/router.js"
 router.setupHashRouting();
