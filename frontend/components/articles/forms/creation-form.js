@@ -1,11 +1,7 @@
-import {campaignId} from "../../campaign/campaign.js";
 import {apiGet, apiPost} from "../../../api.js";
 let articleFields = [];
 
-export async function getCreateArticle(params) {
-    const type = (params.get("type") ?? "")
-        .replace("/", "")
-        .toLowerCase();
+async function getCreateArticle(type, campaignId) {
 
     articleFields = await apiGet(
         `article-types/${encodeURIComponent(type)}/fields`
@@ -96,7 +92,13 @@ ${articleFields.map((field, index) =>
 }
 
 
-export function setupCreateArticleForm() {
+export async function renderCreateArticleForm(params) {
+    const campaignId = params.get("campaignId");
+    const type = decodeURIComponent(params.get("articleType"));
+
+    document.getElementById("content").innerHTML =
+        await getCreateArticle(type, campaignId);
+
     const form = document.querySelector(".article-creation-form");
 
     if (!form) {
@@ -126,7 +128,7 @@ export function setupCreateArticleForm() {
                 article
             );
 
-            window.location.hash = `#/editArticle/${encodeURIComponent(articleId)}`;
+            window.location.hash = `#/campaign/${campaignId}/article/${encodeURIComponent(articleId)}`;
 
         } catch (error) {
             console.error(error);

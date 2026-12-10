@@ -1,10 +1,8 @@
 import {apiGet} from "../../../api.js";
 
-export async function getArticle() {
-    const path = window.location.hash;
-    const articleId = path
-        .substring("#/viewArticle".length)
-        .replace("/", "");
+export async function getArticle(params) {
+    const campaignId = params.get("campaignId")
+    const articleId = params.get("articleId")
 
     if (!articleId) {
         alert("No article ID provided.");
@@ -12,7 +10,7 @@ export async function getArticle() {
     }
 
     let article = await apiGet(`article/${articleId}`);
-    return `
+    document.getElementById("content").innerHTML = `
         <div class="article-view">
             <h1>${article.title}</h1>
 
@@ -20,8 +18,6 @@ export async function getArticle() {
                  alt="${article.title}">
 
             <p>Type: ${article.type}</p>
-
-            <p>Status: ${article.isPublished ? "Published" : "Draft"}</p>
              
             <h3>Article Body:</h3>
             <p>${article.body}</p>
@@ -38,5 +34,7 @@ export async function getArticle() {
                 <span class="article-tag">${tag}</span>
             `).join("")}
         </div>
+        
+        <a href="#/campaign/${campaignId}/article/${articleId}/edit">Edit Article</a>
     `;
 }

@@ -1,186 +1,279 @@
-import {apiGet, apiDelete, apiPut} from "../../../api.js";
-let articleId;
+import {apiGet, apiPut, apiDelete} from "../../../api.js";
 
 export function getEditArticle() {
     return `
-    <form id="article-edit-form" class="article-edit-form">
+        <form id="article-edit-form" class="article-edit-form">
 
-        <h1 id="form-title">Edit Article</h1>
+            <h1 id="form-title">Edit Article</h1>
 
-        <div class="form">
-            <label for="title">Title:</label>
-            <input type="text" id="title" required>
-        </div>
-
-        <div class="form">
-            <label for="imgPath">Image URL:</label>
-            <input type="url" id="imgPath">
-        </div>
-
-        <div class="form">
-            <label for="tags">Tags:</label>
-            <input type="text" id="tags">
-            <small>Separate each tag with a comma.</small>
-        </div>
-
-        <div class="form">
-            <label for="body">Article body:</label>
-            <textarea id="body" rows="20"></textarea>
-        </div>
-
-        <div class="form">
-            <div class="form-checkbox">
-                <input type="checkbox" id="isPublished">
-                <label for="isPublished">Published</label>
+            <div class="form">
+                <label for="title">Title:</label>
+                <input type="text" id="title" required>
             </div>
-        </div>
-        
-        <div id="article-fields"></div>
 
-        <div class="form">
-            <input type="submit" value="Save changes">
-        </div>
+            <div class="form">
+                <label for="imgPath">Image URL:</label>
+                <input type="url" id="imgPath">
+            </div>
 
-    </form>
-    <button class="button" id="article-edit-form-delete-btn">Delete Article</button>
-`
-        ;
+            <div class="form">
+                <label for="tags">Tags:</label>
+                <input type="text" id="tags">
+                <small>Separate each tag with a comma.</small>
+            </div>
+
+            <div class="form">
+                <label for="body">Article body:</label>
+                <textarea id="body" rows="20"></textarea>
+            </div>
+
+            <div class="form">
+                <div class="form-checkbox">
+                    <input type="checkbox" id="isPublished">
+                    <label for="isPublished">Published</label>
+                </div>
+            </div>
+
+            <div id="article-fields"></div>
+
+            <div class="form">
+                <input type="submit" value="Save changes">
+                <a id="back-link">Back</a>
+            </div>
+
+        </form>
+
+        <button
+            class="button"
+            id="article-edit-form-delete-btn">
+            Delete Article
+        </button>
+    `;
 }
 
-async function deleteArticle() {
-    let path = window.location.hash;
-    articleId = path
-        .substring("#/editArticle".length)
-        .replace("/", "");
+export async function renderEditArticle(params) {
 
-    if (!articleId) {
-        alert("No article ID provided.");
-        return;
-    }
+    const articleId = params.get("articleId");
+    const campaignId = params.get("campaignId");
 
-    try {
-        await apiDelete(`delete/article/${articleId}`);
+    const article = await apiGet(`article/${articleId}`);
 
-        alert("Article with id: " + articleId + " deleted successfully!");
+    document.getElementById("content").innerHTML =
+        getEditArticle();
 
-        // Return the user to the landing page
-        //TODO: Decide where to place the user.
-        // Initial thought was to go back to the campaign
-        window.location.hash = `#/`;
+    fillForm(article);
 
+    document.getElementById("back-link").href =
+        `#/campaign/${campaignId}/article/${articleId}`;
 
+    setupSaveArticle(
+        articleId,
+        campaignId
+    );
 
-    } catch (error) {
-        console.error(error);
-        alert("Failed to delete article.");
-    }
+    setupDeleteArticle(
+        articleId,
+        campaignId
+    );
 
+    renderArticleFields(
+        article.fields ?? []
+    );
 }
 
-export async function setupEditArticle() {
-    let path = window.location.hash;
+function fillForm(article) {
 
-    articleId = path
-        .substring("#/editArticle".length)
-        .replace("/", "");
+    document.getElementById("title").value =
+        article.title ?? "";
 
-    if (!articleId) {
-        alert("No article ID provided.");
-        return;
-    }
+    document.getElementById("imgPath").value =
+        article.imgPath ?? "";
 
-    document.getElementById("article-edit-form")
-        .addEventListener("submit", saveArticle);
-    document.getElementById("article-edit-form-delete-btn")
-        .addEventListener("click", deleteArticle)
+    document.getElementById("body").value =
+        article.body ?? "";
 
-    await loadArticle();
+    document.getElementById("tags").value =
+        (article.tags ?? []).join(", ");
+
+    document.getElementById("isPublished").checked =
+        article.isPublished;
+
+    document.getElementById("form-title").textContent =
+        `Edit ${article.type}`;
 }
 
-async function loadArticle() {
-    try {
-        const article = await apiGet(`article/${articleId}`);
+function setupSaveArticle(articleId, campaignId) {
 
-        document.getElementById("title").value = article.title;
-
-        document.getElementById("imgPath").value = article.imgPath ?? "";
-
-        document.getElementById("body").value = article.body ?? "";
-
-        document.getElementById("tags").value = (article.tags ?? []).join(", ");
-
-        document.getElementById("isPublished").checked = article.isPublished;
-
-        document.getElementById("form-title").textContent = `Edit ${article.type}`;
-
-        renderArticleFields(article.fields ?? []);
-
-    } catch (error) {
-        console.error(error);
-        alert("Failed to load article.");
-    }
-}
-
-async function saveArticle(event) {
-    event.preventDefault();
-
-    const article = {
-        title: document.getElementById("title").value,
-        body: document.getElementById("body").value,
-        imgPath: document.getElementById("imgPath").value,
-        isPublished: document.getElementById("isPublished").checked,
-
-        tags: document.getElementById("tags").value
-            .split(",")
-            .map(tag => tag.trim())
-            .filter(tag => tag !== ""),
-        fields: Array.from(
-            document.querySelectorAll(".article-field")
-        ).map(input => ({
-            templateFieldId: Number(input.dataset.templateFieldId),
-            value: input.value
-        }))
-    };
-
-    try {
-        await apiPut(
-            `article/${articleId}`,
-            article
+    const form =
+        document.getElementById(
+            "article-edit-form"
         );
 
-        alert("Article updated successfully!");
+    form.addEventListener(
+        "submit",
+        async (event) => {
 
-    } catch (error) {
-        console.error(error);
-        alert("Failed to update article.");
-    }
+            event.preventDefault();
+
+            const article = {
+                title:
+                document.getElementById(
+                    "title"
+                ).value,
+
+                body:
+                document.getElementById(
+                    "body"
+                ).value,
+
+                imgPath:
+                document.getElementById(
+                    "imgPath"
+                ).value,
+
+                isPublished:
+                document.getElementById(
+                    "isPublished"
+                ).checked,
+
+                tags:
+                    document
+                        .getElementById("tags")
+                        .value
+                        .split(",")
+                        .map(tag => tag.trim())
+                        .filter(tag => tag),
+
+                fields: Array.from(
+                    document.querySelectorAll(
+                        ".article-field"
+                    )
+                ).map(input => ({
+                    templateFieldId: Number(
+                        input.dataset.templateFieldId
+                    ),
+                    value: input.value
+                }))
+            };
+
+            try {
+
+                await apiPut(
+                    `article/${articleId}`,
+                    article
+                );
+
+                window.location.hash =
+                    `#/campaign/${campaignId}/article/${articleId}`;
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Failed to update article."
+                );
+            }
+        }
+    );
+}
+
+function setupDeleteArticle(
+    articleId,
+    campaignId
+) {
+
+    const button =
+        document.getElementById(
+            "article-edit-form-delete-btn"
+        );
+
+    button.addEventListener(
+        "click",
+        async () => {
+
+            const confirmed =
+                confirm(
+                    "Are you sure you want to delete this article?"
+                );
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+
+                await apiDelete(
+                    `delete/article/${articleId}`
+                );
+
+                window.location.hash =
+                    `#/campaign/${campaignId}`;
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Failed to delete article."
+                );
+            }
+        }
+    );
 }
 
 function renderArticleFields(fields) {
 
-    const container = document.getElementById("article-fields");
+    const container =
+        document.getElementById(
+            "article-fields"
+        );
 
     container.replaceChildren();
 
-    fields.forEach((field, index) => {
+    fields.forEach(
+        (field, index) => {
 
-        const div = document.createElement("div");
-        div.className = "form";
+            const div =
+                document.createElement(
+                    "div"
+                );
 
-        const label = document.createElement("label");
-        label.htmlFor = `field-${index}`;
-        label.textContent = field.title;
+            div.className = "form";
 
-        const input = document.createElement("input");
-        input.type = "text";
-        input.id = `field-${index}`;
-        input.className = "article-field";
-        input.value = field.value ?? "";
+            const label =
+                document.createElement(
+                    "label"
+                );
 
-        input.dataset.templateFieldId =
-            field.templateFieldId;
+            label.htmlFor =
+                `field-${index}`;
 
-        div.append(label, input);
-        container.appendChild(div);
-    });
+            label.textContent =
+                field.title;
+
+            const input =
+                document.createElement(
+                    "input"
+                );
+
+            input.type = "text";
+            input.id = `field-${index}`;
+            input.className =
+                "article-field";
+
+            input.value =
+                field.value ?? "";
+
+            input.dataset.templateFieldId =
+                field.templateFieldId;
+
+            div.append(
+                label,
+                input
+            );
+
+            container.appendChild(div);
+        }
+    );
 }

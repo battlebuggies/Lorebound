@@ -1,4 +1,5 @@
 import {apiGet} from "../../api.js";
+import {getActionBarItems} from "../articles/campaign-page/action-bar.js";
 
 export async function getCampaign(params) {
 
@@ -19,4 +20,5 @@ export async function getCampaign(params) {
 
         <a href="#/campaign/${campaignId}/edit">Edit Campaign</a>
     `;
+    getActionBarItems(campaignId);
 }

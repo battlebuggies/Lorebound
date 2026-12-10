@@ -1,6 +1,6 @@
 import {apiGet, apiPut, apiDelete} from "../../../api.js";
 
-function getEditCampaignForm(campaignId, campaign) {
+function getEditCampaignForm(campaignId) {
     return `
         <h1>Edit campaign</h1>
 
