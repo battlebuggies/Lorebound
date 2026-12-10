@@ -14,6 +14,12 @@ export async function showArticleSection(campaignId, container) {
         return;
     }
 
+        if (options.types.length === 0 && options.tags.length === 0) {
+            container.innerHTML = "<p>This campaign has no articles yet.</p>";
+            return;
+        }
+
+
     container.innerHTML = `
         <div class="article-section">
             <div class="article-results"></div>

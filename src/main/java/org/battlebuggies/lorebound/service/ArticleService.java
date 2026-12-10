@@ -21,7 +21,6 @@ public class ArticleService {
     private final CampaignRepository campaignRepository;
     private final ArticleTypeRepository articleTypeRepository;
     private final TemplateFieldRepository templateFieldRepository;
-    private final TagRepository tagRepository;
     private final TagService tagService;
 
     public ArticleService(
@@ -36,7 +35,6 @@ public class ArticleService {
         this.campaignRepository = campaignRepository;
         this.articleTypeRepository = articleTypeRepository;
         this.templateFieldRepository = templateFieldRepository;
-        this.tagRepository = tagRepository;
         this.tagService = tagService;
     }
 

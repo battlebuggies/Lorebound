@@ -130,7 +130,7 @@ public class InitData implements CommandLineRunner {
                 "Marcus Ironwood",
                 Set.of(friendly, quest),
                 "A veteran ranger who guides travelers through the ruins of the old empire.",
-                "https://imgs.search.brave.com/jI6Ry7SSOrc2o7d8kiuuzQnZTD1aFU02ObMjRrIzrKc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9uYXR1/cmJhc2VuaW1nLmJs/b2IuY29yZS53aW5k/b3dzLm5ldC9hcnQt/b2JzLWxnL2FvbGdf/NTU3MGU2NjQtNDY5/ZS00NTQxLTg1ZGYt/OTExZmQ5MGIzZjE5/LmpwZw",
+                "https://dndplaybook.lon1.cdn.digitaloceanspaces.com/production/2916/conversions/01J8PCDJH7QAMDT7ZKMGBH3H43-thumbnail.webp",
                 true,
                 item,
                 new ArrayList<>()
@@ -142,7 +142,7 @@ public class InitData implements CommandLineRunner {
                 "Bone Reaper",
                 Set.of(hostile, undead),
                 "An undead horror haunting ancient battlefields.",
-                "https://naturporten.dk/media/yootheme/cache/c0/havtaske_2_%C2%A9naturporten-c0e563b3.webp",
+                "https://static.wikia.nocookie.net/blackbandos-homebrew/images/1/14/Path_of_the_reaper_-_Edited.jpg/revision/latest?cb=20171024163115",
                 true,
                 monster,
                 new ArrayList<>()
@@ -154,7 +154,7 @@ public class InitData implements CommandLineRunner {
                 "Eldoria",
                 Set.of(city),
                 "The former capital of the empire.",
-                "/img/locations/eldoria.jpg",
+                "https://images.squarespace-cdn.com/content/v1/63d00bcc43aae3657868830b/1731700630506-TRL58SIJ0YAKLMNY3X4I/Carter+Norman+Phillips.png/",
                 true,
                 organization,
                 new ArrayList<>()
