@@ -33,6 +33,10 @@ export async function getArticle(params) {
             ${article.tags.map(tag => `
                 <span class="article-tag">${tag}</span>
             `).join("")}
+            
+            <a href="#/campaign/${campaignId}">Back</a>
+
+            
         </div>
         
         <a href="#/campaign/${campaignId}/article/${articleId}/edit">Edit Article</a>
