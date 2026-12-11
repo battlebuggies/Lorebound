@@ -194,7 +194,7 @@ class SecurityConfigTest {
     @Test
     @WithMockUser
     void createArticle_Requires_CSRFTOKEN() throws Exception {
-        mockMvc.perform(post("/campaign")
+        mockMvc.perform(post("/create-article")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
@@ -223,7 +223,7 @@ class SecurityConfigTest {
 
     @Test
     void canUpdateArticle_When_LoggedIn() throws Exception {
-        mockMvc.perform(put("/campaign/1")
+        mockMvc.perform(put("/article/1")
                         .with(user("admin"))
                         .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
@@ -232,7 +232,9 @@ class SecurityConfigTest {
                             "campaignId": 1,
                             "campaign": "Updated",
                             "title": "Update Test Campaign",
-                            "tags": "Test, For, Update, Article",
+                            "tags": [
+                            "Test, For, Update, Article"
+                            ],
                             "body": "Test",
                             "imgPath": "test.png",
                             "isPublished": true,
@@ -249,7 +251,7 @@ class SecurityConfigTest {
                             ]
                         }
                         """))
-                .andExpect(status().isOk());
+                .andExpect(status().isNoContent());
     }
 
     @Test
