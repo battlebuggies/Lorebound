@@ -1,0 +1,171 @@
+/* Outer box: cards box + filter box together, centered on the page */
+.article-section {
+    box-sizing: border-box;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 24px;
+    border: 2px solid #999;
+    border-radius: 12px;
+}
+
+/* Inner box 1: the article cards */
+.article-results {
+    flex: 1;
+    min-width: 0;
+    min-height: 200px;
+    padding: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+/* Inner box 2: the filters */
+.filter-panel {
+    box-sizing: border-box;
+    width: 260px;
+    flex-shrink: 0;
+    padding: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.filter-panel fieldset {
+    margin-top: 12px;
+}
+
+.filter-panel fieldset label {
+    display: block;
+}
+
+/* Cards: tall and slim */
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.article-card {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+}
+
+.article-card:hover {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* The image box has a fixed shape, so every card stays the same size.
+   Any picture is scaled to fill it (cover); change to "contain" to see the whole picture. */
+.article-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 6px;
+    background: #eee;
+}
+
+.article-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 4px 4px;
+}
+
+.article-card-content h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.article-type {
+    color: #555;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.tags span {
+    background: #eee;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+}
+
+/* Narrow screens: filters on top, cards below */
+@media (max-width: 800px) {
+    .article-section {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .filter-panel {
+        width: auto;
+    }
+}
+
+/* Empty states: same boxes, short message inside */
+.article-empty,
+.filter-empty {
+    margin: 0;
+    color: #666;
+}
+
+/* Page buttons under the cards */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.pagination:empty {
+    margin-top: 0;
+}
+
+.pagination button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+    border-color: #999;
+}
+
+.pagination button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* Fewer cards per row on smaller screens */
+@media (max-width: 800px) {
+    .article-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .article-grid {
+        grid-template-columns: 1fr;
+    }
+}

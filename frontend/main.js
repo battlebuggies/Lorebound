@@ -1,4 +1,4 @@
-import { setupHashRouting } from './router/router.js';
+import * as router from "./router/router.js"
 import { getNavbarView } from './components/navbar/navbar-view.js';
 
-setupHashRouting();
+router.setupHashRouting();

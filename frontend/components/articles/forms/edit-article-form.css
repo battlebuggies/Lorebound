@@ -1,0 +1,117 @@
+.article-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: 40px auto;
+    padding: 32px;
+
+    box-sizing: border-box;
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.article-edit-form .form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.article-edit-form h1 {
+    margin: 0;
+    font-size: 26px;
+    text-align: center;
+}
+
+.article-edit-form label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.article-edit-form input[type="text"],
+.article-edit-form input[type="url"] {
+    width: 100%;
+    height: 45px;
+
+    padding: 12px;
+    box-sizing: border-box;
+
+    border: 1px solid;
+    border-radius: 6px;
+
+    font: inherit;
+}
+
+.article-edit-form input[readonly] {
+    background-color: #f0f0f0;
+    color: #777;
+    cursor: not-allowed;
+}
+
+.article-edit-form textarea {
+    width: 100%;
+    min-height: 400px;
+
+    padding: 16px;
+    box-sizing: border-box;
+
+    border: 1px solid;
+    border-radius: 6px;
+
+    font: inherit;
+    line-height: 1.6;
+
+    resize: vertical;
+}
+
+.article-edit-form input[type="submit"] {
+    width: 100%;
+    height: 45px;
+
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.article-edit-form input[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+
+.article-edit-form input[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.article-edit-form small {
+    font-size: 12px;
+}
+
+.article-edit-form .form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.article-edit-form .form-checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.article-edit-form .form-checkbox label {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .article-edit-form {
+        margin: 16px auto;
+        padding: 20px;
+    }
+}
