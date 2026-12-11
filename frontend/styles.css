@@ -1,3 +1,4 @@
 @import URL("components/landing-page/landing-page.css");
 @import URL("../frontend/components/articles/campaign-page/action-bar.css");
 @import URL("../frontend/components/articles/filter-form/article-section.css");
+@import URL("global.css");
