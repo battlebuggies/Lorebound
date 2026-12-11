@@ -2,28 +2,54 @@ import {apiGet, apiPut, apiDelete} from "../../../api.js";
 
 function getEditCampaignForm(campaignId) {
     return `
-        <h1>Edit campaign</h1>
+        <div class="lb-form-page">
 
-        <form id="edit-campaign-form" class="form">
-            <label>
-                Title:
-                <input required type="text" id="campaign-title">
-            </label>
+            <form id="edit-campaign-form" class="lb-form">
 
-            <label>
-                Description:
-                <input required type="text" id="campaign-description">
-            </label>
+                <h1>Edit Campaign</h1>
 
-            <label>
-                Banner URL:
-                <input type="url" id="campaign-banner-url">
-            </label>
+                <div class="lb-form-group">
+                    <label for="campaign-title">Title</label>
+                    <input
+                        required
+                        type="text"
+                        id="campaign-title">
+                </div>
 
-            <button type="submit">Save changes</button>
-            <a href="#/campaign/${campaignId}">Back</a>
-            <button type="button" id="delete-campaign-btn">Delete Campaign</button>
-        </form>
+                <div class="lb-form-group">
+                    <label for="campaign-description">Description</label>
+                    <textarea
+                        required
+                        id="campaign-description"
+                        rows="6"></textarea>
+                </div>
+
+                <div class="lb-form-group">
+                    <label for="campaign-banner-url">Banner URL</label>
+                    <input
+                        type="url"
+                        id="campaign-banner-url">
+                </div>
+
+                <div class="lb-form-actions">
+                    <button type="submit">
+                        Save Changes
+                    </button>
+
+                    <a href="#/campaign/${campaignId}">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="button"
+                        id="delete-campaign-btn">
+                        Delete Campaign
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
     `;
 }
 

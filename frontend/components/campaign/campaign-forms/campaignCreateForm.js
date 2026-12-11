@@ -2,40 +2,48 @@ import {apiPost} from "../../../api.js";
 
 function getCreateCampaignForm() {
     return `
-        <h1>Create Campaign</h1>
+        <div class="lb-form-page">
 
-        <form id="create-campaign-form" class="form">
+            <form id="create-campaign-form" class="lb-form">
 
-            <label>
-                Title:
-                <input
-                    required
-                    type="text"
-                    id="campaign-title">
-            </label>
+                <h1>Create Campaign</h1>
 
-            <label>
-                Description:
-                <input
-                    required
-                    type="text"
-                    id="campaign-description">
-            </label>
+                <div class="lb-form-group">
+                    <label for="campaign-title">Title</label>
+                    <input
+                        required
+                        type="text"
+                        id="campaign-title">
+                </div>
 
-            <label>
-                Banner URL:
-                <input
-                    type="url"
-                    id="campaign-banner-url">
-            </label>
+                <div class="lb-form-group">
+                    <label for="campaign-description">Description</label>
+                    <textarea
+                        required
+                        id="campaign-description"
+                        rows="6"></textarea>
+                </div>
 
-            <button type="submit">
-                Create
-            </button>
+                <div class="lb-form-group">
+                    <label for="campaign-banner-url">Banner URL</label>
+                    <input
+                        type="url"
+                        id="campaign-banner-url">
+                </div>
 
-            <a href="#/">Back</a>
+                <div class="lb-form-actions">
+                    <button type="submit">
+                        Create Campaign
+                    </button>
 
-        </form>
+                    <a href="#/">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
     `;
 }
 
