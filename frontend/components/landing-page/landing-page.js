@@ -1,13 +1,17 @@
 import {apiGet} from "../../api.js";
+import {isLoggedIn} from "../login/login-form.js";
+
 // Lists all campaigns
 export async function getLandingPage() {
     const campaigns = await apiGet("campaign");
+    const loggedIn = await isLoggedIn();
 
     document.getElementById("content").innerHTML = `
         <h1>Campaigns</h1>
 
-        <a href="#/campaign/create">+ Create Campaign</a>
-
+        ${loggedIn ? `
+        <a href="#/campaign/create">Create Campaign</a>
+    ` : ""}
         <div class="campaign-grid">
             ${campaigns.map(campaign => `
                 <div class="campaign-card">

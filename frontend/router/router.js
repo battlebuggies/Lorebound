@@ -1,8 +1,6 @@
-import { findRoute } from "./routeMatcher.js";
-import { HttpError } from "../errors/error.js";
-import { setupNavbarHandlers } from "../components/navbar/navbar-form-handlers.js";
-import {getLoggedIn, isLoggedIn} from "../api.js";
-
+import {findRoute} from "./routeMatcher.js";
+import {HttpError} from "../errors/error.js";
+import {renderNavbar} from "../components/navbar/navbar-form.js";
 
 const appDiv = document.getElementById("content");
 
@@ -37,11 +35,15 @@ async function handleRoute() {
 
     try {
 
+
         await route.view(params);
 
         if (route.afterRender) {
             route.afterRender();
         }
+
+        await renderNavbar();
+
 
     } catch (err) {
 
@@ -59,6 +61,7 @@ async function handleRoute() {
         appDiv.innerHTML =
             "<p>Something went wrong.</p>";
     }
+
 }
 
 function setupHashRouting() {
@@ -68,45 +71,5 @@ function setupHashRouting() {
 
 export {
     setupHashRouting,
-    handleRoute
+    handleRoute,
 };
-
-let [path, queryString] = fullHash.split("?");
-const params = new URLSearchParams(queryString || "");
-
-// Edit campaign route
-if (path.startsWith("#/editCampaign/")) {
-    const loggedIn = await isLoggedIn();
-
-    if (!loggedIn) {
-        window.location.hash = "#/login";
-        return;
-    }
-
-    const id = path.split("/")[2];
-
-    params.set("campaignId", id);
-    path = "#/editCampaign";
-}
-// Create campaign route
-if (path === "#/createCampaign") {
-    const loggedIn = await isLoggedIn();
-
-    if (!loggedIn) {
-        window.location.hash = "#/login";
-        return;
-    }
-}
-let campaignTitle = "";
-try {
-    if (path === "#/campaignId" || path === "#/editCampaign") {
-        content = await renderView(params.get("campaignId"));
-        const campaign = await fetchCampaign(params.get("campaignId"));
-        campaignTitle = campaign.title;
-    } else {
-        content = await renderView(params);
-    }
-} catch (err) {
-    console.error("Route failed:", fullHash, err);
-    content = "<p>Something went wrong loading this page.</p>";
-}

@@ -1,7 +1,7 @@
-import {logout, setLoggedIn} from "../../api";
+import { logout, isLoggedIn } from "../login/login-form.js";
 
-export function navBar(mode = "loggedOut", campaignTitle = "") {
-    const isLoggedIn = mode === "loggedIn";
+export async function navBar(campaignTitle = "") {
+    const loggedIn = await isLoggedIn();
 
     return `
         <nav class="navbar">
@@ -11,10 +11,11 @@ export function navBar(mode = "loggedOut", campaignTitle = "") {
 
             ${campaignTitle
         ? `<h2 class="navbar-campaign-title">${campaignTitle}</h2>`
-        : '<a href="#/campaign">Campaigns</a>'
-    }    
+        : '<a href="#/">Campaigns</a>'
+    }
+
             <div class="navbar-actions">
-                ${isLoggedIn
+                ${loggedIn
         ? '<button id="logout-btn">Log out</button>'
         : '<button id="login-btn">Log in</button>'
     }
@@ -23,10 +24,10 @@ export function navBar(mode = "loggedOut", campaignTitle = "") {
     `;
 }
 
-
 export function setupNavbarHandlers() {
     const loginBtn = document.getElementById("login-btn");
     const logoutBtn = document.getElementById("logout-btn");
+
     if (loginBtn) {
         loginBtn.addEventListener("click", () => {
             window.location.hash = "#/login";
@@ -38,9 +39,20 @@ export function setupNavbarHandlers() {
     }
 }
 
-
 async function handleLogout() {
-    setLoggedIn(false);
-    await logout();
-    window.location.hash = "#/login";
+    try {
+        await logout();
+        await renderNavbar();
+        window.location.hash = "#/";
+    } catch (error) {
+        console.error("Logout failed:", error);
+    }
+}
+
+export async function renderNavbar(campaignTitle = "") {
+    const navbarDiv = document.getElementById("navbar");
+
+    navbarDiv.innerHTML = await navBar(campaignTitle);
+
+    setupNavbarHandlers();
 }

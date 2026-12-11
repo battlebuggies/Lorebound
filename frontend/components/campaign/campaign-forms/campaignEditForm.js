@@ -1,8 +1,9 @@
 import {apiGet, apiPut, apiDelete} from "../../../api.js";
 
+
 function getEditCampaignForm(campaignId) {
     return `
-        <h1>Edit campaign</h1>
+       $isLoggedin ? <h1>Edit campaign</h1>
 
         <form id="edit-campaign-form" class="form">
             <label>

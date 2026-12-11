@@ -13,8 +13,7 @@ export {
     renderLoginForm,
 }
     from "../components/login/login-form.js"
-export { getLogin } from "../components/login/login-view.js";
 
 export { getUserEditForm } from "../components/login/user-edit-form.js"
 
-export { getNavbarView } from "../components/navbar/navbar-view.js"
+export { renderNavbar } from "../components/navbar/navBar-form.js"
