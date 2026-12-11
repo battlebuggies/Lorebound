@@ -53,8 +53,9 @@ public class ArticleController {
             @PathVariable int campaignId,
             @RequestParam(required = false) Integer typeId,
             @RequestParam(required = false) List<Integer> tagIds,
+            @RequestParam(defaultValue = "false") boolean drafts,
             @RequestParam(defaultValue = "0") int page) {
-        return articleService.getAllArticles(campaignId, typeId, tagIds, page);
+        return articleService.getAllArticles(campaignId, typeId, tagIds, drafts, page);
     }
 
     @GetMapping("/campaign/{campaignId}/article-filters")

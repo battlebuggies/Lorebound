@@ -21,7 +21,7 @@ import java.util.*;
 
 @Service
 public class ArticleService {
-// FOR PAGINATION
+    // FOR PAGINATION
     public static final int PAGE_SIZE = 9;
 
     private final ArticleRepository articleRepository;
@@ -191,15 +191,17 @@ public class ArticleService {
     }
 
     @Transactional
-    public PageResponse<ArticleCardDTO> getAllArticles(int campaignId, Integer articleTypeId, List<Integer> tagIds, int page) {
+    public PageResponse<ArticleCardDTO> getAllArticles(int campaignId, Integer articleTypeId, List<Integer> tagIds, boolean drafts, int page) {
         boolean noTags = tagIds == null || tagIds.isEmpty();
         List<Integer> ids = noTags ? List.of(-1) : tagIds; // placeholder so the list is never empty
 
         // Sorted, so the same article never moves between pages
         Pageable pageable = PageRequest.of(Math.max(page, 0), PAGE_SIZE, Sort.by("title", "id"));
 
+        boolean published = !drafts;
+
         Page<ArticleCardDTO> cards = articleRepository
-                .filter(campaignId, articleTypeId, noTags, ids, pageable)
+                .filter(campaignId, articleTypeId, noTags, ids, published, pageable)
                 .map(ArticleCardDTO::translate);
 
         return PageResponse.from(cards);

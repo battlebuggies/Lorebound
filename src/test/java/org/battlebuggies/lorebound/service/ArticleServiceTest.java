@@ -432,7 +432,7 @@ class ArticleServiceTest {
     }
 
     private void stubFilterReturning(Page<Article> page) {
-        when(articleRepository.filter(anyInt(), any(), anyBoolean(), anyList(), any(Pageable.class)))
+        when(articleRepository.filter(anyInt(), any(), anyBoolean(), anyList(), anyBoolean(), any(Pageable.class)))
                 .thenReturn(page);
     }
 
@@ -445,7 +445,7 @@ class ArticleServiceTest {
         Article boneReaper = article(7, "Bone Reaper", type(2, "Monster"), hostile);
         stubFilterReturning(new PageImpl<>(List.of(boneReaper), PageRequest.of(0, 9), 1));
 
-        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(1, 2, List.of(1), 0);
+        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(1, 2, List.of(1), false, 0);
 
         assertEquals(1, result.content().size());
         ArticleCardDTO card = result.content().get(0);
@@ -463,7 +463,7 @@ class ArticleServiceTest {
                 tag(1, "undead"), tag(2, "Hostile"), tag(3, "friendly"));
         stubFilterReturning(new PageImpl<>(List.of(eldoria), PageRequest.of(0, 9), 1));
 
-        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(1, null, null, 0);
+        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(1, null, null, false, 0);
 
         assertEquals(List.of("friendly", "Hostile", "undead"), result.content().get(0).tags());
     }
@@ -474,9 +474,39 @@ class ArticleServiceTest {
         Article marcus = article(1, "Marcus Ironwood", type(1, "Item"));
         stubFilterReturning(new PageImpl<>(List.of(marcus), PageRequest.of(0, 9), 1));
 
-        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(1, null, null, 0);
+        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(1, null, null, false, 0);
 
         assertTrue(result.content().get(0).tags().isEmpty());
+    }
+
+    @Test
+    void getAllArticles_shouldAskForPublishedArticles_whenDraftsIsNotTicked() {
+
+        stubFilterReturning(emptyPage());
+
+        articleService.getAllArticles(1, null, null, false, 0);
+
+        verify(articleRepository).filter(eq(1), isNull(), eq(true), eq(List.of(-1)), eq(true), any(Pageable.class));
+    }
+
+    @Test
+    void getAllArticles_shouldAskForDraftsOnly_whenDraftsIsTicked() {
+
+        stubFilterReturning(emptyPage());
+
+        articleService.getAllArticles(1, null, null, true, 0);
+
+        verify(articleRepository).filter(eq(1), isNull(), eq(true), eq(List.of(-1)), eq(false), any(Pageable.class));
+    }
+
+    @Test
+    void getAllArticles_shouldKeepOtherFilters_whenDraftsIsTicked() {
+
+        stubFilterReturning(emptyPage());
+
+        articleService.getAllArticles(1, 2, List.of(1, 5), true, 0);
+
+        verify(articleRepository).filter(eq(1), eq(2), eq(false), eq(List.of(1, 5)), eq(false), any(Pageable.class));
     }
 
     @Test
@@ -489,7 +519,7 @@ class ArticleServiceTest {
         }
         stubFilterReturning(new PageImpl<>(firstPage, PageRequest.of(0, 9), 12));
 
-        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(3, null, null, 0);
+        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(3, null, null, false, 0);
 
         assertEquals(9, result.content().size());
         assertEquals(0, result.page());
@@ -507,7 +537,7 @@ class ArticleServiceTest {
                 article(12, "Teemo", champion));
         stubFilterReturning(new PageImpl<>(lastPage, PageRequest.of(1, 9), 12));
 
-        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(3, null, null, 1);
+        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(3, null, null, false, 1);
 
         assertEquals(3, result.content().size());
         assertEquals(1, result.page());
@@ -520,7 +550,7 @@ class ArticleServiceTest {
 
         stubFilterReturning(emptyPage());
 
-        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(2, null, null, 0);
+        PageResponse<ArticleCardDTO> result = articleService.getAllArticles(2, null, null, false, 0);
 
         assertTrue(result.content().isEmpty());
         assertEquals(0, result.totalPages());
@@ -532,9 +562,9 @@ class ArticleServiceTest {
 
         stubFilterReturning(emptyPage());
 
-        articleService.getAllArticles(1, null, null, 0);
+        articleService.getAllArticles(1, null, null, false, 0);
 
-        verify(articleRepository).filter(eq(1), isNull(), eq(true), eq(List.of(-1)), any(Pageable.class));
+        verify(articleRepository).filter(eq(1), isNull(), eq(true), eq(List.of(-1)), eq(true), any(Pageable.class));
     }
 
     @Test
@@ -542,9 +572,9 @@ class ArticleServiceTest {
 
         stubFilterReturning(emptyPage());
 
-        articleService.getAllArticles(1, null, List.of(), 0);
+        articleService.getAllArticles(1, null, List.of(), false, 0);
 
-        verify(articleRepository).filter(eq(1), isNull(), eq(true), eq(List.of(-1)), any(Pageable.class));
+        verify(articleRepository).filter(eq(1), isNull(), eq(true), eq(List.of(-1)), eq(true), any(Pageable.class));
     }
 
     @Test
@@ -552,9 +582,9 @@ class ArticleServiceTest {
 
         stubFilterReturning(emptyPage());
 
-        articleService.getAllArticles(1, 2, List.of(1, 5), 0);
+        articleService.getAllArticles(1, 2, List.of(1, 5), false, 0);
 
-        verify(articleRepository).filter(eq(1), eq(2), eq(false), eq(List.of(1, 5)), any(Pageable.class));
+        verify(articleRepository).filter(eq(1), eq(2), eq(false), eq(List.of(1, 5)), eq(true), any(Pageable.class));
     }
 
     @Test
@@ -562,10 +592,10 @@ class ArticleServiceTest {
 
         stubFilterReturning(emptyPage());
 
-        articleService.getAllArticles(1, null, null, 2);
+        articleService.getAllArticles(1, null, null, false, 2);
 
         ArgumentCaptor<Pageable> pageable = ArgumentCaptor.forClass(Pageable.class);
-        verify(articleRepository).filter(anyInt(), any(), anyBoolean(), anyList(), pageable.capture());
+        verify(articleRepository).filter(anyInt(), any(), anyBoolean(), anyList(), anyBoolean(), pageable.capture());
         assertEquals(2, pageable.getValue().getPageNumber());
         assertEquals(9, pageable.getValue().getPageSize());
     }
@@ -575,10 +605,10 @@ class ArticleServiceTest {
 
         stubFilterReturning(emptyPage());
 
-        articleService.getAllArticles(1, null, null, 0);
+        articleService.getAllArticles(1, null, null, false, 0);
 
         ArgumentCaptor<Pageable> pageable = ArgumentCaptor.forClass(Pageable.class);
-        verify(articleRepository).filter(anyInt(), any(), anyBoolean(), anyList(), pageable.capture());
+        verify(articleRepository).filter(anyInt(), any(), anyBoolean(), anyList(), anyBoolean(), pageable.capture());
         Sort sort = pageable.getValue().getSort();
         assertEquals(Sort.Direction.ASC, sort.getOrderFor("title").getDirection());
         assertNotNull(sort.getOrderFor("id"));
@@ -589,10 +619,10 @@ class ArticleServiceTest {
 
         stubFilterReturning(emptyPage());
 
-        articleService.getAllArticles(1, null, null, -3);
+        articleService.getAllArticles(1, null, null, false, -3);
 
         ArgumentCaptor<Pageable> pageable = ArgumentCaptor.forClass(Pageable.class);
-        verify(articleRepository).filter(anyInt(), any(), anyBoolean(), anyList(), pageable.capture());
+        verify(articleRepository).filter(anyInt(), any(), anyBoolean(), anyList(), anyBoolean(), pageable.capture());
         assertEquals(0, pageable.getValue().getPageNumber());
     }
 
