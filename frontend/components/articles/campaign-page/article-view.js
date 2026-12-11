@@ -1,44 +1,68 @@
 import {apiGet} from "../../../api.js";
 
 export async function getArticle(params) {
-    const campaignId = params.get("campaignId")
-    const articleId = params.get("articleId")
+    const campaignId = params.get("campaignId");
+    const articleId = params.get("articleId");
 
-    if (!articleId) {
-        alert("No article ID provided.");
-        return;
-    }
+    const article = await apiGet(`article/${articleId}`);
 
-    let article = await apiGet(`article/${articleId}`);
     document.getElementById("content").innerHTML = `
         <div class="article-view">
-            <h1>${article.title}</h1>
 
-            <img src="${article.imgPath}" 
-                 alt="${article.title}">
+            <div class="article-top-bar">
+                <a class="article-back" href="#/campaign/${campaignId}">← Back to campaign</a>
+                <a class="article-edit-btn" href="#/campaign/${campaignId}/article/${articleId}/edit">Edit article</a>
+            </div>
 
-            <p>Type: ${article.type}</p>
-             
-            <h3>Article Body:</h3>
-            <p>${article.body}</p>
+            <header class="article-header">
+                <h1>${article.title}</h1>
+                <span class="article-type">${article.type}</span>
+            </header>
 
-            <h3>Fields</h3>
+            <div class="article-layout">
+                ${createPanel(article)}
 
-           ${article.fields.map(field => `
-                <p>${field.title}: ${field.value}</p>
-            `).join("")}
+                <section class="article-body">${article.body || "No text yet."}</section>
+            </div>
 
-            <h3>Tags</h3>
-
-            ${article.tags.map(tag => `
-                <span class="article-tag">${tag}</span>
-            `).join("")}
-            
-            <a href="#/campaign/${campaignId}">Back</a>
-
-            
         </div>
-        
-        <a href="#/campaign/${campaignId}/article/${articleId}/edit">Edit Article</a>
+    `;
+}
+
+// The side panel: picture, field values and tags.
+// Parts the article does not have are left out, and so is the whole panel if nothing is left.
+function createPanel(article) {
+    const hasFacts = article.fields.length > 0 || article.tags.length > 0;
+
+    if (!article.imgPath && !hasFacts) {
+        return "";
+    }
+
+    return `
+        <aside class="article-panel">
+            ${article.imgPath
+        ? `<img class="article-picture" src="${article.imgPath}" alt="${article.title}">`
+        : ""}
+
+            ${hasFacts ? `
+                <dl class="article-facts">
+                    ${article.fields.map(field => `
+                        <div class="article-fact">
+                            <dt>${field.title}</dt>
+                            <dd>${field.value}</dd>
+                        </div>
+                    `).join("")}
+
+                    ${article.tags.length ? `
+                        <div class="article-fact article-fact-tags">
+                            <dt>Tags</dt>
+                            <dd>
+                                ${article.tags.map(tag => `<span class="article-tag">${tag}</span>`).join("")}
+                            </dd>
+                        </div>
+                    ` : ""}
+                </dl>
+            ` : ""}
+        </aside>
     `;
 }

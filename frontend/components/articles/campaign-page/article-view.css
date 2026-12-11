@@ -1,0 +1,184 @@
+/* Article page. Colors are the ones from landing-page.css:
+   cream #f4e7c1, brown #8b5e34 / #a67542, card #1f1b18, border #4f3a20, gold #c89b3c */
+
+/* The site has no page background yet (global.css is empty).
+   Delete this rule when global.css sets one. */
+body:has(.article-view) {
+    background: #14110f;
+}
+
+.article-view {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 16px 56px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: #e8dcc0;
+}
+
+/* Back link and Edit button */
+.article-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.article-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #c89b3c;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.article-back:hover {
+    color: #f4e7c1;
+}
+
+.article-edit-btn {
+    background-color: #8b5e34;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.article-edit-btn:hover {
+    background-color: #a67542;
+}
+
+/* Title and type */
+.article-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #4f3a20;
+}
+
+.article-header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    color: #f4e7c1;
+}
+
+.article-type {
+    padding: 4px 12px;
+    border: 1px solid #c89b3c;
+    border-radius: 999px;
+    color: #c89b3c;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+/* Side panel on the right, body on the left.
+   row-reverse puts the panel (first in the HTML) on the right.
+   On a phone the row wraps, and the panel (picture first) ends up on top. */
+.article-layout {
+    display: flex;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.article-panel {
+    flex: 1 1 300px;
+    max-width: 340px;
+    margin-inline: auto;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 2px solid #4f3a20;
+    background: #1f1b18;
+}
+
+.article-picture {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    background: #3a2e1f;
+}
+
+.article-picture:not(:last-child) {
+    border-bottom: 2px solid #4f3a20;
+}
+
+.article-facts {
+    margin: 0;
+    padding: 8px 20px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-fact {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #3a2e1f;
+}
+
+.article-fact dt {
+    color: #b9a77f;
+    font-size: 0.875rem;
+}
+
+.article-fact dd {
+    margin: 0;
+    color: #f4e7c1;
+    font-weight: bold;
+    text-align: right;
+}
+
+.article-fact-tags {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.article-fact-tags dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    text-align: left;
+}
+
+.article-tag {
+    padding: 4px 12px;
+    border: 1px solid #4f3a20;
+    border-radius: 999px;
+    background: #2a231c;
+    color: #f4e7c1;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.article-body {
+    flex: 1 1 420px;
+    min-width: 0;
+    max-width: 700px;
+    box-sizing: border-box;
+    padding: 28px;
+    border-radius: 14px;
+    border: 2px solid #4f3a20;
+    background: #1f1b18;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    white-space: pre-line;
+}
