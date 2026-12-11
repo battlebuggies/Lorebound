@@ -19,9 +19,8 @@ async function handleLogin(event) {
 
     try {
         await login(username, password);
-
         setLoggedIn(true);
-        window.location.hash = "#/campaign";
+        window.location.hash = "#/";
     } catch (error) {
         console.error("Login error:", error);
 

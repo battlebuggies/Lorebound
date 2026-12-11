@@ -25,7 +25,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
-import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.security.web.csrf.CsrfTokenRequestHandler;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
@@ -67,15 +66,10 @@ public class SecurityConfig {
 
                     return config;
                 }))
-
                 .csrf(csrf -> csrf
-                        .csrfTokenRepository(
-                                CookieCsrfTokenRepository.withHttpOnlyFalse()
-                        )
-                        .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
+                        .spa()
                         .ignoringRequestMatchers("/auth/login")
                 )
-
                 .securityContext(context -> context
                         .securityContextRepository(securityContextRepository)
                 )
@@ -83,27 +77,31 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/login").permitAll()
 
-                        // Everyone can read campaigns
+                        // Everyone can read campaigns and articles
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/campaign",
-                                "/campaign/**"
+                                "/campaign/**",
+                                "/article/**"
                         ).permitAll()
 
-                        // Logged-in users can modify campaigns
+                        // Logged-in users can manipulate campaigns and articles
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/campaign/**"
+                                "/campaign/**",
+                                "/create-article/**"
                         ).authenticated()
 
                         .requestMatchers(
                                 HttpMethod.PUT,
-                                "/campaign/**"
+                                "/campaign/**",
+                                "/article/**"
                         ).authenticated()
 
                         .requestMatchers(
                                 HttpMethod.DELETE,
-                                "/campaign/**"
+                                "/campaign/**",
+                                "/delete/article/**"
                         ).authenticated()
 
                         .anyRequest().permitAll()
@@ -129,7 +127,6 @@ public class SecurityConfig {
 
             return User.withUsername(user.getUsername())
                     .password(user.getPassword())
-                    .roles("ADMIN")
                     .build();
         };
     }
