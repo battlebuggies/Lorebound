@@ -25,14 +25,6 @@ public class ArticleType {
     )
     private Set<TemplateField> fields;
 
-    public int getId() {
-        return id;
-    }
-
-    public String getType() {
-        return type;
-    }
-
     public ArticleType(int id, String type, List<Article> articles, Set<TemplateField> fields) {
         this.id = id;
         this.type = type;
@@ -42,6 +34,29 @@ public class ArticleType {
 
     public ArticleType() {}
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public List<Article> getArticles() {
+        return articles;
+    }
+
+    public void setArticles(List<Article> articles) {
+        this.articles = articles;
+    }
 
     public Set<TemplateField> getFields() {
         return fields;
@@ -51,3 +66,5 @@ public class ArticleType {
         this.fields = fields;
     }
 }
+
+
