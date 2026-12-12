@@ -20,9 +20,11 @@ export function findRoute(path) {
             );
         });
 
+        //afterRender added for the loginform
         return {
             view: route.view,
-            params
+            params,
+            afterRender: route.afterRender
         };
     }
 
