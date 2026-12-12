@@ -19,12 +19,4 @@ public class UserController {
         UserResponseDTO user = userService.getUser();
         return ResponseEntity.ok(user);
     }
-
-    @PutMapping("/update")
-    public ResponseEntity<UserResponseDTO> updateUser(
-            @RequestBody UserResponseDTO userResponseDTO) {
-
-        UserResponseDTO updatedUser = userService.updateUser(userResponseDTO);
-        return ResponseEntity.ok(updatedUser);
-    }
 }

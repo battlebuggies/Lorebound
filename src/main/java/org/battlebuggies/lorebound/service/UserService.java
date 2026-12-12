@@ -12,11 +12,9 @@ import org.springframework.stereotype.Service;
 public class UserService {
 
     private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
     }
 
     public UserResponseDTO getUser() {
@@ -35,23 +33,4 @@ public class UserService {
         );
     }
 
-    public UserResponseDTO updateUser(UserResponseDTO userResponseDTO) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-        assert authentication != null;
-        User user = userRepository.findByUsername(authentication.getName())
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
-        user.setUsername(userResponseDTO.username());
-        if (userResponseDTO.password() != null && !userResponseDTO.password().isBlank()) {
-            user.setPassword(passwordEncoder.encode(userResponseDTO.password()));
-        }
-
-        User updatedUser = userRepository.save(user);
-
-        return new UserResponseDTO(
-                updatedUser.getUsername(),
-                updatedUser.getPassword()
-        );
-    }
 }

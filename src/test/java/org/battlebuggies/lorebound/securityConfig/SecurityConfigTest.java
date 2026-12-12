@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -35,8 +34,6 @@ class SecurityConfigTest {
     @MockitoBean
     private UserRepository userRepository;
 
-
-    //Test for campaigns
     @Test
     void canViewCampaigns_WhenNot_LoggedIn() throws Exception {
         mockMvc.perform(get("/campaign"))
@@ -58,7 +55,6 @@ class SecurityConfigTest {
                 .andExpect(status().isForbidden());
     }
 
-
     @Test
     void canCreateCampaign_When_LoggedIn() throws Exception {
         mockMvc.perform(post("/campaign")
@@ -76,7 +72,6 @@ class SecurityConfigTest {
     }
 
     @Test
-    @WithMockUser
     void createCampaign_Requires_CSRFTOKEN() throws Exception {
         mockMvc.perform(post("/campaign")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -107,7 +102,6 @@ class SecurityConfigTest {
     }
 
     @Test
-    @WithMockUser
     void canDeleteCampaign_When_LoggedIn() throws Exception {
         mockMvc.perform(delete("/campaign/delete/1")
                         .with(user("admin"))
@@ -122,7 +116,6 @@ class SecurityConfigTest {
                 .andExpect(status().isForbidden());
     }
 
-    //Test for articles
     @Test
     void canViewArticles_WhenNot_LoggedIn() throws Exception {
         mockMvc.perform(get("/article/1"))
@@ -159,7 +152,6 @@ class SecurityConfigTest {
                 .andExpect(status().isForbidden());
     }
 
-
     @Test
     void canCreateArticle_When_LoggedIn() throws Exception {
         mockMvc.perform(post("/create-article")
@@ -192,7 +184,6 @@ class SecurityConfigTest {
     }
 
     @Test
-    @WithMockUser
     void createArticle_Requires_CSRFTOKEN() throws Exception {
         mockMvc.perform(post("/create-article")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -255,7 +246,6 @@ class SecurityConfigTest {
     }
 
     @Test
-    @WithMockUser
     void canDeleteArticle_When_LoggedIn() throws Exception {
         mockMvc.perform(delete("/delete/article/1")
                         .with(user("admin"))
