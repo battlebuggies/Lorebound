@@ -9,7 +9,7 @@ export async function getArticle(params) {
         return;
     }
 
-    let article = await apiGet(`article/${articleId}`);
+    let article = await apiGet(`articleLinks/${articleId}`);
     document.getElementById("content").innerHTML = `
         <div class="article-view">
             <h1>${article.title}</h1>
