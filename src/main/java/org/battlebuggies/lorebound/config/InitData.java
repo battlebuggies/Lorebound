@@ -39,8 +39,10 @@ public class InitData implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+// ======================================================
+// Campaigns
+// ======================================================
 
-        // Campaigns
         Campaign fallenEmpire = campaignRepository.save(
                 new Campaign(
                         0,
@@ -50,506 +52,665 @@ public class InitData implements CommandLineRunner {
                 )
         );
 
-        Campaign whispersNorth = campaignRepository.save(
+        Campaign runeterra = campaignRepository.save(
                 new Campaign(
                         0,
-                        "Whispers of the North",
-                        "Ancient horrors awaken beneath the ice.",
-                        "/images/whispers-north.jpg"
+                        "Runeterra Adventures",
+                        "Heroes, monsters and ancient relics shape the fate of Runeterra.",
+                        "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/3b37fbd9906411615fcf2e5f00b27bfd372cec12-1598x1080.jpg"
+                )
+        );
+
+        // ======================================================
+// Tags
+// ======================================================
+
+        Tag friendly = tagRepository.save(
+                new Tag(0, new HashSet<>(), "Friendly")
+        );
+
+        Tag hostile = tagRepository.save(
+                new Tag(0, new HashSet<>(), "Hostile")
+        );
+
+        Tag leader = tagRepository.save(
+                new Tag(0, new HashSet<>(), "Leader")
+        );
+
+        Tag mage = tagRepository.save(
+                new Tag(0, new HashSet<>(), "Mage")
+        );
+
+        Tag warrior = tagRepository.save(
+                new Tag(0, new HashSet<>(), "Warrior")
+        );
+
+        Tag quest = tagRepository.save(
+                new Tag(0, new HashSet<>(), "Quest")
+        );
+
+        Tag demacia = tagRepository.save(
+                new Tag(0, new HashSet<>(), "Demacia")
+        );
+
+        Tag noxus = tagRepository.save(
+                new Tag(0, new HashSet<>(), "Noxus")
+        );
+
+        Tag ionia = tagRepository.save(
+                new Tag(0, new HashSet<>(), "Ionia")
+        );
+
+        // ======================================================
+// TemplateFields
+// ======================================================
+
+        TemplateField titleField = templateFieldRepository.save(
+                new TemplateField(0, "Title")
+        );
+
+        TemplateField regionField = templateFieldRepository.save(
+                new TemplateField(0, "Region")
+        );
+
+        TemplateField raceField = templateFieldRepository.save(
+                new TemplateField(0, "Race")
+        );
+
+        TemplateField affiliationField = templateFieldRepository.save(
+                new TemplateField(0, "Affiliation")
+        );
+
+        TemplateField dangerLevelField = templateFieldRepository.save(
+                new TemplateField(0, "Danger Level")
+        );
+
+        // ======================================================
+// Article Types
+// ======================================================
+
+        ArticleType hero = articleTypeRepository.save(
+                new ArticleType(
+                        0,
+                        "Hero",
+                        new ArrayList<>(),
+                        Set.of(titleField, raceField, regionField)
+                )
+        );
+
+        ArticleType npc = articleTypeRepository.save(
+                new ArticleType(
+                        0,
+                        "NPC",
+                        new ArrayList<>(),
+                        Set.of(titleField, affiliationField, regionField)
+                )
+        );
+
+        ArticleType monster = articleTypeRepository.save(
+                new ArticleType(
+                        0,
+                        "Monster",
+                        new ArrayList<>(),
+                        Set.of(dangerLevelField, regionField)
+                )
+        );
+
+        ArticleType item = articleTypeRepository.save(
+                new ArticleType(
+                        0,
+                        "Item",
+                        new ArrayList<>(),
+                        Set.of(dangerLevelField)
+                )
+        );
+
+        ArticleType location = articleTypeRepository.save(
+                new ArticleType(
+                        0,
+                        "Location",
+                        new ArrayList<>(),
+                        Set.of(regionField)
+                )
+        );
+
+        // ======================================================
+// Articles - Fallen Empire
+// ======================================================
+
+        Article marcus = articleRepository.save(
+                new Article(
+                        0,
+                        fallenEmpire,
+                        "Marcus Ironwood",
+                        Set.of(friendly, quest),
+                        """
+                        Marcus Ironwood is a veteran ranger who has spent most of his life exploring the forgotten lands of the Fallen Empire.
+        
+                        Few people know the old roads, ruined fortresses, and abandoned watchtowers as well as Marcus. Travelers and adventurers seeking to enter [[Eldoria]] often hire him as a guide, trusting his knowledge of the dangerous wilderness.
+        
+                        In recent years Marcus has discovered strange signs beneath the ruins. Ancient seals appear broken, crypts have been disturbed, and survivors speak of an undead figure roaming the old battlefields. Marcus fears these events may be connected to the return of the [[Bone Reaper]].
+        
+                        Though many dismiss these warnings as superstition, Marcus continues his investigations, convinced that something ancient is awakening beneath the heart of the empire.
+                        """,
+                        "https://dndplaybook.lon1.cdn.digitaloceanspaces.com/production/2916/conversions/01J8PCDJH7QAMDT7ZKMGBH3H43-thumbnail.webp",
+                        true,
+                        hero,
+                        new ArrayList<>()
+                )
+        );
+
+        Article boneReaper = articleRepository.save(
+                new Article(
+                        0,
+                        fallenEmpire,
+                        "Bone Reaper",
+                        Set.of(hostile),
+                        """
+                        The Bone Reaper is one of the most feared legends of the Fallen Empire.
+        
+                        According to ancient records, the creature was once a respected general who fought during the final years of the Arcane War. When forbidden magical rituals consumed the empire, he was transformed into an undead abomination bound to the ruins he once defended.
+        
+                        Witnesses describe a towering skeletal warrior clad in corroded armor, carrying a massive blade stained black by centuries of battle. Entire expeditions have disappeared after venturing too close to the outer districts of [[Eldoria]].
+        
+                        Many scholars believe the Bone Reaper guards secrets buried beneath the city. Others claim the creature is searching for something lost during the empire's collapse. Regardless of its purpose, even experienced adventurers rarely survive an encounter with it.
+        
+                        The only person known to actively investigate these stories is [[Marcus Ironwood]].
+                        """,
+                        "https://static.wikia.nocookie.net/blackbandos-homebrew/images/1/14/Path_of_the_reaper_-_Edited.jpg/revision/latest?cb=20171024163115",
+                        true,
+                        monster,
+                        new ArrayList<>()
+                )
+        );
+
+        Article eldoria = articleRepository.save(
+                new Article(
+                        0,
+                        fallenEmpire,
+                        "Eldoria",
+                        Set.of(leader),
+                        """
+                        Eldoria was once the glorious capital of the Fallen Empire and the center of magical learning across the continent.
+        
+                        At its height, thousands of scholars, nobles, soldiers, and merchants walked its streets. The city's vast libraries contained knowledge gathered from distant lands, while powerful mages conducted experiments that pushed the limits of arcane understanding.
+        
+                        Everything changed during the Arcane War. A series of magical catastrophes devastated the city and ultimately contributed to the destruction of the empire itself. Entire districts were consumed by magical storms, leaving only shattered walls and abandoned streets behind.
+        
+                        Today Eldoria stands as a monument to both greatness and arrogance. Treasure hunters regularly travel to the ruins in search of forgotten relics, often guided by [[Marcus Ironwood]]. Many never return.
+        
+                        Rumors persist that the ancient vaults beneath the city remain intact and that the mysterious [[Bone Reaper]] protects secrets that were never meant to be uncovered.
+                        """,
+                        "https://images.squarespace-cdn.com/content/v1/63d00bcc43aae3657868830b/1731700630506-TRL58SIJ0YAKLMNY3X4I/Carter+Norman+Phillips.png/",
+                        true,
+                        location,
+                        new ArrayList<>()
                 )
         );
 
 
-        // Tags
-        Tag friendly = tagRepository.save(new Tag(0, new HashSet<>(),"Friendly"));
-        Tag hostile = tagRepository.save(new Tag(0, new HashSet<>(),"Hostile"));
-        Tag quest = tagRepository.save(new Tag(0, new HashSet<>(),"Quest"));
-        Tag city = tagRepository.save(new Tag(0, new HashSet<>(),"City"));
-        Tag undead = tagRepository.save(new Tag(0, new HashSet<>(),"Undead"));
+// ======================================================
+// Articles - Runeterra
+// ======================================================
 
-
-        // TemplateFields
-        TemplateField race = templateFieldRepository.save(
-                new TemplateField(0, "Race")
-        );
-
-        TemplateField occupation = templateFieldRepository.save(
-                new TemplateField(0, "Occupation")
-        );
-
-        TemplateField challengeRating = templateFieldRepository.save(
-                new TemplateField(0, "CR")
-        );
-
-        TemplateField habitat = templateFieldRepository.save(
-                new TemplateField(0, "Habitat")
-        );
-
-        TemplateField population = templateFieldRepository.save(
-                new TemplateField(0, "Population")
-        );
-
-        TemplateField region = templateFieldRepository.save(
-                new TemplateField(0, "Region")
-        );
-
-        // ArticleTypes
-        ArticleType item = articleTypeRepository.save(new ArticleType(
-                0,
-                "Item",
-                new ArrayList<>(),
-                Set.of(race, occupation)
-        ));
-
-        ArticleType monster = articleTypeRepository.save(new ArticleType(
-                0,
-                "Monster",
-                new ArrayList<>(),
-                Set.of(challengeRating, habitat)
-        ));
-
-        ArticleType religion = articleTypeRepository.save(new ArticleType(
-                0,
-                "Religion",
-                new ArrayList<>(),
-                Set.of(population, region)
-        ));
-
-        ArticleType organization = articleTypeRepository.save(new ArticleType(
-                0,
-                "Organization",
-                new ArrayList<>(),
-                Set.of(population, region)
-        ));
-
-
-        // Articles
-        Article marcus = articleRepository.save(new Article(
-                0,
-                fallenEmpire,
-                "Marcus Ironwood",
-                Set.of(friendly, quest),
-                "A veteran ranger who guides travelers through the ruins of the old empire.",
-                "https://dndplaybook.lon1.cdn.digitaloceanspaces.com/production/2916/conversions/01J8PCDJH7QAMDT7ZKMGBH3H43-thumbnail.webp",
-                true,
-                item,
-                new ArrayList<>()
-        ));
-
-        Article boneReaper = articleRepository.save(new Article(
-                0,
-                fallenEmpire,
-                "Bone Reaper",
-                Set.of(hostile, undead),
-                "An undead horror haunting ancient battlefields.",
-                "https://static.wikia.nocookie.net/blackbandos-homebrew/images/1/14/Path_of_the_reaper_-_Edited.jpg/revision/latest?cb=20171024163115",
-                true,
-                monster,
-                new ArrayList<>()
-        ));
-
-        Article eldoria = articleRepository.save(new Article(
-                0,
-                fallenEmpire,
-                "Eldoria",
-                Set.of(city),
-                "The former capital of the empire.",
-                "https://images.squarespace-cdn.com/content/v1/63d00bcc43aae3657868830b/1731700630506-TRL58SIJ0YAKLMNY3X4I/Carter+Norman+Phillips.png/",
-                true,
-                organization,
-                new ArrayList<>()
-        ));
-
-
-        // FieldValues
-        FieldValue raceValue = fieldValueRepository.save(new FieldValue(
-                0,
-                "Human",
-                race,
-                marcus
-        ));
-
-        FieldValue occupationValue = fieldValueRepository.save(new FieldValue(
-                0,
-                "Ranger",
-                occupation,
-                marcus
-        ));
-
-        FieldValue crValue = fieldValueRepository.save(new FieldValue(
-                0,
-                "8",
-                challengeRating,
-                boneReaper
-        ));
-
-        FieldValue habitatValue = fieldValueRepository.save(new FieldValue(
-                0,
-                "Battlefield",
-                habitat,
-                boneReaper
-        ));
-
-        FieldValue populationValue = fieldValueRepository.save(new FieldValue(
-                0,
-                "12000",
-                population,
-                eldoria
-        ));
-
-        FieldValue regionValue = fieldValueRepository.save(new FieldValue(
-                0,
-                "Central Empire",
-                region,
-                eldoria
-        ));
-
-
-        // ===== League of Legends campaign =====
-        // Tags are the champion roles from Riot's champion data - check them against the current patch.
-
-
-        Campaign leagueOfLegends = campaignRepository.save(
-                new Campaign(
+        Article ahri = articleRepository.save(
+                new Article(
                         0,
-                        "League of Legends: Runeterra",
-                        "Champions from across Runeterra and the conflicts that shape the world.",
-                        "https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe_live/3b37fbd9906411615fcf2e5f00b27bfd372cec12-1598x1080.jpg?accountingTag=LoL"
-        ));
-
-        // Tags
-        Tag mage = tagRepository.save(new Tag(0, new HashSet<>(), "Mage"));
-        Tag assassin = tagRepository.save(new Tag(0, new HashSet<>(), "Assassin"));
-        Tag fighter = tagRepository.save(new Tag(0, new HashSet<>(), "Fighter"));
-        Tag marksman = tagRepository.save(new Tag(0, new HashSet<>(), "Marksman"));
-        Tag support = tagRepository.save(new Tag(0, new HashSet<>(), "Support"));
-        Tag tank = tagRepository.save(new Tag(0, new HashSet<>(), "Tank"));
-
-        // TemplateField (Region is reused from above)
-        TemplateField championTitle = templateFieldRepository.save(
-                new TemplateField(0, "Title")
+                        runeterra,
+                        "Ahri",
+                        Set.of(friendly, mage, ionia),
+                        """
+                        Ahri is a mysterious vastaya who wanders the forests of Ionia searching for forgotten memories and lost fragments of her past.
+        
+                        Over time she has learned to balance her human emotions with her magical instincts, though her journey remains far from complete. Many stories describe her as both compassionate and dangerous, depending on who is telling them.
+        
+                        During her travels she frequently crosses paths with [[Yasuo]], whose search for redemption mirrors many of her own struggles.
+        
+                        Rumours also speak of growing unrest surrounding [[Zed]] and his followers, drawing Ahri into conflicts she would rather avoid.
+                        """,
+                        "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg",
+                        true,
+                        hero,
+                        new ArrayList<>()
+                )
         );
 
-        // ArticleType
-        ArticleType champion = articleTypeRepository.save(new ArticleType(
-                0,
-                "Champion",
-                new ArrayList<>(),
-                Set.of(championTitle, region)
-        ));
+        Article yasuo = articleRepository.save(
+                new Article(
+                        0,
+                        runeterra,
+                        "Yasuo",
+                        Set.of(warrior, ionia),
+                        """
+                        Yasuo is a wandering swordsman who spent years hunted for a crime he did not commit.
+        
+                        Though his name was eventually cleared, the years of isolation left deep scars. Armed with exceptional skill and guided by the wind itself, Yasuo travels across Runeterra seeking purpose and peace.
+        
+                        He occasionally works alongside [[Ahri]] and remains watchful of the actions of [[Zed]] and the Order of Shadow.
+        
+                        Despite his reputation as a lone wanderer, he rarely ignores those in need.
+                        """,
+                        "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg",
+                        true,
+                        hero,
+                        new ArrayList<>()
+                )
+        );
 
-        // Articles
-        Article ahri = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Ahri",
-                Set.of(mage, assassin),
-                "A fox-like vastaya from Ionia who charms her prey before drawing out their life essence.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        Article zed = articleRepository.save(
+                new Article(
+                        0,
+                        runeterra,
+                        "Zed",
+                        Set.of(hostile, leader, ionia),
+                        """
+                        Zed leads the Order of Shadow and believes power is necessary to protect Ionia from future invasions.
+        
+                        Once a student of traditional teachings, he ultimately embraced forbidden shadow magic in pursuit of greater strength.
+        
+                        To some he is a protector willing to make difficult choices. To others he is a dangerous extremist.
+        
+                        The return of heroes such as [[Yasuo]] and the growing influence of [[Ahri]] have complicated his plans.
+                        """,
+                        "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zed_0.jpg",
+                        true,
+                        npc,
+                        new ArrayList<>()
+                )
+        );
 
-        Article garen = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Garen",
-                Set.of(fighter, tank),
-                "Demacia's disciplined vanguard, a stalwart soldier who fights in service of his kingdom.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        Article garen = articleRepository.save(
+                new Article(
+                        0,
+                        runeterra,
+                        "Garen",
+                        Set.of(friendly, warrior, demacia),
+                        """
+                        Garen Crownguard serves as one of Demacia's greatest champions and military commanders.
+        
+                        Known for his courage and unwavering loyalty, he has spent years defending his homeland against threats both foreign and domestic.
+        
+                        Much of his career has been shaped by ongoing tensions with [[Noxus Prime]], whose armies constantly pressure Demacia's borders.
+        
+                        His relationship with [[Lux]] often forces him to question long-held beliefs about magic and duty.
+                        """,
+                        "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg",
+                        true,
+                        hero,
+                        new ArrayList<>()
+                )
+        );
 
-        Article jinx = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Jinx",
-                Set.of(marksman),
-                "A chaotic, rocket-happy criminal from Zaun who leaves destruction wherever she goes.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        Article lux = articleRepository.save(
+                new Article(
+                        0,
+                        runeterra,
+                        "Lux",
+                        Set.of(friendly, mage, demacia),
+                        """
+                        Luxanna Crownguard possesses powerful light magic in a kingdom that openly distrusts sorcery.
+        
+                        Forced to hide her abilities for much of her life, Lux dreams of creating a future where magic is no longer feared.
+        
+                        While she remains devoted to Demacia, she often challenges the traditions that shape its society.
+        
+                        Her brother [[Garen]] remains her closest ally despite their differing views.
+                        """,
+                        "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg",
+                        true,
+                        hero,
+                        new ArrayList<>()
+                )
+        );
 
-        Article lux = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Lux",
-                Set.of(mage, support),
-                "A Demacian mage who hides her talent for light magic from a kingdom that fears magic.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        Article noxusPrime = articleRepository.save(
+                new Article(
+                        0,
+                        runeterra,
+                        "Noxus Prime",
+                        Set.of(leader, noxus),
+                        """
+                        Noxus Prime stands as the capital of the Noxian Empire and one of the largest cities in Runeterra.
+        
+                        Generals, politicians and warlords compete for influence within its massive walls, shaping the future of the empire through strategy, diplomacy and conquest.
+        
+                        Decisions made in Noxus Prime often affect distant nations, including Demacia and Ionia.
+        
+                        Many of the conflicts involving [[Garen]] can ultimately be traced back to this city.
+                        """,
+                        "https://wiki.leagueoflegends.com/en-us/images/thumb/Arena_Noxus_background.png/640px-Arena_Noxus_background.png?c9948",
+                        true,
+                        location,
+                        new ArrayList<>()
+                )
+        );
 
-        Article yasuo = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Yasuo",
-                Set.of(fighter, assassin),
-                "An Ionian swordsman, hunted for a crime he did not commit, who wanders with his wind-bound blade.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        Article soulrender = articleRepository.save(
+                new Article(
+                        0,
+                        runeterra,
+                        "Soulrender",
+                        Set.of(hostile, quest),
+                        """
+                        Soulrender is a legendary weapon forged through forbidden magic long forgotten by the modern world.
+        
+                        Ancient stories claim the blade can bind fragments of a victim's spirit, granting terrible power to its wielder.
+        
+                        Because of these legends, treasure hunters and scholars have searched for centuries to uncover its resting place.
+        
+                        Both [[Zed]] and [[Elder Mage Talan]] have shown interest in the artifact.
+                        """,
+                        "https://cdna.artstation.com/p/assets/images/images/098/701/912/large/anhduc-hoang-sword1.webp?1777830434",
+                        true,
+                        item,
+                        new ArrayList<>()
+                )
+        );
 
-        Article thresh = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Thresh",
-                Set.of(support, fighter),
-                "A sadistic spirit from the Shadow Isles who collects souls and torments them in his lantern.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        Article shadowDrake = articleRepository.save(
+                new Article(
+                        0,
+                        runeterra,
+                        "Shadow Drake",
+                        Set.of(hostile, quest),
+                        """
+                        The Shadow Drake is a rare and terrifying creature said to dwell in remote mountain ranges.
+        
+                        Its scales absorb light and its presence leaves entire valleys shrouded in unnatural darkness.
+        
+                        According to local legends, the beast guards clues leading to the location of [[Soulrender]].
+        
+                        Numerous adventurers have attempted the journey, though few have returned.
+                        """,
+                        "https://th.bing.com/th/id/OIP.UtP9PZmzNYeVW7EMNHoaiQHaE8?w=266&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+                        true,
+                        monster,
+                        new ArrayList<>()
+                )
+        );
 
-        Article leona = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Leona",
-                Set.of(tank, support),
-                "A devoted warrior of the Solari who wields the power of the sun on Mount Targon.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Leona_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        Article talan = articleRepository.save(
+                new Article(
+                        0,
+                        runeterra,
+                        "Elder Mage Talan",
+                        Set.of(friendly, mage, quest),
+                        """
+                        Elder Mage Talan is a respected scholar who has dedicated his life to studying magical artifacts and forgotten histories.
+        
+                        His extensive research has uncovered references to relics believed lost for centuries, including the infamous [[Soulrender]].
+        
+                        Talan fears the consequences should the artifact fall into the wrong hands and has spent years gathering information about its location.
+        
+                        His investigations have attracted the attention of both [[Ahri]] and [[Zed]].
+                        """,
+                        "https://i.pinimg.com/originals/9c/33/2d/9c332dd16e7bc07f0f13a78887b6877a.jpg",
+                        true,
+                        npc,
+                        new ArrayList<>()
+                )
+        );
 
-        Article ashe = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Ashe",
-                Set.of(marksman, support),
-                "Frost archer and leader of the Avarosan tribe, who hopes to unite the Freljord.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ashe_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        // ======================================================
+// Field Values - Fallen Empire
+// ======================================================
 
-        Article darius = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Darius",
-                Set.of(fighter, tank),
-                "A Noxian general who believes strength is the only law, and the iron fist of the empire.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Darius_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Guide of the Ruins",
+                        titleField,
+                        marcus
+                )
+        );
 
-        Article zed = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Zed",
-                Set.of(assassin),
-                "Leader of the Order of Shadow, who turned to forbidden shadow magic in pursuit of power.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zed_0.jpg",                true,
-                champion,
-                new ArrayList<>()
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Human",
+                        raceField,
+                        marcus
+                )
+        );
 
-        Article leeSin = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Lee Sin",
-                Set.of(fighter, assassin),
-                "A blind monk of Ionia who fights with the discipline of the dragon spirit.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Fallen Empire",
+                        regionField,
+                        marcus
+                )
+        );
 
-        Article teemo = articleRepository.save(new Article(
-                0,
-                leagueOfLegends,
-                "Teemo",
-                Set.of(marksman, assassin),
-                "A cheerful yordle scout from Bandle City who sets mushroom traps with ruthless enthusiasm.",
-                "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Teemo_0.jpg",
-                true,
-                champion,
-                new ArrayList<>()
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Very High",
+                        dangerLevelField,
+                        boneReaper
+                )
+        );
 
-        // FieldValues
-        FieldValue ahriTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Nine-Tailed Fox",
-                championTitle,
-                ahri
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Eldorian Battlefields",
+                        regionField,
+                        boneReaper
+                )
+        );
 
-        FieldValue ahriRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Ionia",
-                region,
-                ahri
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Fallen Empire",
+                        regionField,
+                        eldoria
+                )
+        );
 
-        FieldValue garenTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "The Might of Demacia",
-                championTitle,
-                garen
-        ));
 
-        FieldValue garenRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Demacia",
-                region,
-                garen
-        ));
+// ======================================================
+// Field Values - Runeterra
+// ======================================================
 
-        FieldValue jinxTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Loose Cannon",
-                championTitle,
-                jinx
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "The Nine-Tailed Fox",
+                        titleField,
+                        ahri
+                )
+        );
 
-        FieldValue jinxRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Zaun",
-                region,
-                jinx
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Vastaya",
+                        raceField,
+                        ahri
+                )
+        );
 
-        FieldValue luxTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Lady of Luminosity",
-                championTitle,
-                lux
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Ionia",
+                        regionField,
+                        ahri
+                )
+        );
 
-        FieldValue luxRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Demacia",
-                region,
-                lux
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "The Unforgiven",
+                        titleField,
+                        yasuo
+                )
+        );
 
-        FieldValue yasuoTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Unforgiven",
-                championTitle,
-                yasuo
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Human",
+                        raceField,
+                        yasuo
+                )
+        );
 
-        FieldValue yasuoRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Ionia",
-                region,
-                yasuo
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Ionia",
+                        regionField,
+                        yasuo
+                )
+        );
 
-        FieldValue threshTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Chain Warden",
-                championTitle,
-                thresh
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Master of Shadows",
+                        titleField,
+                        zed
+                )
+        );
 
-        FieldValue threshRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Shadow Isles",
-                region,
-                thresh
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Order of Shadow",
+                        affiliationField,
+                        zed
+                )
+        );
 
-        FieldValue leonaTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Radiant Dawn",
-                championTitle,
-                leona
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Ionia",
+                        regionField,
+                        zed
+                )
+        );
 
-        FieldValue leonaRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Targon",
-                region,
-                leona
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "The Might of Demacia",
+                        titleField,
+                        garen
+                )
+        );
 
-        FieldValue asheTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Frost Archer",
-                championTitle,
-                ashe
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Human",
+                        raceField,
+                        garen
+                )
+        );
 
-        FieldValue asheRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Freljord",
-                region,
-                ashe
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Demacia",
+                        regionField,
+                        garen
+                )
+        );
 
-        FieldValue dariusTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Hand of Noxus",
-                championTitle,
-                darius
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Lady of Luminosity",
+                        titleField,
+                        lux
+                )
+        );
 
-        FieldValue dariusRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Noxus",
-                region,
-                darius
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Human",
+                        raceField,
+                        lux
+                )
+        );
 
-        FieldValue zedTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Master of Shadows",
-                championTitle,
-                zed
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Demacia",
+                        regionField,
+                        lux
+                )
+        );
 
-        FieldValue zedRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Ionia",
-                region,
-                zed
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Noxus",
+                        regionField,
+                        noxusPrime
+                )
+        );
 
-        FieldValue leeSinTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Blind Monk",
-                championTitle,
-                leeSin
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Extreme",
+                        dangerLevelField,
+                        soulrender
+                )
+        );
 
-        FieldValue leeSinRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Ionia",
-                region,
-                leeSin
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Very High",
+                        dangerLevelField,
+                        shadowDrake
+                )
+        );
 
-        FieldValue teemoTitle = fieldValueRepository.save(new FieldValue(
-                0,
-                "the Swift Scout",
-                championTitle,
-                teemo
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Northern Mountains",
+                        regionField,
+                        shadowDrake
+                )
+        );
 
-        FieldValue teemoRegion = fieldValueRepository.save(new FieldValue(
-                0,
-                "Bandle City",
-                region,
-                teemo
-        ));
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Archmage",
+                        titleField,
+                        talan
+                )
+        );
+
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Independent Scholar",
+                        affiliationField,
+                        talan
+                )
+        );
+
+        fieldValueRepository.save(
+                new FieldValue(
+                        0,
+                        "Ionia",
+                        regionField,
+                        talan
+                )
+        );
     }
 
 }
