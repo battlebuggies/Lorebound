@@ -1,8 +1,8 @@
-@import URL("components/landing-page/landing-page.css");
-@import URL("../frontend/components/articles/campaign-page/action-bar.css");
-@import URL("../frontend/components/articles/filter-form/article-section.css");
-@import URL("components/articles/campaign-page/article-view.css");
-@import URL("global.css");
-@import URL("form.css");
+@import url("global.css");
+@import url("form.css");
 
-@import url("../frontend/components/navbar/navbar.css");
+@import url("components/navbar/navbar.css");
+@import url("components/landing-page/landing-page.css");
+@import url("components/articles/campaign-page/action-bar.css");
+@import url("components/articles/filter-form/article-section.css");
+@import url("components/articles/campaign-page/article-view.css");

@@ -1,11 +1,5 @@
-/* Article page. Colors are the ones from landing-page.css:
-   cream #f4e7c1, brown #8b5e34 / #a67542, card #1f1b18, border #4f3a20, gold #c89b3c */
-
-/* The site has no page background yet (global.css is empty).
-   Delete this rule when global.css sets one. */
-body:has(.article-view) {
-    background: #14110f;
-}
+/* Article page. All colours and radii come from the --lb-* variables in global.css,
+   so changing the theme there changes this page too. */
 
 .article-view {
     max-width: 1100px;
@@ -15,7 +9,7 @@ body:has(.article-view) {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    color: #e8dcc0;
+    color: var(--lb-text);
 }
 
 /* Back link and Edit button */
@@ -31,28 +25,28 @@ body:has(.article-view) {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: #c89b3c;
+    color: var(--lb-gold);
     font-weight: bold;
     text-decoration: none;
     transition: 0.2s;
 }
 
 .article-back:hover {
-    color: #f4e7c1;
+    color: var(--lb-heading);
 }
 
 .article-edit-btn {
-    background-color: #8b5e34;
+    background-color: var(--lb-brown);
     color: white;
     padding: 12px 20px;
-    border-radius: 8px;
+    border-radius: var(--lb-radius-sm);
     font-weight: bold;
     text-decoration: none;
     transition: 0.2s;
 }
 
 .article-edit-btn:hover {
-    background-color: #a67542;
+    background-color: var(--lb-brown-hover);
 }
 
 /* Title and type */
@@ -62,21 +56,21 @@ body:has(.article-view) {
     align-items: center;
     gap: 8px 16px;
     padding-bottom: 16px;
-    border-bottom: 2px solid #4f3a20;
+    border-bottom: 2px solid var(--lb-border);
 }
 
 .article-header h1 {
     margin: 0;
     font-size: 2.5rem;
     line-height: 1.1;
-    color: #f4e7c1;
+    color: var(--lb-heading);
 }
 
 .article-type {
     padding: 4px 12px;
-    border: 1px solid #c89b3c;
+    border: 1px solid var(--lb-gold);
     border-radius: 999px;
-    color: #c89b3c;
+    color: var(--lb-gold);
     font-size: 0.875rem;
     font-weight: bold;
 }
@@ -98,9 +92,9 @@ body:has(.article-view) {
     margin-inline: auto;
     box-sizing: border-box;
     overflow: hidden;
-    border-radius: 14px;
-    border: 2px solid #4f3a20;
-    background: #1f1b18;
+    border-radius: var(--lb-radius);
+    border: 2px solid var(--lb-border);
+    background: var(--lb-surface);
 }
 
 .article-picture {
@@ -109,11 +103,11 @@ body:has(.article-view) {
     aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: center top;
-    background: #3a2e1f;
+    background: var(--lb-border-soft);
 }
 
 .article-picture:not(:last-child) {
-    border-bottom: 2px solid #4f3a20;
+    border-bottom: 2px solid var(--lb-border);
 }
 
 .article-facts {
@@ -129,17 +123,17 @@ body:has(.article-view) {
     align-items: baseline;
     gap: 16px;
     padding: 12px 0;
-    border-bottom: 1px solid #3a2e1f;
+    border-bottom: 1px solid var(--lb-border-soft);
 }
 
 .article-fact dt {
-    color: #b9a77f;
+    color: var(--lb-muted);
     font-size: 0.875rem;
 }
 
 .article-fact dd {
     margin: 0;
-    color: #f4e7c1;
+    color: var(--lb-heading);
     font-weight: bold;
     text-align: right;
 }
@@ -161,10 +155,10 @@ body:has(.article-view) {
 
 .article-tag {
     padding: 4px 12px;
-    border: 1px solid #4f3a20;
+    border: 1px solid var(--lb-border);
     border-radius: 999px;
-    background: #2a231c;
-    color: #f4e7c1;
+    background: var(--lb-surface-2);
+    color: var(--lb-heading);
     font-size: 0.875rem;
     font-weight: bold;
 }
@@ -175,9 +169,9 @@ body:has(.article-view) {
     max-width: 700px;
     box-sizing: border-box;
     padding: 28px;
-    border-radius: 14px;
-    border: 2px solid #4f3a20;
-    background: #1f1b18;
+    border-radius: var(--lb-radius);
+    border: 2px solid var(--lb-border);
+    background: var(--lb-surface);
     font-size: 1.125rem;
     line-height: 1.75;
     white-space: pre-line;

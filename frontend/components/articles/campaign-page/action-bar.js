@@ -2,7 +2,9 @@ export function getActionBarItems(campaignId) {
     const appDiv = document.getElementById("content");
     const actionBar = document.createElement("div");
     actionBar.id = "action-bar";
-    appDiv.appendChild(actionBar);
+
+    const articleSection = document.getElementById("campaign-articles");
+    appDiv.insertBefore(actionBar, articleSection);
 
     const parentDiv = document.getElementById("action-bar")
     //HardCoded list of Articles:
