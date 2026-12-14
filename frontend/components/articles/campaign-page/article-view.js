@@ -1,8 +1,10 @@
 import {apiGet} from "../../../api.js";
+import {isLoggedIn} from "../../login/login-form.js";
 
 export async function getArticle(params) {
     const campaignId = params.get("campaignId")
     const articleId = params.get("articleId")
+    const loggedIn = await isLoggedIn();
 
     if (!articleId) {
         alert("No article ID provided.");
@@ -35,6 +37,8 @@ export async function getArticle(params) {
             `).join("")}
         </div>
         
+         ${loggedIn ? `
         <a href="#/campaign/${campaignId}/article/${articleId}/edit">Edit Article</a>
-    `;
+    ` :  ""} 
+`
 }

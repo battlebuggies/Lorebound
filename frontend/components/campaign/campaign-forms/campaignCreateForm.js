@@ -1,5 +1,6 @@
 import {apiPost} from "../../../api.js";
 
+
 function getCreateCampaignForm() {
     return `
         <h1>Create Campaign</h1>

@@ -26,7 +26,7 @@ export async function showArticleSection(campaignId, container) {
         : `<div class="article-grid-area"></div>
                        <nav class="pagination" aria-label="Article pages"></nav>`}
             </div>
-            ${createFilterForm(options)}
+            ${await createFilterForm(options)}
         </div>
     `;
 

@@ -16,9 +16,9 @@ export async function apiPost(url, body) {
     const response = await fetch(BASE_URL + url, {
         method: "POST",
         credentials: "include",
-            headers: {
-                "Content-Type": "application/json",
-                "X-XSRF-TOKEN": getCsrfToken()
+        headers: {
+            "Content-Type": "application/json",
+            "X-XSRF-TOKEN": getCsrfToken()
         },
         body: JSON.stringify(body)
     });
@@ -74,7 +74,7 @@ export async function apiDelete(url) {
     return response;
 }
 // Gets cookie/token
-function getCsrfToken() {
+export function getCsrfToken() {
     const cookie = document.cookie
         .split("; ")
         .find(row => row.startsWith("XSRF-TOKEN="));

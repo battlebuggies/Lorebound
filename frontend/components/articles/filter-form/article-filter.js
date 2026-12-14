@@ -1,6 +1,9 @@
 // Only gets the types and tags that exist on this campaign's articles
-export function createFilterForm({types, tags}) {
+import {isLoggedIn} from "../../login/login-form.js";
+
+export async function createFilterForm({types, tags}) {
     const hasArticles = types.length > 0 || tags.length > 0;
+
     return `
         <form id="filter-form" class="filter-panel">
             <h3>Filter articles</h3>
@@ -27,7 +30,7 @@ export function createFilterForm({types, tags}) {
                 </fieldset>
             ` : ''}
             
-              ${hasArticles ? `
+              ${hasArticles && await isLoggedIn() ? `
                 <label><input type="checkbox" name="drafts" value="true"> Drafts only</label>
             ` : ''}
         </form>

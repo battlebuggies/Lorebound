@@ -47,7 +47,7 @@ async function handleLogin(event) {
 
     try {
         await apiPost(`auth/login`, {username, password});
-
+        await isLoggedIn(true)
         window.location.hash = `#/`;
     } catch (error) {
         console.error("Login error:", error);
@@ -55,4 +55,24 @@ async function handleLogin(event) {
         document.getElementById("login-error").textContent =
             "Login failed. Check your username and password.";
     }
+}
+
+export async function isLoggedIn() {
+    try {
+        const response = await fetch("http://localhost:8080/user", {
+            credentials: "include"
+        });
+
+        if (!response.ok) return false;
+
+        const user = await response.json();
+        return !!user.username;
+
+    } catch (error) {
+        return false;
+    }
+}
+
+export async function logout() {
+    await apiPost("auth/logout", {});
 }
