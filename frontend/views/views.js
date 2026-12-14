@@ -14,6 +14,4 @@ export {
 }
     from "../components/login/login-form.js"
 
-export { getUserEditForm } from "../components/login/user-edit-form.js"
-
 export { renderNavbar } from "../components/navbar/navBar-form.js"

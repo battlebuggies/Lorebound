@@ -18,6 +18,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Service
 public class ArticleService {
@@ -35,7 +37,6 @@ public class ArticleService {
             CampaignRepository campaignRepository,
             ArticleTypeRepository articleTypeRepository,
             TemplateFieldRepository templateFieldRepository,
-            TagRepository tagRepository,
             TagService tagService) {
 
         this.articleRepository = articleRepository;
@@ -219,5 +220,103 @@ public class ArticleService {
                 .sorted(byTitle)
                 .toList();
         return new FilterOptionsDTO(types, tags);
+    }
+
+    @Transactional
+    public ArticleResponse getArticleWithLinks(int id) {
+
+        Article article = findArticleById(id);
+
+        List<FieldValueResponse> fields = new ArrayList<>();
+
+        for (FieldValue value : article.getFields()) {
+            fields.add(new FieldValueResponse(
+                    value.getTemplateField().getId(),
+                    value.getTemplateField().getTitle(),
+                    value.getValue()
+            ));
+        }
+
+        Set<String> tags = new HashSet<>();
+
+        for (Tag tag : article.getTags()) {
+            tags.add(tag.getTitle());
+        }
+
+        return new ArticleResponse(
+                article.getId(),
+                article.getCampaign().getId(),
+                article.getArticleType().getType(),
+                article.getTitle(),
+                processArticleLinks(article),
+                article.getImgPath(),
+                article.isStatus(),
+                tags,
+                fields
+        );
+    }
+
+    private String processArticleLinks(Article sourceArticle) {
+        Pattern pattern = Pattern.compile("\\[\\[(.*?)\\]\\]");
+        Matcher matcher = pattern.matcher(sourceArticle.getBody());
+
+        // Saml alle titler
+        Set<String> titles = new HashSet<>();
+
+        while (matcher.find()) {
+            titles.add(matcher.group(1).trim().toLowerCase());
+        }
+
+        if (titles.isEmpty()) {
+            return sourceArticle.getBody();
+        }
+
+        // Hent alle artikler i én query
+        List<Article> linkedArticles =
+                articleRepository.findByCampaignIdAndTitleInIgnoreCase(sourceArticle.getCampaign().getId(), titles);
+
+        Map<String, Article> articleMap = new HashMap<>();
+
+        for (Article linkedArticle : linkedArticles) {
+            articleMap.put(
+                    linkedArticle.getTitle().toLowerCase(),
+                    linkedArticle
+            );
+        }
+
+        // Lav erstatningerne
+        matcher.reset();
+
+        StringBuffer result = new StringBuffer();
+
+        while (matcher.find()) {
+            String title = matcher.group(1).trim();
+
+            Article linkedArticle =
+                    articleMap.get(title.toLowerCase());
+
+            String replacement;
+
+            if (linkedArticle != null) {
+                replacement = """
+                        <a href="#/campaign/%d/article/%d">%s</a>
+                        """.formatted(
+                        linkedArticle.getCampaign().getId(),
+                        linkedArticle.getId(),
+                        title
+                );
+            } else {
+                replacement = title;
+            }
+
+            matcher.appendReplacement(
+                    result,
+                    Matcher.quoteReplacement(replacement)
+            );
+        }
+
+        matcher.appendTail(result);
+
+        return result.toString();
     }
 }

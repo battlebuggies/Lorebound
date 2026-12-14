@@ -1,7 +1,5 @@
 const BASE_URL = "http://localhost:8080/";
 
-
-// No need for any credentials or Token since READ functions are allowed for non-login users
 export async function apiGet(url) {
     const response = await fetch(BASE_URL + url);
 
@@ -75,8 +73,6 @@ export async function apiDelete(url) {
 
     return response;
 }
-
-
 // Gets cookie/token
 export function getCsrfToken() {
     const cookie = document.cookie

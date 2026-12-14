@@ -38,7 +38,11 @@ public class AuthRestController {
         context.setAuthentication(authentication);
         SecurityContextHolder.setContext(context);
 
+
+
         HttpSession session = request.getSession(true);
+        request.changeSessionId();
+
         session.setAttribute(
                 HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
                 context

@@ -1,4 +1,3 @@
-
 package org.battlebuggies.lorebound.securityConfig;
 
 import java.util.List;
@@ -12,6 +11,7 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -23,12 +23,10 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
-import org.springframework.security.web.csrf.CsrfToken;
-import org.springframework.security.web.csrf.CsrfTokenRequestHandler;
-import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
-import org.springframework.security.web.csrf.XorCsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.csrf.*;
 import org.springframework.util.StringUtils;
 import org.springframework.web.cors.CorsConfiguration;
 
@@ -59,7 +57,7 @@ public class SecurityConfig {
                     );
 
                     config.setAllowedHeaders(
-                            List.of("Content-Type", "X-XSRF-TOKEN", "X-CSRF-TOKEN")
+                            List.of("Content-Type","Accept", "X-XSRF-TOKEN", "X-CSRF-TOKEN")
                     );
 
                     config.setAllowCredentials(true);
@@ -67,44 +65,25 @@ public class SecurityConfig {
                     return config;
                 }))
                 .csrf(csrf -> csrf
-                        .spa()
+                        .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
                         .ignoringRequestMatchers("/auth/login")
                 )
                 .securityContext(context -> context
                         .securityContextRepository(securityContextRepository)
                 )
+                .logout(logout -> logout
+                        .logoutUrl("/auth/logout")
+                        .logoutSuccessHandler((req, res, auth) -> res.setStatus(HttpServletResponse.SC_OK))
+                        .deleteCookies("JSESSIONID"))
 
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login").permitAll()
-
-                        // Everyone can read campaigns and articles
-                        .requestMatchers(
-                                HttpMethod.GET,
-                                "/campaign",
-                                "/campaign/**",
-                                "/article/**"
-                        ).permitAll()
-
-                        // Logged-in users can manipulate campaigns and articles
-                        .requestMatchers(
-                                HttpMethod.POST,
-                                "/campaign/**",
-                                "/create-article/**"
-                        ).authenticated()
-
-                        .requestMatchers(
-                                HttpMethod.PUT,
-                                "/campaign/**",
-                                "/article/**"
-                        ).authenticated()
-
-                        .requestMatchers(
-                                HttpMethod.DELETE,
-                                "/campaign/**",
-                                "/delete/article/**"
-                        ).authenticated()
-
-                        .anyRequest().permitAll()
+                        .requestMatchers("/auth/login", "/auth/logout").permitAll()
+                        .requestMatchers("/error").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/campaign", "/campaign/**", "/article/**", "/articleLinks/**" ,"/article-types/**").permitAll()
+                        .anyRequest().authenticated()
                 );
 
         return http.build();
@@ -127,6 +106,7 @@ public class SecurityConfig {
 
             return User.withUsername(user.getUsername())
                     .password(user.getPassword())
+                    .authorities(List.of())
                     .build();
         };
     }
