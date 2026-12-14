@@ -12,7 +12,6 @@ export async function getCampaign(params) {
     document.getElementById("content").innerHTML = `
         <a href="#">← Back to campaigns</a>
 
-        <h1>${campaign.title}</h1>
 
         <img src="${campaign.bannerPath || ""}"
              alt="${campaign.title}"

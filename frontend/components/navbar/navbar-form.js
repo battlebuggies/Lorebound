@@ -1,18 +1,24 @@
 import { logout, isLoggedIn } from "../login/login-form.js";
+import {apiGet} from "../../api.js";
 
-export async function navBar(campaignTitle = "") {
+export async function navBar() {
     const loggedIn = await isLoggedIn();
+
+    const hash = window.location.hash;
+    let campaign = null;
+    if (hash.startsWith('#/campaign/')) {
+        const campaign_Id = Number(hash.split('/')[2]);
+        campaign = await apiGet("campaign/"+campaign_Id);
+    }
 
     return `
         <nav class="navbar">
             <a href="#" class="navbar-logo">
                 <img src="./components/logo/LoreBound.png" alt="Lorebound logo">
             </a>
+            
+            ${campaign ?`<h2 class="navbar-campaign-title">${campaign.title}</h2>`  :   '<h2 class="navbar-campaign-title">Campaigns</h2>>'}
 
-            ${campaignTitle
-        ? `<h2 class="navbar-campaign-title">${campaignTitle}</h2>`
-        : '<a href="#/">Campaigns</a>'
-    }
 
             <div class="navbar-actions">
                 ${loggedIn
@@ -49,10 +55,10 @@ async function handleLogout() {
     }
 }
 
-export async function renderNavbar(campaignTitle = "") {
+export async function renderNavbar() {
     const navbarDiv = document.getElementById("navbar");
 
-    navbarDiv.innerHTML = await navBar(campaignTitle);
+    navbarDiv.innerHTML = await navBar();
 
     setupNavbarHandlers();
 }
