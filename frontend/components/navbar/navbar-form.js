@@ -5,6 +5,8 @@ export async function navBar() {
     const loggedIn = await isLoggedIn();
 
     const hash = window.location.hash;
+    let campaign = null;
+    let campaign_Id = null;
     const campaignMatch = hash.match(/^#\/campaign\/(\d+)(?:\/|$)/);
     if (campaignMatch) {
         campaign_Id = Number(campaignMatch[1]);
