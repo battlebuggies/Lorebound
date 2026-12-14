@@ -20,8 +20,6 @@ public class SessionLogController {
 
     @PostMapping("/create-log/{campaign_id}")
     public ResponseEntity<Integer> addSessionLog(@PathVariable("campaign_id") int campaignId, @RequestBody CreateSessionLogRequest request) {
-        System.out.println("SESSION LOG CONTROLLER REACHED");
-        System.out.println("Campaign ID: " + campaignId);
         SessionLog sessionLog = sessionLogService.createSessionLog(
                 campaignId,
                 request.title(),
