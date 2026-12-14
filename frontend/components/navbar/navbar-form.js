@@ -17,7 +17,7 @@ export async function navBar() {
                 <img src="./components/logo/LoreBound.png" alt="Lorebound logo">
             </a>
             
-            ${campaign ?`<h2 class="navbar-campaign-title"><a href="#/campaign/${campaign_Id}">${campaign.title}</a></h2>`  :   '<h2 class="navbar-campaign-title">Campaigns</h2>>'}
+            ${campaign ? `<h2 class="navbar-campaign-title"><a href="#/campaign/${campaign_Id}">${campaign.title}</a></h2>` : '<h2 class="navbar-campaign-title">Campaigns</h2>'}
 
 
             <div class="navbar-actions">
