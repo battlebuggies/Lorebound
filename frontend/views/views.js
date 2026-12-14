@@ -14,4 +14,4 @@ export {
 }
     from "../components/login/login-form.js"
 
-export { renderNavbar } from "../components/navbar/navBar-form.js"
+export { renderNavbar } from "../components/navbar/navbar-form.js"
