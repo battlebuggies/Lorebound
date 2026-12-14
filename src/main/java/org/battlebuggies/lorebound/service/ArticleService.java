@@ -267,6 +267,10 @@ public class ArticleService {
             titles.add(matcher.group(1).trim().toLowerCase());
         }
 
+        if (titles.isEmpty()) {
+            return sourceArticle.getBody();
+        }
+
         // Hent alle artikler i én query
         List<Article> linkedArticles =
                 articleRepository.findByCampaignIdAndTitleInIgnoreCase(sourceArticle.getCampaign().getId(), titles);
