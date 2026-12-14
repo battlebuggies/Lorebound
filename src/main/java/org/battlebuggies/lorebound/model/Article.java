@@ -26,16 +26,21 @@ public class Article {
     )
     private Set<Tag> tags;
 
+    @Lob
     private String body;
+
     private String imgPath;
-    private boolean status;
+    // Published or not
+    private boolean status = false;
 
     @ManyToOne
     @JoinColumn(name = "article_type_id")
     private ArticleType articleType;
 
 
-    @OneToMany(mappedBy = "article")
+    @OneToMany(mappedBy = "article",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
     private List<FieldValue> fields;
 
 
@@ -106,7 +111,7 @@ public class Article {
         this.status = status;
     }
 
-    public ArticleType getType() {
+    public ArticleType getArticleType() {
         return articleType;
     }
 

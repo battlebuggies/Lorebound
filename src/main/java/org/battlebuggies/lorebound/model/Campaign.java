@@ -15,14 +15,32 @@ public class Campaign {
     @Column(nullable = false)
     private String title;
 
+    @Lob
     private String description;
+
     private String bannerPath;
 
-    @OneToMany(mappedBy = "campaign")
+    @OneToMany(mappedBy = "campaign",
+    cascade = CascadeType.ALL,
+    orphanRemoval = true)
     private Set<Article> articles;
+
+    @OneToMany(mappedBy = "campaign",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    private Set<SessionLog> sessionLogs;
 
     public Campaign(int id, String title, String description, String bannerPath) {
         this.id = id;
+        this.title = title;
+        this.description = description;
+        this.bannerPath = bannerPath;
+    }
+
+    /**
+     * Need a constructor without id for create method
+     */
+    public Campaign(String title, String description, String bannerPath) {
         this.title = title;
         this.description = description;
         this.bannerPath = bannerPath;

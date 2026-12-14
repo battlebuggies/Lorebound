@@ -16,8 +16,18 @@ public class Tag {
 
     private String title;
 
+    public Tag(int id, Set<Article> articles, String title) {
+        this.id = id;
+        this.articles = articles;
+        this.title = title;
+    }
+
     public Tag(){
 
+    }
+
+    public Tag(String title) {
+        this.title = title;
     }
 
     public int getId() {

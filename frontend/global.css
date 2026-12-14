@@ -1,0 +1,255 @@
+/* =========================================================
+   Lorebound – global styles
+   Colours are the same ones used in landing-page.css and
+   article-view.css, collected here as variables so new CSS
+   can use var(--lb-...) instead of repeating hex codes.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap");
+
+:root {
+    --lb-bg: #14110f;            /* page background */
+    --lb-surface: #1f1b18;       /* cards, panels, forms */
+    --lb-surface-2: #2a231c;     /* tags, inner boxes */
+    --lb-border: #4f3a20;
+    --lb-border-soft: #3a2e1f;
+
+    --lb-text: #e8dcc0;
+    --lb-heading: #f4e7c1;       /* cream */
+    --lb-muted: #b9a77f;
+    --lb-gold: #c89b3c;
+
+    --lb-brown: #8b5e34;         /* main buttons */
+    --lb-brown-hover: #a67542;
+    --lb-danger: #a8443a;
+    --lb-danger-hover: #e0786c;
+
+    --lb-font-heading: "Cinzel", Georgia, "Times New Roman", serif;
+    --lb-font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    --lb-radius: 14px;
+    --lb-radius-sm: 8px;
+    --lb-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;          /* dark scrollbars and form controls */
+}
+
+/* ---------- Page ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--lb-bg);
+    color: var(--lb-text);
+    font-family: var(--lb-font-body);
+    line-height: 1.6;
+    accent-color: var(--lb-gold);  /* checkboxes and selects */
+}
+
+/* Every page is rendered into #content */
+#content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ---------- Text ---------- */
+
+h1,
+h2,
+h3,
+legend {
+    font-family: var(--lb-font-heading);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+:where(h1) {
+    margin: 0 0 20px;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    color: var(--lb-heading);
+}
+
+:where(h2, h3) {
+    color: var(--lb-heading);
+}
+
+/* :where() keeps these at zero specificity, so a class like
+   .landing-create-btn or .article-edit-btn always wins */
+:where(a) {
+    color: var(--lb-gold);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+:where(a:hover) {
+    color: var(--lb-heading);
+}
+
+::selection {
+    background: var(--lb-gold);
+    color: var(--lb-bg);
+}
+
+:focus-visible {
+    outline: 2px solid var(--lb-gold);
+    outline-offset: 2px;
+}
+
+/* ---------- Form fields (forms and the filter panel) ---------- */
+
+:where(button) {
+    font: inherit;
+    cursor: pointer;
+}
+
+:where(
+    input[type="text"],
+    input[type="url"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    input[type="number"],
+    textarea,
+    select
+) {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--lb-border);
+    border-radius: var(--lb-radius-sm);
+    background: var(--lb-bg);
+    color: var(--lb-text);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+:where(input, textarea, select):focus {
+    outline: none;
+    border-color: var(--lb-gold);
+    box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.25);
+}
+
+::placeholder {
+    color: var(--lb-muted);
+    opacity: 0.6;
+}
+
+fieldset {
+    margin: 0;
+    padding: 10px 14px 12px;
+    border: 1px solid var(--lb-border-soft);
+    border-radius: var(--lb-radius-sm);
+}
+
+legend {
+    padding: 0 6px;
+    color: var(--lb-gold);
+    font-size: 0.95rem;
+}
+
+/* ---------- Campaign page ---------- */
+
+/* Back link on the left, Edit Campaign on the right (same as the article page) */
+.campaign-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.campaign-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--lb-gold);
+    font-weight: bold;
+}
+
+.campaign-back:hover {
+    color: var(--lb-heading);
+}
+/* The banner: same width as the page, fixed height, picture cropped to fit */
+.campaign-detail-banner {
+    display: block;
+    width: 100%;
+    height: clamp(200px, 30vw, 380px);
+    margin-bottom: 24px;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid var(--lb-border);
+    border-radius: var(--lb-radius);
+    background: var(--lb-surface);
+    box-shadow: var(--lb-shadow);
+}
+
+/* No banner URL: hide the image instead of showing a broken icon */
+.campaign-detail-banner[src=""] {
+    display: none;
+}
+
+/* Campaign description */
+.campaign-detail-banner + p {
+    max-width: 75ch;
+    margin: 0 0 20px;
+    font-size: 1.1rem;
+    line-height: 1.75;
+    white-space: pre-line;  /* keep line breaks from the textarea */
+}
+
+/* "Edit Campaign" looks like the other brown buttons */
+.campaign-edit-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: var(--lb-radius-sm);
+    background-color: var(--lb-brown);
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.campaign-edit-btn:hover {
+    background-color: var(--lb-brown-hover);
+    color: white;
+}
+
+/* ---------- Action bar (create article buttons) ---------- */
+
+.action-bar-item {
+    border: 2px solid var(--lb-border);
+    background: var(--lb-surface);
+    color: var(--lb-heading);
+    transition: transform 0.2s ease, border-color 0.2s, box-shadow 0.2s;
+}
+
+.action-bar-item:hover {
+    border-color: var(--lb-gold);
+    box-shadow: var(--lb-shadow);
+}
+
+/* The icons are black SVG files loaded as <img>,
+   so this filter turns them cream to show on the dark background */
+.action-bar-img {
+    width: 56px;
+    height: 56px;
+    filter: invert(94%) sepia(12%) saturate(560%) hue-rotate(335deg) brightness(102%);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+    #content {
+        padding: 20px 14px 48px;
+    }
+}

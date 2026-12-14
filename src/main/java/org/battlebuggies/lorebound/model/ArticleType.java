@@ -24,4 +24,47 @@ public class ArticleType {
             inverseJoinColumns = @JoinColumn(name = "field_id")
     )
     private Set<TemplateField> fields;
+
+    public ArticleType(int id, String type, List<Article> articles, Set<TemplateField> fields) {
+        this.id = id;
+        this.type = type;
+        this.articles = articles;
+        this.fields = fields;
+    }
+
+    public ArticleType() {}
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public List<Article> getArticles() {
+        return articles;
+    }
+
+    public void setArticles(List<Article> articles) {
+        this.articles = articles;
+    }
+
+    public Set<TemplateField> getFields() {
+        return fields;
+    }
+
+    public void setFields(Set<TemplateField> fields) {
+        this.fields = fields;
+    }
 }
+
+
