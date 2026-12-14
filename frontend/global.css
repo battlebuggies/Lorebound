@@ -157,24 +157,29 @@ legend {
     font-size: 0.95rem;
 }
 
-/* ---------- Campaign page ----------
-   campaign-view.js has no classes on the back and edit links,
-   so they are picked by their href. If you give them classes
-   later, swap the selectors for those. */
+/* ---------- Campaign page ---------- */
 
-#content > a[href="#"] {
+/* Back link on the left, Edit Campaign on the right (same as the article page) */
+.campaign-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.campaign-back {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-bottom: 8px;
     color: var(--lb-gold);
     font-weight: bold;
 }
 
-#content > a[href="#"]:hover {
+.campaign-back:hover {
     color: var(--lb-heading);
 }
-
 /* The banner: same width as the page, fixed height, picture cropped to fit */
 .campaign-detail-banner {
     display: block;
@@ -204,7 +209,7 @@ legend {
 }
 
 /* "Edit Campaign" looks like the other brown buttons */
-#content > a[href$="/edit"] {
+.campaign-edit-btn {
     display: inline-block;
     padding: 12px 20px;
     border-radius: var(--lb-radius-sm);
@@ -214,7 +219,7 @@ legend {
     transition: background-color 0.2s;
 }
 
-#content > a[href$="/edit"]:hover {
+.campaign-edit-btn:hover {
     background-color: var(--lb-brown-hover);
     color: white;
 }
