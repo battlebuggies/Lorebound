@@ -36,6 +36,10 @@ async function handleRoute() {
 
         await route.view(params);
 
+        if (route.afterRender) {
+            route.afterRender();
+        }
+
     } catch (err) {
 
         if (
