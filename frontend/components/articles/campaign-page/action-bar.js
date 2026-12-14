@@ -10,12 +10,13 @@ export function getActionBarItems(campaignId) {
     //HardCoded list of Articles:
     const articles = new Map();
     articles.set("Item", "./components/articles/icons/swords.svg");
-    articles.set("Organization", "./components/articles/icons/org.svg");
-    articles.set("Religion", "./components/articles/icons/church.svg");
+    articles.set("NPC", "./components/articles/icons/npc.svg");
+    articles.set("Location", "./components/articles/icons/location.svg");
     articles.set("Monster", "./components/articles/icons/skull.svg");
+    articles.set("Hero", "./components/articles/icons/hero.svg");
 
     //TODO: Make this fetch from Database
-    const articlesFromDatabase = ["Item", "Organization", "Religion", "Monster"];
+    const articlesFromDatabase = ["Item", "Hero", "NPC", "Monster","Location"];
 
     articlesFromDatabase.forEach((articleElement)=>{
         let imageElement = document.createElement("img");
