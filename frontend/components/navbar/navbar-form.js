@@ -5,11 +5,10 @@ export async function navBar() {
     const loggedIn = await isLoggedIn();
 
     const hash = window.location.hash;
-    let campaign = null;
-    let campaign_Id = null;
-    if (hash.startsWith('#/campaign/')) {
-        campaign_Id = Number(hash.split('/')[2]);
-        campaign = await apiGet("campaign/"+campaign_Id);
+    const campaignMatch = hash.match(/^#\/campaign\/(\d+)(?:\/|$)/);
+    if (campaignMatch) {
+        campaign_Id = Number(campaignMatch[1]);
+        campaign = await apiGet("campaign/" + campaign_Id);
     }
 
     return `
