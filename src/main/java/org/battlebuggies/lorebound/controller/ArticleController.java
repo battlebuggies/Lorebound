@@ -34,6 +34,12 @@ public class ArticleController {
         return ResponseEntity.ok(article);
     }
 
+    @GetMapping("/articleLinks/{id}")
+    public ResponseEntity<ArticleResponse> getArticleWithLinks(@PathVariable int id) {
+        ArticleResponse article = articleService.getArticleWithLinks(id);
+        return ResponseEntity.ok(article);
+    }
+
     @PutMapping("/article/{id}")
     public ResponseEntity<Void> updateArticle(@PathVariable int id, @RequestBody ArticleEdit request) {
         articleService.updateArticle(id, request);
