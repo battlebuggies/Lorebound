@@ -33,8 +33,8 @@ public class SessionLogService {
         return sessionLogRepository.save(sessionLog);
     }
 
-    public List<SessionLog> getAllSessionLogsFromCampaignId(int campaingId) {
-        return sessionLogRepository.findByCampaignId(campaingId);
+    public List<SessionLog> getAllSessionLogsFromCampaignId(int campaignId) {
+        return sessionLogRepository.findByCampaignId(campaignId);
     }
 
     public SessionLog updateSessionLog(int logId, String title, String body) {
