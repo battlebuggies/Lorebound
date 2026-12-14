@@ -52,7 +52,7 @@ class SecurityConfigTest {
                                 }
                                 """)
                         .with(csrf()))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -74,6 +74,7 @@ class SecurityConfigTest {
     @Test
     void createCampaign_Requires_CSRFTOKEN() throws Exception {
         mockMvc.perform(post("/campaign")
+                        .with(user("admin"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -113,7 +114,7 @@ class SecurityConfigTest {
     void cantDeleteCampaign_WhenNot_LoggedIn() throws Exception {
         mockMvc.perform(delete("/campaign/delete/1")
                         .with(csrf()))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -149,7 +150,7 @@ class SecurityConfigTest {
                         }
                         """)
                         .with(csrf()))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -186,6 +187,7 @@ class SecurityConfigTest {
     @Test
     void createArticle_Requires_CSRFTOKEN() throws Exception {
         mockMvc.perform(post("/create-article")
+                        .with(user("admin"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {
@@ -257,6 +259,12 @@ class SecurityConfigTest {
     void cantDeleteArticle_WhenNot_LoggedIn() throws Exception {
         mockMvc.perform(delete("/delete/article/1")
                         .with(csrf()))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void unknownEndpoint_WhenNot_LoggedIn_isUnauthorized() throws Exception {
+        mockMvc.perform(get("/some-new-endpoint"))
+                .andExpect(status().isUnauthorized());
     }
 }
