@@ -6,8 +6,9 @@ export async function navBar() {
 
     const hash = window.location.hash;
     let campaign = null;
+    let campaign_Id = null;
     if (hash.startsWith('#/campaign/')) {
-        const campaign_Id = Number(hash.split('/')[2]);
+        campaign_Id = Number(hash.split('/')[2]);
         campaign = await apiGet("campaign/"+campaign_Id);
     }
 
@@ -17,7 +18,7 @@ export async function navBar() {
                 <img src="./components/logo/LoreBound.png" alt="Lorebound logo">
             </a>
             
-            ${campaign ?`<h2 class="navbar-campaign-title">${campaign.title}</h2>`  :   '<h2 class="navbar-campaign-title">Campaigns</h2>>'}
+            ${campaign ?`<h2 class="navbar-campaign-title"><a href="#/campaign/${campaign_Id}">${campaign.title}</a></h2>`  :   '<h2 class="navbar-campaign-title">Campaigns</h2>>'}
 
 
             <div class="navbar-actions">
