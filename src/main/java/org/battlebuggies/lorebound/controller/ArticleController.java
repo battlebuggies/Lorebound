@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:63342")
 public class ArticleController {
 
     private final ArticleService articleService;
@@ -32,6 +31,12 @@ public class ArticleController {
     @GetMapping("/article/{id}")
     public ResponseEntity<ArticleResponse> getArticle(@PathVariable int id) {
         ArticleResponse article = articleService.getArticle(id);
+        return ResponseEntity.ok(article);
+    }
+
+    @GetMapping("/articleLinks/{id}")
+    public ResponseEntity<ArticleResponse> getArticleWithLinks(@PathVariable int id) {
+        ArticleResponse article = articleService.getArticleWithLinks(id);
         return ResponseEntity.ok(article);
     }
 

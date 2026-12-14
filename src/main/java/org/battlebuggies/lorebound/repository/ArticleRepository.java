@@ -8,6 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import java.util.Collection;
 import java.util.List;
 
 public interface ArticleRepository extends JpaRepository<Article, Integer> {
@@ -27,4 +28,15 @@ public interface ArticleRepository extends JpaRepository<Article, Integer> {
 
     @Query("select distinct t from Article a join a.tags t where a.campaign.id = :campaignId")
     List<Tag> findTagsInCampaign(int campaignId);
+
+    @Query("""
+    SELECT a
+    FROM Article a
+    WHERE a.campaign.id = :campaignId
+    AND LOWER(a.title) IN :titles
+    """)
+    List<Article> findByCampaignIdAndTitleInIgnoreCase(
+            int campaignId,
+            Collection<String> titles
+    );
 }

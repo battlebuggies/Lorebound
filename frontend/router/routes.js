@@ -40,5 +40,12 @@ export const routes = [
         pattern: /^#\/campaign\/(\d+)\/article\/(\d+)\/edit$/,
         view: Views.renderEditArticle,
         params: ["campaignId", "articleId"]
-    }
+    },
+
+
+    {
+        pattern: /^#\/login$/,
+        view: Views.getLoginForm,
+        afterRender: Views.renderLoginForm
+    },
 ];

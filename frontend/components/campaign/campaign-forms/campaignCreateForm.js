@@ -1,5 +1,6 @@
 import {apiPost} from "../../../api.js";
 
+
 function getCreateCampaignForm() {
     return `
         <div class="lb-form-page">

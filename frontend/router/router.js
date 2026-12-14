@@ -1,5 +1,6 @@
-import { findRoute } from "./routeMatcher.js";
-import { HttpError } from "../errors/error.js";
+import {findRoute} from "./routeMatcher.js";
+import {HttpError} from "../errors/error.js";
+import {renderNavbar} from "../components/navbar/navbar-form.js";
 
 const appDiv = document.getElementById("content");
 
@@ -34,7 +35,15 @@ async function handleRoute() {
 
     try {
 
+
         await route.view(params);
+
+        if (route.afterRender) {
+            route.afterRender();
+        }
+
+        await renderNavbar();
+
 
     } catch (err) {
 
@@ -52,6 +61,7 @@ async function handleRoute() {
         appDiv.innerHTML =
             "<p>Something went wrong.</p>";
     }
+
 }
 
 function setupHashRouting() {
@@ -61,5 +71,5 @@ function setupHashRouting() {
 
 export {
     setupHashRouting,
-    handleRoute
+    handleRoute,
 };

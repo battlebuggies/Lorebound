@@ -7,3 +7,11 @@ export {getArticle} from './../components/articles/campaign-page/article-view.js
 export {renderCreateArticleForm} from './../components/articles/forms/creation-form.js'
 
 export {renderEditArticle} from './../components/articles/forms/edit-article-form.js'
+
+export {
+    getLoginForm,
+    renderLoginForm,
+}
+    from "../components/login/login-form.js"
+
+export { renderNavbar } from "../components/navbar/navbar-form.js"

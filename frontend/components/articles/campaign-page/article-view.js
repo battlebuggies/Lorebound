@@ -1,11 +1,17 @@
 import {apiGet} from "../../../api.js";
+import {isLoggedIn} from "../../login/login-form.js";
 
 export async function getArticle(params) {
-    const campaignId = params.get("campaignId");
-    const articleId = params.get("articleId");
+    const campaignId = params.get("campaignId")
+    const articleId = params.get("articleId")
+    const loggedIn = await isLoggedIn();
 
-    const article = await apiGet(`article/${articleId}`);
+    if (!articleId) {
+        alert("No article ID provided.");
+        return;
+    }
 
+    let article = await apiGet(`articleLinks/${articleId}`);
     document.getElementById("content").innerHTML = `
         <div class="article-view">
 
@@ -38,6 +44,21 @@ function createPanel(article) {
         return "";
     }
 
+           ${article.fields.map(field => `
+                <p>${field.title}: ${field.value}</p>
+            `).join("")}
+
+            <h3>Tags</h3>
+
+            ${article.tags.map(tag => `
+                <span class="article-tag">${tag}</span>
+            `).join("")}
+        </div>
+        
+         ${loggedIn ? `
+        <a href="#/campaign/${campaignId}/article/${articleId}/edit">Edit Article</a>
+    ` :  ""}
+`
     return `
         <aside class="article-panel">
             ${article.imgPath

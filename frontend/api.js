@@ -11,11 +11,14 @@ export async function apiGet(url) {
     return response.json();
 }
 
+// implemented function, so you need to be logged in to access this
 export async function apiPost(url, body) {
     const response = await fetch(BASE_URL + url, {
         method: "POST",
+        credentials: "include",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "X-XSRF-TOKEN": getCsrfToken()
         },
         body: JSON.stringify(body)
     });
@@ -25,14 +28,23 @@ export async function apiPost(url, body) {
         throw new Error(errorMessage);
     }
 
-    return response.json();
+    //Login returns a text while campaign return a json, so a check is added here
+    const contentType = response.headers.get("content-type") || "";
+
+    if (contentType.includes("application/json")) {
+        return response.json();
+    }
+
+    return response.text();
 }
 
 export async function apiPut(url, body) {
     const response = await fetch(BASE_URL + url, {
         method: "PUT",
+        credentials: "include",
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "X-XSRF-TOKEN" : getCsrfToken()
         },
         body: JSON.stringify(body)
     });
@@ -47,7 +59,11 @@ export async function apiPut(url, body) {
 
 export async function apiDelete(url) {
     const response = await fetch(BASE_URL + url, {
-        method: "DELETE"
+        method: "DELETE",
+        credentials: "include",
+        headers: {
+            "X-XSRF-TOKEN" : getCsrfToken()
+        }
     });
 
     if (!response.ok) {
@@ -56,4 +72,14 @@ export async function apiDelete(url) {
     }
 
     return response;
+}
+// Gets cookie/token
+export function getCsrfToken() {
+    const cookie = document.cookie
+        .split("; ")
+        .find(row => row.startsWith("XSRF-TOKEN="));
+
+    return cookie
+        ? decodeURIComponent(cookie.substring("XSRF-TOKEN=".length))
+        : null;
 }
