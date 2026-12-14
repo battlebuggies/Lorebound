@@ -1,7 +1,9 @@
 const BASE_URL = "http://localhost:8080/";
 
 export async function apiGet(url) {
-    const response = await fetch(BASE_URL + url);
+    const response = await fetch(BASE_URL + url, {
+        credentials: "include"
+    });
 
     if (!response.ok) {
         const errorMessage = await response.text();
@@ -10,7 +12,6 @@ export async function apiGet(url) {
 
     return response.json();
 }
-
 // implemented function, so you need to be logged in to access this
 export async function apiPost(url, body) {
     const response = await fetch(BASE_URL + url, {

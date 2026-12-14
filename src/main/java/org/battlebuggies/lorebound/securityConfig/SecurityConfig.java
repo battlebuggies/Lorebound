@@ -82,7 +82,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/login", "/auth/logout").permitAll()
                         .requestMatchers("/error").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/campaign", "/campaign/**", "/article/**", "/articleLinks/**" ,"/article-types/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/campaign", "/campaign/**", "/article/**", "/articleLinks/**" ,"/article-types/**", "/logs/**").permitAll()
                         .anyRequest().authenticated()
                 );
 

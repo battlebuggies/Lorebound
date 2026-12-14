@@ -1,5 +1,6 @@
 import * as Views from "../views/views.js";
 
+
 export const routes = [
 
     {
@@ -40,6 +41,13 @@ export const routes = [
         pattern: /^#\/campaign\/(\d+)\/article\/(\d+)\/edit$/,
         view: Views.renderEditArticle,
         params: ["campaignId", "articleId"]
+    },
+
+
+    {
+        pattern: /^#\/log$/,
+        view: Views.getCreateSessionLogForm,
+        afterRender: Views.setupSessionLogForm
     },
 
 
