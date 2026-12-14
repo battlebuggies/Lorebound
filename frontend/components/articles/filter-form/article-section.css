@@ -5,10 +5,12 @@
     gap: 24px;
     align-items: flex-start;
     max-width: 1200px;
-    margin: 24px auto;
+    margin: 32px auto;
     padding: 24px;
-    border: 2px solid #999;
-    border-radius: 12px;
+    border: 2px solid var(--lb-border);
+    border-radius: var(--lb-radius);
+    background: var(--lb-surface);
+    box-shadow: var(--lb-shadow);
 }
 
 /* Inner box 1: the article cards */
@@ -17,8 +19,9 @@
     min-width: 0;
     min-height: 200px;
     padding: 16px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    border: 1px solid var(--lb-border-soft);
+    border-radius: var(--lb-radius-sm);
+    background: var(--lb-bg);
 }
 
 /* Inner box 2: the filters */
@@ -26,17 +29,48 @@
     box-sizing: border-box;
     width: 260px;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     padding: 16px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    border: 1px solid var(--lb-border-soft);
+    border-radius: var(--lb-radius-sm);
+    background: var(--lb-bg);
 }
 
-.filter-panel fieldset {
-    margin-top: 12px;
+.filter-panel h3 {
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--lb-border-soft);
 }
 
-.filter-panel fieldset label {
-    display: block;
+/* "Type" label with the dropdown under it */
+.filter-panel > label:has(select) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--lb-muted);
+    font-size: 0.9rem;
+}
+
+.filter-panel select {
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+.filter-panel fieldset label,
+.filter-panel > label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    cursor: pointer;
+}
+
+.filter-panel input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
 }
 
 /* Cards: tall and slim */
@@ -50,15 +84,19 @@
     display: flex;
     flex-direction: column;
     padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background: #fff;
-    color: inherit;
+    border: 2px solid var(--lb-border);
+    border-radius: 12px;
+    background: var(--lb-surface);
+    color: var(--lb-text);
     text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s, box-shadow 0.2s;
 }
 
 .article-card:hover {
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+    border-color: var(--lb-gold);
+    box-shadow: var(--lb-shadow);
+    color: var(--lb-text);
 }
 
 /* The image box has a fixed shape, so every card stays the same size.
@@ -69,25 +107,29 @@
     aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: center top;
-    border-radius: 6px;
-    background: #eee;
+    border-radius: 8px;
+    background: var(--lb-border-soft);
 }
 
 .article-card-content {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     padding: 12px 4px 4px;
 }
 
 .article-card-content h3 {
     margin: 0;
     font-size: 1.05rem;
+    color: var(--lb-heading);
 }
 
-.article-type {
-    color: #555;
+/* .article-type is the gold pill from article-view.css; smaller on the cards */
+.article-card .article-type {
+    align-self: flex-start;
+    padding: 2px 10px;
+    font-size: 0.75rem;
 }
 
 .tags {
@@ -99,10 +141,12 @@
 }
 
 .tags span {
-    background: #eee;
-    border-radius: 4px;
-    padding: 3px 8px;
-    font-size: 0.8rem;
+    padding: 3px 10px;
+    border: 1px solid var(--lb-border);
+    border-radius: 999px;
+    background: var(--lb-surface-2);
+    color: var(--lb-heading);
+    font-size: 0.75rem;
 }
 
 /* Narrow screens: filters on top, cards below */
@@ -121,7 +165,7 @@
 .article-empty,
 .filter-empty {
     margin: 0;
-    color: #666;
+    color: var(--lb-muted);
 }
 
 /* Page buttons under the cards */
@@ -131,6 +175,7 @@
     justify-content: center;
     gap: 16px;
     margin-top: 24px;
+    color: var(--lb-muted);
 }
 
 .pagination:empty {
@@ -138,18 +183,20 @@
 }
 
 .pagination button {
-    width: 36px;
-    height: 36px;
-    border: 1px solid #ccc;
+    width: 38px;
+    height: 38px;
+    border: 2px solid var(--lb-border);
     border-radius: 50%;
-    background: #fff;
+    background: var(--lb-surface);
+    color: var(--lb-heading);
     font-size: 1.2rem;
     line-height: 1;
     cursor: pointer;
+    transition: border-color 0.2s;
 }
 
 .pagination button:hover:not(:disabled) {
-    border-color: #999;
+    border-color: var(--lb-gold);
 }
 
 .pagination button:disabled {

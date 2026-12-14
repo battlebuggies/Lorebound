@@ -1,0 +1,178 @@
+/* Article page. All colours and radii come from the --lb-* variables in global.css,
+   so changing the theme there changes this page too. */
+
+.article-view {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 16px 56px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--lb-text);
+}
+
+/* Back link and Edit button */
+.article-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.article-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--lb-gold);
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.article-back:hover {
+    color: var(--lb-heading);
+}
+
+.article-edit-btn {
+    background-color: var(--lb-brown);
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--lb-radius-sm);
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.article-edit-btn:hover {
+    background-color: var(--lb-brown-hover);
+}
+
+/* Title and type */
+.article-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--lb-border);
+}
+
+.article-header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    color: var(--lb-heading);
+}
+
+.article-type {
+    padding: 4px 12px;
+    border: 1px solid var(--lb-gold);
+    border-radius: 999px;
+    color: var(--lb-gold);
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+/* Side panel on the right, body on the left.
+   row-reverse puts the panel (first in the HTML) on the right.
+   On a phone the row wraps, and the panel (picture first) ends up on top. */
+.article-layout {
+    display: flex;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.article-panel {
+    flex: 1 1 300px;
+    max-width: 340px;
+    margin-inline: auto;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: var(--lb-radius);
+    border: 2px solid var(--lb-border);
+    background: var(--lb-surface);
+}
+
+.article-picture {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    background: var(--lb-border-soft);
+}
+
+.article-picture:not(:last-child) {
+    border-bottom: 2px solid var(--lb-border);
+}
+
+.article-facts {
+    margin: 0;
+    padding: 8px 20px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-fact {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--lb-border-soft);
+}
+
+.article-fact dt {
+    color: var(--lb-muted);
+    font-size: 0.875rem;
+}
+
+.article-fact dd {
+    margin: 0;
+    color: var(--lb-heading);
+    font-weight: bold;
+    text-align: right;
+}
+
+.article-fact-tags {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.article-fact-tags dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    text-align: left;
+}
+
+.article-tag {
+    padding: 4px 12px;
+    border: 1px solid var(--lb-border);
+    border-radius: 999px;
+    background: var(--lb-surface-2);
+    color: var(--lb-heading);
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.article-body {
+    flex: 1 1 420px;
+    min-width: 0;
+    max-width: 700px;
+    box-sizing: border-box;
+    padding: 28px;
+    border-radius: var(--lb-radius);
+    border: 2px solid var(--lb-border);
+    background: var(--lb-surface);
+    font-size: 1.125rem;
+    line-height: 1.75;
+    white-space: pre-line;
+}

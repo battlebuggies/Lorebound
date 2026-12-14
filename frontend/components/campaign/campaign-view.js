@@ -10,18 +10,18 @@ export async function getCampaign(params) {
     const loggedIn = await isLoggedIn();
 
     document.getElementById("content").innerHTML = `
-        <a href="#">← Back to campaigns</a>
-
+        <div class="campaign-top-bar">
+            <a class="campaign-back" href="#">← Back to campaigns</a>
+            ${loggedIn ? `
+                <a class="campaign-edit-btn" href="#/campaign/${campaignId}/edit">Edit Campaign</a>
+            ` : ""}
+        </div>
 
         <img src="${campaign.bannerPath || ""}"
              alt="${campaign.title}"
              class="campaign-detail-banner">
 
         <p>${campaign.description || "No description available."}</p>
-
-        ${loggedIn ? `
-            <a href="#/campaign/${campaignId}/edit">Edit Campaign</a>
-        ` : ""}
 
         <section id="campaign-articles"></section>
     `;

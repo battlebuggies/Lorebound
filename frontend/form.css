@@ -1,0 +1,168 @@
+/* =========================================================
+   Lorebound – forms
+   Used by: create/edit campaign, create/edit article
+   Markup: .lb-form-page > form.lb-form > .lb-form-group ... .lb-form-actions
+   ========================================================= */
+
+.lb-form-page {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 32px;
+}
+
+.lb-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 680px;
+    padding: 32px;
+    border: 2px solid var(--lb-border);
+    border-radius: var(--lb-radius);
+    background: var(--lb-surface);
+    box-shadow: var(--lb-shadow);
+}
+
+.lb-form h1 {
+    margin: 0 0 4px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--lb-border);
+    font-size: 2rem;
+    text-align: center;
+}
+
+/* One label + field.
+   .form is the class edit-article-form.js gives the template fields it adds */
+.lb-form-group,
+.lb-form .form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lb-form label {
+    color: var(--lb-heading);
+    font-weight: 600;
+}
+
+.lb-form small {
+    color: var(--lb-muted);
+    font-size: 0.85rem;
+}
+
+.lb-form textarea {
+    min-height: 140px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+/* Template fields on the edit form are added into this box */
+#article-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#article-fields:empty {
+    display: none;
+}
+
+/* Checkbox with its label on the same line */
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.form-checkbox label {
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* ---------- Buttons at the bottom ---------- */
+
+.lb-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--lb-border-soft);
+}
+
+.lb-form-actions button,
+.lb-form-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 2px solid transparent;
+    border-radius: var(--lb-radius-sm);
+    font-weight: bold;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* Save / Create */
+.lb-form-actions button[type="submit"] {
+    background-color: var(--lb-brown);
+    color: white;
+}
+
+.lb-form-actions button[type="submit"]:hover {
+    background-color: var(--lb-brown-hover);
+}
+
+/* Cancel */
+.lb-form-actions a {
+    border-color: var(--lb-border);
+    color: var(--lb-text);
+}
+
+.lb-form-actions a:hover {
+    border-color: var(--lb-gold);
+    color: var(--lb-heading);
+}
+
+/* Delete: red outline, pushed to the right */
+#delete-campaign-btn,
+#article-edit-form-delete-btn {
+    margin-left: auto;
+    border-color: var(--lb-danger);
+    background: transparent;
+    color: var(--lb-danger-hover);
+}
+
+#delete-campaign-btn:hover,
+#article-edit-form-delete-btn:hover {
+    background-color: var(--lb-danger);
+    color: white;
+}
+
+@media (max-width: 640px) {
+    .lb-form {
+        padding: 20px;
+    }
+
+    .lb-form h1 {
+        font-size: 1.6rem;
+    }
+
+    /* Full-width buttons on a phone */
+    .lb-form-actions button,
+    .lb-form-actions a {
+        flex: 1 1 100%;
+    }
+
+    #delete-campaign-btn,
+    #article-edit-form-delete-btn {
+        margin-left: 0;
+    }
+}

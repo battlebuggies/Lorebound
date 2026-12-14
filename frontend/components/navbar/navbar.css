@@ -1,53 +1,83 @@
+/* Navbar: logo left, campaign title centered, log in/out right.
+   The background is the same dark grey as the logo's square, so the logo blends in. */
+
 .navbar {
+    position: relative;
+    box-sizing: border-box;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 40px;
-    background-color: #222;
+    gap: 16px;
+    min-height: 76px;
+    padding: 12px 40px;
+    background-color: #1a1919;
+    border-bottom: 2px solid var(--lb-border);
 }
 
 .navbar-logo {
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
-    text-decoration: none;
+    display: block;
+    flex-shrink: 0;
 }
 
-.navbar-links {
-    display: flex;
-    gap: 25px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+.navbar-logo img {
+    display: block;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
 }
 
-.navbar-links a {
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-}
-
-.navbar-links a:hover {
-    color: #c9a66b;
-}
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-    padding: 15px 40px;
-}
-
+/* Campaign title (or "Campaigns"), centered in the bar */
 .navbar-campaign-title {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
+    max-width: 60%;
     margin: 0;
-    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 1.5rem;
+    color: var(--lb-heading);
 }
-.navbar-logo img {
-    height: 50px;
-    width: auto;
-    object-fit: contain;
-    display: block;
+
+.navbar-campaign-title a {
+    color: var(--lb-heading);
+    text-decoration: none;
+}
+
+.navbar-campaign-title a:hover {
+    color: var(--lb-gold);
+}
+
+/* Log in / Log out */
+.navbar-actions {
+    flex-shrink: 0;
+}
+
+.navbar-actions button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--lb-gold);
+    border-radius: var(--lb-radius-sm);
+    background: transparent;
+    color: var(--lb-gold);
+    font-size: 0.95rem;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar-actions button:hover {
+    background-color: var(--lb-gold);
+    color: var(--lb-bg);
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        padding: 10px 16px;
+    }
+
+    .navbar-campaign-title {
+        max-width: 50%;
+        font-size: 1.1rem;
+    }
 }

@@ -24,7 +24,7 @@ import java.util.regex.Pattern;
 @Service
 public class ArticleService {
     // FOR PAGINATION
-    public static final int PAGE_SIZE = 9;
+    public static final int PAGE_SIZE = 6;
 
     private final ArticleRepository articleRepository;
     private final CampaignRepository campaignRepository;
