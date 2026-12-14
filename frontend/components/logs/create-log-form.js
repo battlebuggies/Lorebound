@@ -85,6 +85,7 @@ export function getSessionLogFormHTML(
     const isEdit = mode === "edit";
 
     return `
+        ${isEdit ? '' : `<a href="#/campaign/${campaignId}">← Back to campaigns</a>`}
         <h1>${isEdit ? "Edit Session Log" : "Create Session Log"}</h1>
 
         <form id="createSessionLogForm">
@@ -100,8 +101,7 @@ export function getSessionLogFormHTML(
 
             <label for="body">Body:</label>
             <br>
-            <textarea id="body" name="body"
-                      maxlength="900" required></textarea>
+            <textarea id="body" name="body" required></textarea>
 
             <br><br>
 

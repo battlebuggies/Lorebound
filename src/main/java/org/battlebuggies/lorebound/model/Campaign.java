@@ -23,6 +23,11 @@ public class Campaign {
     orphanRemoval = true)
     private Set<Article> articles;
 
+    @OneToMany(mappedBy = "campaign",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    private Set<SessionLog> sessionLogs;
+
     public Campaign(int id, String title, String description, String bannerPath) {
         this.id = id;
         this.title = title;

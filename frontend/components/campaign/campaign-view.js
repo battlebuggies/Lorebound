@@ -1,10 +1,5 @@
 
-import {
-    apiGet,
-    getSessionLogs,
-    deleteSessionLog
-} from "../../api.js";
-
+import {apiDelete, apiGet} from "../../api.js";
 import { getActionBarItems } from "../articles/campaign-page/action-bar.js";
 import { showArticleSection } from "../articles/filter-form/article-section.js";
 import { isLoggedIn } from "../login/login-form.js";
@@ -76,7 +71,7 @@ export async function renderSessionLogs(
     container.textContent = "Loading session logs...";
 
     try {
-        const logs = await getSessionLogs(campaignId);
+        const logs = await apiGet(`logs/${campaignId}`);
 
         if (!container.isConnected) return;
 
@@ -137,7 +132,7 @@ export async function renderSessionLogs(
                     }
 
                     try {
-                        await deleteSessionLog(log.id);
+                        await apiDelete(`delete-log/${log.id}`);;
 
                         if (container.isConnected) {
                             await renderSessionLogs(campaignId, loggedIn);
