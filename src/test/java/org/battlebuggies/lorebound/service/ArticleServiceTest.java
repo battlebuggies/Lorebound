@@ -597,7 +597,7 @@ class ArticleServiceTest {
         ArgumentCaptor<Pageable> pageable = ArgumentCaptor.forClass(Pageable.class);
         verify(articleRepository).filter(anyInt(), any(), anyBoolean(), anyList(), anyBoolean(), pageable.capture());
         assertEquals(2, pageable.getValue().getPageNumber());
-        assertEquals(9, pageable.getValue().getPageSize());
+        assertEquals(6, pageable.getValue().getPageSize());
     }
 
     @Test

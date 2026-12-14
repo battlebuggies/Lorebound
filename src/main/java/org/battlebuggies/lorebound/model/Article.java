@@ -26,7 +26,9 @@ public class Article {
     )
     private Set<Tag> tags;
 
+    @Lob
     private String body;
+
     private String imgPath;
     // Published or not
     private boolean status = false;

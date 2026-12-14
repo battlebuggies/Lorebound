@@ -1,53 +1,99 @@
 import {apiGet, apiPut, apiDelete} from "../../../api.js";
 
-export function getEditArticle() {
+export function getEditArticle(campaignId) {
     return `
-        <form id="article-edit-form" class="article-edit-form">
+        <div class="lb-form-page">
 
-            <h1 id="form-title">Edit Article</h1>
+            <form
+                id="article-edit-form"
+                class="lb-form">
 
-            <div class="form">
-                <label for="title">Title:</label>
-                <input type="text" id="title" required>
-            </div>
+                <h1 id="form-title">
+                    Edit Article
+                </h1>
 
-            <div class="form">
-                <label for="imgPath">Image URL:</label>
-                <input type="url" id="imgPath">
-            </div>
-
-            <div class="form">
-                <label for="tags">Tags:</label>
-                <input type="text" id="tags">
-                <small>Separate each tag with a comma.</small>
-            </div>
-
-            <div class="form">
-                <label for="body">Article body:</label>
-                <textarea id="body" rows="20"></textarea>
-            </div>
-
-            <div class="form">
-                <div class="form-checkbox">
-                    <input type="checkbox" id="isPublished">
-                    <label for="isPublished">Published</label>
+                <div class="lb-form-group">
+                    <label for="title">Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        required>
                 </div>
-            </div>
 
-            <div id="article-fields"></div>
+                <div class="lb-form-group">
+                    <label for="imgPath">
+                        Image URL
+                    </label>
+                    <input
+                        type="url"
+                        id="imgPath">
+                </div>
 
-            <div class="form">
-                <input type="submit" value="Save changes">
-                <a id="back-link">Back</a>
-            </div>
+                <div class="lb-form-group">
+                    <label for="tags">
+                        Tags
+                    </label>
 
-        </form>
+                    <input
+                        type="text"
+                        id="tags">
 
-        <button
-            class="button"
-            id="article-edit-form-delete-btn">
-            Delete Article
-        </button>
+                    <small>
+                        Separate tags with commas.
+                    </small>
+                </div>
+
+                <div class="lb-form-group">
+                    <label for="body">
+                        Article Body
+                    </label>
+
+                    <textarea
+                        id="body"
+                        rows="20"></textarea>
+                </div>
+
+                <div class="lb-form-group">
+
+                    <div class="form-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="isPublished">
+
+                        <label for="isPublished">
+                            Published
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div id="article-fields"></div>
+
+                <div class="lb-form-actions">
+
+                    <button type="submit">
+                        Save Changes
+                    </button>
+
+                    <a
+                        id="back-link"
+                        href="#/campaign/${campaignId}">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="button"
+                        id="article-edit-form-delete-btn">
+                        Delete Article
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
     `;
 }
 
@@ -59,7 +105,7 @@ export async function renderEditArticle(params) {
     const article = await apiGet(`article/${articleId}`);
 
     document.getElementById("content").innerHTML =
-        getEditArticle();
+        getEditArticle(campaignId);
 
     fillForm(article);
 

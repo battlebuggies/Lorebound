@@ -15,7 +15,9 @@ public class Campaign {
     @Column(nullable = false)
     private String title;
 
+    @Lob
     private String description;
+
     private String bannerPath;
 
     @OneToMany(mappedBy = "campaign",
