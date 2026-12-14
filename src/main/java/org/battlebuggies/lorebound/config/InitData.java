@@ -335,7 +335,7 @@ public class InitData implements CommandLineRunner {
                         His relationship with [[Lux]] often forces him to question long-held beliefs about magic and duty.
                         """,
                         "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg",
-                        true,
+                        false,
                         hero,
                         new ArrayList<>()
                 )
