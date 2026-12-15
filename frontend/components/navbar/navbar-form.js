@@ -1,5 +1,6 @@
 import { logout, isLoggedIn } from "../login/login-form.js";
 import {apiGet} from "../../api.js";
+import {handleRoute} from "../../router/router.js";
 
 export async function navBar() {
     const loggedIn = await isLoggedIn();
@@ -50,8 +51,8 @@ export function setupNavbarHandlers() {
 async function handleLogout() {
     try {
         await logout();
-        await renderNavbar();
         window.location.hash = "#/";
+        await handleRoute();
     } catch (error) {
         console.error("Logout failed:", error);
     }
